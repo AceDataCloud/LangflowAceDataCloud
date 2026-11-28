@@ -64,6 +64,10 @@ def main() -> None:
         expected_form_count += sum(
             1 + bool(spec.task_path) for spec in installed_services.values()
         )
+    # Older published wheels predate the optional asset component.
+    expected_form_count += sum(
+        form["label"] == "ACE Music Assets by Ace Data Cloud" for form in forms
+    )
     assert len(forms) == expected_form_count
     flows = []
     sources = {}
@@ -79,11 +83,18 @@ def main() -> None:
         manifest = json.loads((root / "extension.json").read_text())
         assert "providers" not in manifest
         component_files = list((root / "components/acedatacloud").glob("*.py"))
-        assert {path.stem for path in component_files} == {
+        expected_files = {
             "__init__",
             key,
             f"{key}_task",
         }
+        if key == "acemusic" and any(
+            form["id"].startswith("ext:ace_acemusic:")
+            and form["label"] == "ACE Music Assets by Ace Data Cloud"
+            for form in forms
+        ):
+            expected_files.add("acemusic_assets")
+        assert {path.stem for path in component_files} == expected_files
         assert not (root / "provider.py").exists()
         for path in sorted((root / "examples").rglob("*.json")):
             payload = json.loads(path.read_text())

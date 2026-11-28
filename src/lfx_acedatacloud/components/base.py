@@ -136,6 +136,15 @@ def _payload(
     body.update({k: v for k, v in extra.items() if v is not None})
     path = service.path
     if service.name == "acemusic":
+        if "asset_id" in body or "asset_type" in body:
+            if not (
+                body.get("asset_id")
+                and body.get("asset_type") in {"midi", "image", "video"}
+                and body.get("model") == "acemusic-v1.1"
+            ):
+                raise ValueError(
+                    "Reference generation requires both an asset ID and type with acemusic-v1.1."
+                )
         if len(body["prompt"]) > 20000:
             raise ValueError(
                 "ACE Music accepts up to 20000 characters in a music idea."

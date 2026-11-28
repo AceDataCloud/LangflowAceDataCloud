@@ -42,14 +42,16 @@ def test_manifest_loads_every_named_service_and_its_task_reader() -> None:
     result = load_extension(ROOT)
     assert not result.errors
     names = {component.class_name for component in result.components}
-    assert len(names) == 34
+    assert len(names) == 35
     for slug, spec in SERVICES.items():
         related = [
             component
             for component in result.components
             if component.klass.service_name == slug
         ]
-        assert len(related) == (2 if spec.task_path else 1), slug
+        assert len(related) == (
+            1 + int(bool(spec.task_path)) + int(slug == "acemusic")
+        ), slug
         assert all(component.bundle == "ace_data_cloud" for component in related)
 
 
@@ -503,3 +505,56 @@ def test_acemusic_generation_and_partial_task_keep_public_contract(monkeypatch):
     ]
     assert result["status"] == "partial_failed" and result["success"] is False
     assert result["media_urls"] == ["https://example.com/song.mp3"]
+
+
+def test_acemusic_assets_use_explicit_operations_and_never_resubmit_reads(monkeypatch):
+    from lfx_acedatacloud.components.acedatacloud import acemusic_assets
+
+    calls = []
+
+    async def post(path, key, body):
+        calls.append((path, body))
+        return (
+            {"items": [], "count": 0}
+            if body["action"] == "retrieve"
+            else {"task_id": "saved"}
+        )
+
+    monkeypatch.setattr(acemusic_assets, "post_json", post)
+    component = SimpleNamespace(
+        api_key="fixture",
+        action="retrieve",
+        asset_id="",
+        url="",
+        asset_type="image",
+        page=2,
+        page_size=20,
+        asset_name="",
+    )
+    assert asyncio.run(acemusic_assets.AceMusicAssetsComponent.run(component)).data == {
+        "items": [],
+        "count": 0,
+    }
+    component.action = "upload"
+    component.url = "https://example.org/ref.png"
+    assert (
+        asyncio.run(acemusic_assets.AceMusicAssetsComponent.run(component)).data[
+            "task_id"
+        ]
+        == "saved"
+    )
+    assert calls == [
+        (
+            "/acemusic/assets",
+            {"action": "retrieve", "page": 2, "page_size": 20, "type": "image"},
+        ),
+        (
+            "/acemusic/assets",
+            {
+                "action": "upload",
+                "url": "https://example.org/ref.png",
+                "type": "image",
+                "async": True,
+            },
+        ),
+    ]
