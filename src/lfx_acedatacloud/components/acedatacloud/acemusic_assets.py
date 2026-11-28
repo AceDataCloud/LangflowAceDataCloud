@@ -16,7 +16,7 @@ class AceMusicAssetsComponent(Component):
     description = "Read owned reference assets for free or explicitly import one MIDI, image or video."
     icon = "Music"
     service_name = "acemusic"
-    inputs = [
+    inputs: ClassVar[list] = [
         SecretStrInput(
             name="api_key", display_name="Ace Data Cloud API key", required=True
         ),
