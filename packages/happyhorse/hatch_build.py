@@ -129,7 +129,7 @@ class ServiceBuildHook(BuildHookInterface):
                             module=module,
                             bundle=config["bundle"],
                             extension=self.metadata.core.name,
-                            version=version,
+                            version=self.metadata.version,
                         ),
                         ensure_ascii=False,
                         indent=2,
