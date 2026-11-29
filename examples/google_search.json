@@ -639,7 +639,6 @@
   },
   "description": "No-key first-run example. Configure an Ace Data Cloud global credential before running.",
   "endpoint_name": "acedatacloud_google_search",
-  "id": "478f412e-797a-55bb-a7f6-801a36e8b9f8",
   "is_component": false,
   "last_tested_version": "1.12.5",
   "locked": false,

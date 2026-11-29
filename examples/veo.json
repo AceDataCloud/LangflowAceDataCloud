@@ -814,7 +814,6 @@
   },
   "description": "No-key first-run example. Configure an Ace Data Cloud global credential before running.",
   "endpoint_name": "acedatacloud_veo",
-  "id": "e1564c2d-7d41-571a-8224-103d3f62730e",
   "is_component": false,
   "last_tested_version": "1.12.5",
   "locked": false,

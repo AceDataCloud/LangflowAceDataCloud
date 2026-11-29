@@ -115,6 +115,8 @@ def main() -> None:
             path = example_root / relative
             payload = json.loads(path.read_text())
             assert "ext:ace_data_cloud:" not in path.read_text()
+            if slug in {"veo", "google-search"}:
+                assert "id" not in payload
             for node in payload["data"]["nodes"]:
                 form = node["data"]["node"]
                 if node["data"]["type"].startswith("ext:ace_"):

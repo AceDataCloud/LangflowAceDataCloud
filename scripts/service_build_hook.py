@@ -121,10 +121,13 @@ class ServiceBuildHook(BuildHookInterface):
                 example = root.parent.parent / "examples" / relative
                 target = source / "examples" / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
+                payload = json.loads(example.read_text(encoding="utf-8"))
+                # Import the standalone example as a new flow alongside the aggregate.
+                payload.pop("id", None)
                 target.write_text(
                     json.dumps(
                         service_flow(
-                            json.loads(example.read_text(encoding="utf-8")),
+                            payload,
                             module=module,
                             bundle=config["bundle"],
                             extension=self.metadata.core.name,
