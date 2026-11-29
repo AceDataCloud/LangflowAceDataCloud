@@ -30,17 +30,26 @@ jobs:
           release_version=${release_version#v}
           uv venv "$RUNNER_TEMP/pypi-venv"
           uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" 'lfx==1.12.6'
-          for service in suno seedance happyhorse gpt-image nano-banana; do
-            uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" "lfx-acedatacloud-$service==$release_version"
+          services=(suno seedance happyhorse gpt-image nano-banana)
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$release_version" --jq '.assets[].name' | grep -Fxq "lfx_acedatacloud_acemusic-$release_version-py3-none-any.whl"; then
+            services+=(acemusic)
+          fi
+          requirements=()
+          for service in "${services[@]}"; do
+            package="lfx-acedatacloud-$service"
+            requirement="$package"
+            if [[ "$service" == acemusic ]]; then requirement="$package==$release_version"; fi
+            requirements+=("$requirement")
+            uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" "$requirement"
             "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services "$service" --output "pypi-evidence/$service.json"
-            uv pip uninstall --python "$RUNNER_TEMP/pypi-venv/bin/python" "lfx-acedatacloud-$service"
+            uv pip uninstall --python "$RUNNER_TEMP/pypi-venv/bin/python" "$package"
           done
-          uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" "lfx-acedatacloud-suno==$release_version" "lfx-acedatacloud-seedance==$release_version" "lfx-acedatacloud-happyhorse==$release_version" "lfx-acedatacloud-gpt-image==$release_version" "lfx-acedatacloud-nano-banana==$release_version"
-          "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services suno seedance happyhorse gpt-image nano-banana --output pypi-evidence/together.json
+          uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" "${requirements[@]}"
+          "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services "${services[@]}" --output pypi-evidence/together.json
           uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" "lfx-acedatacloud==$release_version"
-          "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services suno seedance happyhorse gpt-image nano-banana --aggregate --output pypi-evidence/with-aggregate.json
+          "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services "${services[@]}" --aggregate --output pypi-evidence/with-aggregate.json
           uv pip uninstall --python "$RUNNER_TEMP/pypi-venv/bin/python" lfx-acedatacloud-suno
-          "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services seedance happyhorse gpt-image nano-banana --aggregate --output pypi-evidence/after-uninstall.json
+          "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services "${services[@]:1}" --aggregate --output pypi-evidence/after-uninstall.json
       - uses: actions/upload-artifact@v4
         with:
           name: published-pypi-service-install-evidence
