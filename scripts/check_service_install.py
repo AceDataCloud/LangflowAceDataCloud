@@ -6,6 +6,7 @@ Run after pip installation, outside src/; never submits or queries an API.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from datetime import datetime, timezone
 from importlib.metadata import distribution, distributions, version
@@ -16,6 +17,11 @@ from lfx.extension.discovery import discover_installed_extensions
 from lfx.extension.loader import load_installed_extensions
 from lfx.graph import Graph
 from service_packages import SERVICE_ROUTES, SERVICES
+
+# These projects first shipped with the rewritten standalone example format.
+CURRENT_EXAMPLE_SERVICES = frozenset(
+    {"veo", "google-search", "midjourney", "seedream", "wan"}
+)
 
 
 def main() -> None:
@@ -52,9 +58,11 @@ def main() -> None:
     ]
     assert provider_ids == (["acedatacloud"] if args.aggregate else [])
     forms = []
+    templates = {}
     for component in components:
         template, _ = create_component_template(component_extractor=component.klass())
         assert template.get("outputs")
+        templates[component.namespaced_id] = template
         forms.append({"id": component.namespaced_id, "label": template["display_name"]})
     expected_form_count = sum(
         1 + bool(SERVICE_ROUTES[slug][1]) for slug in args.services
@@ -115,7 +123,7 @@ def main() -> None:
             path = example_root / relative
             payload = json.loads(path.read_text())
             assert "ext:ace_data_cloud:" not in path.read_text()
-            if slug in {"veo", "google-search"}:
+            if slug in CURRENT_EXAMPLE_SERVICES:
                 assert "id" not in payload
             for node in payload["data"]["nodes"]:
                 form = node["data"]["node"]
@@ -124,10 +132,18 @@ def main() -> None:
                     assert form["bundle"] == f"ace_{key}"
                     assert form["extension"] == dist.metadata["Name"]
                     assert form["namespaced_id"] == node["data"]["type"]
-                    if slug in {"veo", "google-search"}:
+                    if slug in CURRENT_EXAMPLE_SERVICES:
                         assert form["extension_version"] == dist.version
                         assert form["metadata"]["module"].startswith(
                             f"_lfx_ext.official.ace_{key}."
+                        )
+                        template = templates[node["data"]["type"]]
+                        for field in ("display_name", "icon", "documentation"):
+                            assert form[field] == template[field]
+                        code = form["template"]["code"]["value"]
+                        assert (
+                            form["metadata"]["code_hash"]
+                            == hashlib.sha256(code.encode()).hexdigest()[:12]
                         )
                 key_field = form["template"].get("api_key")
                 assert not key_field or not key_field.get("value")

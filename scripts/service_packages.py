@@ -16,6 +16,9 @@ SERVICES = {
     "nano-banana": ("nano_banana", "Nano Banana", "Image"),
     "veo": ("veo", "Veo", "Clapperboard"),
     "google-search": ("google_search", "Google Search", "Search"),
+    "midjourney": ("midjourney", "Midjourney", "Image"),
+    "seedream": ("seedream", "Seedream", "Image"),
+    "wan": ("wan", "Wan", "Clapperboard"),
 }
 SERVICE_ROUTES = {
     "acemusic": ("/acemusic/audios", "/acemusic/tasks"),
@@ -26,8 +29,13 @@ SERVICE_ROUTES = {
     "nano-banana": ("/nano-banana/images", "/nano-banana/tasks"),
     "veo": ("/veo/videos", "/veo/tasks"),
     "google-search": ("/serp/google", None),
+    "midjourney": ("/midjourney/imagine", "/midjourney/tasks"),
+    "seedream": ("/seedream/images", "/seedream/tasks"),
+    "wan": ("/wan/videos", "/wan/tasks"),
 }
-AUTHORED_GUIDES = frozenset({"acemusic", "veo", "google-search"})
+AUTHORED_GUIDES = frozenset(
+    {"acemusic", "veo", "google-search", "midjourney", "seedream", "wan"}
+)
 
 
 def generated_files() -> dict[Path, str]:
