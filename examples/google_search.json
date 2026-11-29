@@ -68,7 +68,7 @@
                 "list": false,
                 "show": true,
                 "multiline": true,
-                "value": "\"\"\"Google Search components.\"\"\"\n\nfrom lfx_acedatacloud.components.base import (\n    AceGenerationComponent,\n    generation_inputs,\n)\n\nclass GoogleSearchComponent(AceGenerationComponent):\n    display_name = \"Google Search\"\n    description = \"Run the Ace Data Cloud Google Search first-run API action.\"\n    icon = \"Bot\"\n    service_name = \"google_search\"\n    inputs = generation_inputs(\"google_search\")\n",
+                "value": "\"\"\"Google Search component.\"\"\"\n\nfrom typing import ClassVar\n\nfrom lfx.io import Output\n\nfrom lfx_acedatacloud.components.base import (\n    AceGenerationComponent,\n    generation_inputs,\n)\n\n\nclass GoogleSearchComponent(AceGenerationComponent):\n    display_name = \"Google Search by Ace Data Cloud\"\n    description = \"Search Google for web, image, news, map, place or video results.\"\n    icon = \"Search\"\n    documentation = \"https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/google-search.md\"\n    service_name = \"google_search\"\n    inputs = generation_inputs(\"google_search\")\n    outputs: ClassVar[list[Output]] = [\n        Output(display_name=\"Search results\", name=\"result\", method=\"run\")\n    ]\n",
                 "fileTypes": [],
                 "file_path": "",
                 "password": false,
@@ -254,13 +254,13 @@
                 "_input_type": "DropdownInput"
               }
             },
-            "description": "Run the Ace Data Cloud Google Search first-run API action.",
-            "icon": "Bot",
+            "description": "Search Google for web, image, news, map, place or video results.",
+            "icon": "Search",
             "base_classes": [
               "JSON"
             ],
-            "display_name": "Google Search",
-            "documentation": "",
+            "display_name": "Google Search by Ace Data Cloud",
+            "documentation": "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/google-search.md",
             "minimized": false,
             "custom_fields": {},
             "output_types": [],
@@ -274,7 +274,7 @@
                 ],
                 "selected": "JSON",
                 "name": "result",
-                "display_name": "Result and task ID",
+                "display_name": "Search results",
                 "method": "run",
                 "value": "__UNDEFINED__",
                 "cache": true,
@@ -298,7 +298,7 @@
             "edited": false,
             "metadata": {
               "module": "_lfx_ext.official.ace_data_cloud.google_search",
-              "code_hash": "82c90934f2c0",
+              "code_hash": "ccb60ed0bf67",
               "dependencies": {
                 "total_dependencies": 1,
                 "dependencies": [
@@ -312,7 +312,7 @@
             "tool_mode": false,
             "extension": "lfx-acedatacloud",
             "bundle": "ace_data_cloud",
-            "extension_version": "0.1.1",
+            "extension_version": "0.1.6",
             "namespaced_id": "ext:ace_data_cloud:GoogleSearchComponent@official",
             "name": "GoogleSearchComponent"
           },

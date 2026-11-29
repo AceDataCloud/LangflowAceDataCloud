@@ -201,11 +201,16 @@ SERVICES: dict[str, Service] = {
         "/veo/tasks",
         (
             Field("prompt", "Prompt", "multiline", required=True),
-            Field("model", "Model", default="veo31-fast", options=("veo31-fast",)),
+            Field(
+                "model",
+                "Model",
+                default="veo31-fast",
+                options=("veo31-fast", "veo31", "veo3-fast", "veo3"),
+            ),
             Field("aspect_ratio", "Aspect ratio", default="16:9"),
         ),
         fixed=(("action", "text2video"),),
-        advanced=("resolution", "callback_url", "async"),
+        advanced=("resolution", "translation", "callback_url", "async"),
     ),
     "google_search": Service(
         "google_search",

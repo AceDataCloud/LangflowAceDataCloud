@@ -37,6 +37,8 @@ These integrations are provided by Ace Data Cloud and do not claim endorsement b
 
 Each service package registers only Generate and Retrieve Task under **Components → service name by Ace Data Cloud**, with no chat provider or aggregate dependency. Restart an existing server after installation. Each wheel includes matching no-key flows in its Python package's `examples/` directory.
 
+For new standalone builds, see [Veo](guides/veo.md) for Generate and Retrieve Task and [Google Search](guides/google-search.md) for one synchronous search node.
+
 Service flows use `ext:ace_<service>:*` IDs. Root `examples/` keep aggregate `ext:ace_data_cloud:*` IDs and require the aggregate. All five packages can coexist; with the aggregate installed, both categories remain so saved flows keep their IDs. Installation does not migrate saved nodes.
 
 ### Install the aggregate and native chat provider

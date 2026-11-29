@@ -8,6 +8,7 @@ installed file. A service sdist contains the same subset and rebuilds offline.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import tempfile
 from pathlib import Path
@@ -15,16 +16,27 @@ from pathlib import Path
 from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
 
-def service_flow(value, *, module: str, bundle: str, extension: str):
+def service_flow(value, *, module: str, bundle: str, extension: str, version: str):
     """Rewrite saved component coordinates and embedded imports consistently."""
     if isinstance(value, dict):
-        return {
-            key: service_flow(item, module=module, bundle=bundle, extension=extension)
+        converted = {
+            key: service_flow(
+                item, module=module, bundle=bundle, extension=extension, version=version
+            )
             for key, item in value.items()
         }
+        if value.get("extension") == "lfx-acedatacloud" and "template" in converted:
+            converted["extension_version"] = version
+            code = converted["template"]["code"]["value"]
+            converted["metadata"]["code_hash"] = hashlib.sha256(
+                code.encode()
+            ).hexdigest()[:12]
+        return converted
     if isinstance(value, list):
         return [
-            service_flow(item, module=module, bundle=bundle, extension=extension)
+            service_flow(
+                item, module=module, bundle=bundle, extension=extension, version=version
+            )
             for item in value
         ]
     if isinstance(value, str):
@@ -32,8 +44,12 @@ def service_flow(value, *, module: str, bundle: str, extension: str):
             return bundle
         if value == "lfx-acedatacloud":
             return extension
-        return value.replace("ext:ace_data_cloud:", f"ext:{bundle}:").replace(
-            "lfx_acedatacloud", module
+        return (
+            value.replace("ext:ace_data_cloud:", f"ext:{bundle}:")
+            .replace(
+                "_lfx_ext.official.ace_data_cloud.", f"_lfx_ext.official.{bundle}."
+            )
+            .replace("lfx_acedatacloud", module)
         )
     return value
 
@@ -42,10 +58,11 @@ class ServiceBuildHook(BuildHookInterface):
     """Stage one service from canonical source, or use its self-contained sdist."""
 
     def initialize(self, version: str, build_data: dict) -> None:
-        """Include only runtime helpers and this service's two component files."""
+        """Include runtime helpers and only this service's component files."""
         config = self.metadata.hatch.config["service"]
         module = config["module"]
         service = config["key"]
+        has_task = config.get("has-task", True)
         root = Path(self.root)
         canonical = root.parent.parent / "src" / "lfx_acedatacloud"
         if canonical.is_dir():
@@ -59,8 +76,9 @@ class ServiceBuildHook(BuildHookInterface):
                 "components/base.py",
                 "components/acedatacloud/__init__.py",
                 f"components/acedatacloud/{service}.py",
-                f"components/acedatacloud/{service}_task.py",
             ]
+            if has_task:
+                files.append(f"components/acedatacloud/{service}_task.py")
             if service == "acemusic":
                 files.append("components/acedatacloud/acemusic_assets.py")
             for relative in files:
@@ -97,7 +115,10 @@ class ServiceBuildHook(BuildHookInterface):
             )
             # Preserve component IDs in legacy examples; service-specific imports
             # get new bundle coordinates and embedded imports at build time.
-            for relative in (f"{service}.json", f"retrieve_only/{service}.json"):
+            examples = [f"{service}.json"]
+            if has_task:
+                examples.append(f"retrieve_only/{service}.json")
+            for relative in examples:
                 example = root.parent.parent / "examples" / relative
                 target = source / "examples" / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -108,6 +129,7 @@ class ServiceBuildHook(BuildHookInterface):
                             module=module,
                             bundle=config["bundle"],
                             extension=self.metadata.core.name,
+                            version=version,
                         ),
                         ensure_ascii=False,
                         indent=2,
