@@ -7,6 +7,11 @@ on:
         description: Published GitHub release tag
         required: true
         default: v0.1.4
+      scope:
+        description: Distributions to publish from the selected release
+        type: choice
+        options: [existing, acemusic]
+        default: existing
 
 permissions:
   contents: read
@@ -23,7 +28,7 @@ jobs:
       fail-fast: false
       matrix:
         # Suno/Seedance project creation remains rate-limited; do not retry it here.
-        package: [lfx-acedatacloud, lfx-acedatacloud-gpt-image, lfx-acedatacloud-happyhorse, lfx-acedatacloud-nano-banana]
+        package: ${{ fromJSON(inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
       PACKAGE: ${{ matrix.package }}

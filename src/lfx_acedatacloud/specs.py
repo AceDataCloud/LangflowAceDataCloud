@@ -75,6 +75,12 @@ SERVICES: dict[str, Service] = {
                 default="acemusic-v1.1",
                 options=("acemusic-v1.1", "acemusic-v1"),
             ),
+            Field("asset_id", "Reference asset ID"),
+            Field(
+                "asset_type",
+                "Reference asset type",
+                options=("", "midi", "image", "video"),
+            ),
         ),
         fixed=(("action", "generate"), ("custom", False)),
         advanced=("async",),

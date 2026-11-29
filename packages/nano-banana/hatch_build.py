@@ -61,6 +61,8 @@ class ServiceBuildHook(BuildHookInterface):
                 f"components/acedatacloud/{service}.py",
                 f"components/acedatacloud/{service}_task.py",
             ]
+            if service == "acemusic":
+                files.append("components/acedatacloud/acemusic_assets.py")
             for relative in files:
                 target = source / relative
                 target.parent.mkdir(parents=True, exist_ok=True)

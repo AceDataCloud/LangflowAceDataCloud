@@ -1,8 +1,6 @@
 # Ace Data Cloud for Langflow
 
-The [ACE Music source integration](guides/acemusic.md) adds Generate and Retrieve Task components, also buildable as a separate service wheel.
-
-The [ACE Music source integration](guides/acemusic.md) adds Generate and Retrieve Task components, also buildable as a separate service wheel.
+The [ACE Music integration](guides/acemusic.md) provides Generate, Retrieve Task and Assets in the [v0.1.5 aggregate and standalone wheels](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.5).
 
 Use Ace Data Cloud chat models and service components in Langflow 1.12.5 or later. One Extension Bundle supplies a named **Ace Data Cloud** model provider and separate components for 17 image, video, audio, search, and face service families. The examples contain no credentials.
 

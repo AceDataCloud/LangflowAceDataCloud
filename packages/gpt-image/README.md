@@ -8,19 +8,19 @@ endorsement is not implied.
 
 ## 1. Install the nodes
 
-Version 0.1.4. Install the public GitHub wheel in the same Python environment
+Version 0.1.5. Install the public GitHub wheel in the same Python environment
 as Langflow (1.12.5 or later):
 
 ```bash
-python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.4/lfx_acedatacloud_gpt_image-0.1.4-py3-none-any.whl"
+python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.5/lfx_acedatacloud_gpt_image-0.1.5-py3-none-any.whl"
 lfx extension list
 langflow run
 ```
 
-The [versioned GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4) provides the wheel
+The [versioned GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.5) provides the wheel
 and a self-contained source archive. No GitHub account is needed to install it.
-If version 0.1.4 is listed on [PyPI](https://pypi.org/project/lfx-acedatacloud-gpt-image/),
-you can also run `python -m pip install "lfx-acedatacloud-gpt-image==0.1.4"`.
+If version 0.1.5 is listed on [PyPI](https://pypi.org/project/lfx-acedatacloud-gpt-image/),
+you can also run `python -m pip install "lfx-acedatacloud-gpt-image==0.1.5"`.
 Suno and Seedance project creation was temporarily rate-limited by PyPI at the
 0.1.3 release; the direct wheel command above works independently of PyPI listing
 availability. [Official Langflow default inclusion](https://github.com/langflow-ai/langflow/pull/15659)
@@ -44,9 +44,9 @@ Restart an existing server. Open **Components → GPT Image by Ace Data Cloud** 
    before a paid run. Copy only the raw token, without `Bearer ` or quotes.
    Use an application API key, not an account-management token.
 
-![Copy the API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.4/_assets/tutorial/get-api-key-en.png)
+![Copy the API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.5/_assets/tutorial/get-api-key-en.png)
 
-![Create a dedicated application API key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.4/_assets/tutorial/create-api-key-en.png)
+![Create a dedicated application API key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.5/_assets/tutorial/create-api-key-en.png)
 
 ## 3. Save a private Credential in Langflow
 
@@ -59,7 +59,7 @@ and exported flow JSON; inspect exports for literal secrets before sharing.
 Revoke a temporary or exposed key under **Manage Keys**, then update the saved
 Credential if you replace it.
 
-![Create a Credential before entering a key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.4/_assets/tutorial/17-create-credential.png)
+![Create a Credential before entering a key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.5/_assets/tutorial/17-create-credential.png)
 
 ## 4. Run and check the result
 
@@ -68,8 +68,8 @@ is paid according to current service prices; installing this extension is free.
 Use the retrieve-only flow with the original task ID while a task is pending;
 do not rerun Generate just to check progress. Compare the task or trace with
 [Usage History](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen). Charges are in Credits.
-See the [English guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/guides/gpt-image.md)
-and [Chinese guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/guides/gpt-image_zh_CN.md)
+See the [English guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.5/guides/gpt-image.md)
+and [Chinese guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.5/guides/gpt-image_zh_CN.md)
 for first-run inputs and troubleshooting. For 401/403, check the copied key,
 expiry, limits, both allowed routes, service access and balance.
 
@@ -83,7 +83,7 @@ can coexist. With the aggregate installed, its legacy category remains alongside
 the service category; neither replaces the other's saved nodes. Uninstalling
 one package does not remove another package's files.
 
-From the complete `v0.1.4` source checkout, build a wheel and a self-contained sdist with `python -m build packages/gpt-image`. A local source install is `python -m pip install ./packages/gpt-image`.
+From the complete `v0.1.5` source checkout, build a wheel and a self-contained sdist with `python -m build packages/gpt-image`. A local source install is `python -m pip install ./packages/gpt-image`.
 The shared hook stages runtime source under the unique `lfx_acedatacloud_gpt_image` namespace;
 only these two component files are discoverable. No runtime code is maintained
 in this packaging directory. Maintainers regenerate metadata and hook copies
