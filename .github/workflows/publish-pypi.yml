@@ -115,3 +115,10 @@ jobs:
                   raise SystemExit(f"PyPI README missing {text}")
           print(f"Verified {package}=={version}: two files and complete onboarding/UTM")
           PY
+
+  verify-published:
+    needs: publish
+    uses: ./.github/workflows/pypi-release.yml
+    with:
+      release_tag: ${{ inputs.release_tag }}
+      require_aggregate: ${{ inputs.scope != 'midjourney-seedream-wan' }}
