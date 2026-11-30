@@ -15,6 +15,8 @@ Restart Langflow. Find **Wan by Ace Data Cloud** under Components. The wheel shi
 
 ## Connect your application API key
 
+If your account has no General application yet, choose **Initialize General Application** in the Applications console first.
+
 1. Copy your application API key from the [Applications console](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) or create one under **Manage Keys**. If you restrict **Allowed APIs**, allow `/wan/videos` and `/wan/tasks`.
 2. In **Settings → Global Variables → Add New**, create a **Credential** named `ACEDATACLOUD_API_KEY` and save the raw token. In both nodes, bind **Ace Data Cloud API key** to that Credential.
 
