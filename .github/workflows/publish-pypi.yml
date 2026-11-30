@@ -10,7 +10,7 @@ on:
       scope:
         description: Distributions to publish from the selected release
         type: choice
-        options: [existing, acemusic, veo-google-search, seedream-wan]
+        options: [existing, acemusic, veo-google-search, seedream-wan, suno-seedance]
         default: existing
 
 permissions:
@@ -27,10 +27,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Suno/Seedance project creation remains rate-limited; do not retry it here.
-        package: ${{ fromJSON(inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
+        package: ${{ fromJSON(inputs.scope == 'suno-seedance' && '["lfx-acedatacloud-suno","lfx-acedatacloud-seedance"]' || inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
+      RELEASE_SCOPE: ${{ inputs.scope }}
       PACKAGE: ${{ matrix.package }}
     steps:
       - name: Require the existing publishing credential
@@ -54,6 +54,11 @@ jobs:
           tag, package = os.environ["RELEASE_TAG"], os.environ["PACKAGE"]
           if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
               raise SystemExit("Expected a stable vX.Y.Z release tag")
+          if os.environ["RELEASE_SCOPE"] == "suno-seedance":
+              with urllib.request.urlopen(f"https://pypi.org/pypi/{package}/json", timeout=60) as response:
+                  project = json.load(response)
+              if project["info"]["name"] != package or not project["urls"]:
+                  raise SystemExit("Expected an existing PyPI project with published files")
           release = json.loads(subprocess.check_output([
               "gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/releases/tags/{tag}"
           ]))
@@ -108,6 +113,10 @@ jobs:
               required_text = ["Allowed APIs", "Credential", "/seedream/images", "/seedream/tasks", "doubao-seedream-5-0-lite-260128"]
           elif package == "lfx-acedatacloud-wan":
               required_text = ["Allowed APIs", "Credential", "/wan/videos", "/wan/tasks", "wan3.0-video", "text2video"]
+          elif package == "lfx-acedatacloud-suno":
+              required_text += ["/suno/audios", "/suno/tasks"]
+          elif package == "lfx-acedatacloud-seedance":
+              required_text += ["/seedance/videos", "/seedance/tasks"]
           for text in required_text:
               if text not in data["info"]["description"]:
                   raise SystemExit(f"PyPI README missing {text}")
@@ -119,4 +128,4 @@ jobs:
     uses: ./.github/workflows/pypi-release.yml
     with:
       release_tag: ${{ inputs.release_tag }}
-      require_aggregate: ${{ inputs.scope != 'seedream-wan' }}
+      require_aggregate: ${{ inputs.scope != 'seedream-wan' && inputs.scope != 'suno-seedance' }}
