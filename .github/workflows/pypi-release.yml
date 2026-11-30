@@ -31,14 +31,27 @@ jobs:
           uv venv "$RUNNER_TEMP/pypi-venv"
           uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" 'lfx==1.12.6'
           services=(suno seedance happyhorse gpt-image nano-banana)
-          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$release_version" --jq '.assets[].name' | grep -Fxq "lfx_acedatacloud_acemusic-$release_version-py3-none-any.whl"; then
-            services+=(acemusic)
-          fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$release_version" --jq '.assets[].name' > "$RUNNER_TEMP/release-assets.txt"
+          for service in acemusic veo google-search; do
+            wheel=lfx_acedatacloud_${service//-/_}-$release_version-py3-none-any.whl
+            if ! grep -Fxq "$wheel" "$RUNNER_TEMP/release-assets.txt"; then
+              continue
+            fi
+            package="lfx-acedatacloud-$service"
+            status=$(curl --silent --show-error --retry 2 --output /dev/null --write-out '%{http_code}' "https://pypi.org/pypi/$package/$release_version/json")
+            case "$status" in
+              200) services+=("$service") ;;
+              404) echo "$package==$release_version is awaiting PyPI publication" ;;
+              *) echo "::error::PyPI returned HTTP $status for $package==$release_version"; exit 1 ;;
+            esac
+          done
           requirements=()
           for service in "${services[@]}"; do
             package="lfx-acedatacloud-$service"
             requirement="$package"
-            if [[ "$service" == acemusic ]]; then requirement="$package==$release_version"; fi
+            case "$service" in
+              acemusic|veo|google-search) requirement="$package==$release_version" ;;
+            esac
             requirements+=("$requirement")
             uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" "$requirement"
             "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services "$service" --output "pypi-evidence/$service.json"

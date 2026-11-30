@@ -10,7 +10,7 @@ on:
       scope:
         description: Distributions to publish from the selected release
         type: choice
-        options: [existing, acemusic]
+        options: [existing, acemusic, veo-google-search]
         default: existing
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       matrix:
         # Suno/Seedance project creation remains rate-limited; do not retry it here.
-        package: ${{ fromJSON(inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
+        package: ${{ fromJSON(inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
       PACKAGE: ${{ matrix.package }}
@@ -100,6 +100,10 @@ jobs:
                            "utm_source=", "utm_medium=", "utm_campaign="]
           if package == "lfx-acedatacloud-acemusic":
               required_text = ["application API key", "/acemusic/audios", "/acemusic/tasks", "Assets", "v1.1"]
+          elif package == "lfx-acedatacloud-veo":
+              required_text = ["Allowed APIs", "Credential", "/veo/videos", "/veo/tasks", "veo31-fast", "Trace ID"]
+          elif package == "lfx-acedatacloud-google-search":
+              required_text = ["Allowed APIs", "Credential", "/serp/google", "image_size", "result.organic"]
           for text in required_text:
               if text not in data["info"]["description"]:
                   raise SystemExit(f"PyPI README missing {text}")

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lfx-acedatacloud-acemusic"
-version = "0.1.5"
+version = "0.1.6"
 description = "ACE Music by Ace Data Cloud: generation and same-task retrieval for Langflow"
 readme = "README.md"
 requires-python = ">=3.10,<3.15"
