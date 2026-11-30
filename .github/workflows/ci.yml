@@ -56,4 +56,5 @@ jobs:
           name: service-distributions-and-install-evidence
           path: |
             service-dist/
+            !service-dist/lfx_acedatacloud_midjourney-*
             service-evidence/

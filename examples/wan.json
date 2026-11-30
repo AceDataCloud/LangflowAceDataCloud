@@ -118,7 +118,7 @@
                 "list": false,
                 "show": true,
                 "multiline": true,
-                "value": "\"\"\"Wan generation component.\"\"\"\n\nfrom lfx_acedatacloud.components.base import AceGenerationComponent, generation_inputs\n\n\nclass WanGenerateComponent(AceGenerationComponent):\n    display_name = \"Wan Generate\"\n    description = \"Run the Ace Data Cloud Wan first-run API action.\"\n    icon = \"Bot\"\n    service_name = \"wan\"\n    inputs = generation_inputs(\"wan\")\n",
+                "value": "\"\"\"Wan generation component.\"\"\"\n\nfrom lfx_acedatacloud.components.base import AceGenerationComponent, generation_inputs\n\n\nclass WanGenerateComponent(AceGenerationComponent):\n    display_name = \"Wan Generate by Ace Data Cloud\"\n    description = \"Generate a Wan video from text.\"\n    icon = \"Clapperboard\"\n    documentation = (\n        \"https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/wan.md\"\n    )\n    service_name = \"wan\"\n    inputs = generation_inputs(\"wan\")\n",
                 "fileTypes": [],
                 "file_path": "",
                 "password": false,
@@ -284,13 +284,13 @@
                 "_input_type": "MessageTextInput"
               }
             },
-            "description": "Run the Ace Data Cloud Wan first-run API action.",
-            "icon": "Bot",
+            "description": "Generate a Wan video from text.",
+            "icon": "Clapperboard",
             "base_classes": [
               "JSON"
             ],
-            "display_name": "Wan Generate",
-            "documentation": "",
+            "display_name": "Wan Generate by Ace Data Cloud",
+            "documentation": "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/wan.md",
             "minimized": false,
             "custom_fields": {},
             "output_types": [],
@@ -328,7 +328,7 @@
             "edited": false,
             "metadata": {
               "module": "_lfx_ext.official.ace_data_cloud.wan",
-              "code_hash": "7fb5fdee6d29",
+              "code_hash": "588a3317dd41",
               "dependencies": {
                 "total_dependencies": 1,
                 "dependencies": [
@@ -342,7 +342,7 @@
             "tool_mode": false,
             "extension": "lfx-acedatacloud",
             "bundle": "ace_data_cloud",
-            "extension_version": "0.1.1",
+            "extension_version": "0.1.6",
             "namespaced_id": "ext:ace_data_cloud:WanGenerateComponent@official",
             "name": "WanGenerateComponent"
           },
@@ -414,7 +414,7 @@
                 "list": false,
                 "show": true,
                 "multiline": true,
-                "value": "\"\"\"Wan task reader.\"\"\"\n\nfrom lfx_acedatacloud.components.base import AceTaskComponent, task_inputs\n\n\nclass WanRetrieveTaskComponent(AceTaskComponent):\n    display_name = \"Wan Retrieve Task\"\n    description = \"Read a submitted task without starting another paid generation.\"\n    icon = \"Bot\"\n    service_name = \"wan\"\n    inputs = task_inputs(\"wan\")\n",
+                "value": "\"\"\"Wan task reader.\"\"\"\n\nfrom lfx_acedatacloud.components.base import AceTaskComponent, task_inputs\n\n\nclass WanRetrieveTaskComponent(AceTaskComponent):\n    display_name = \"Wan Retrieve Task by Ace Data Cloud\"\n    description = \"Retrieve the result of an existing Wan task.\"\n    icon = \"Clapperboard\"\n    documentation = (\n        \"https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/wan.md\"\n    )\n    service_name = \"wan\"\n    inputs = task_inputs(\"wan\")\n",
                 "fileTypes": [],
                 "file_path": "",
                 "password": false,
@@ -474,13 +474,13 @@
                 "_input_type": "IntInput"
               }
             },
-            "description": "Read a submitted task without starting another paid generation.",
-            "icon": "Bot",
+            "description": "Retrieve the result of an existing Wan task.",
+            "icon": "Clapperboard",
             "base_classes": [
               "JSON"
             ],
-            "display_name": "Wan Retrieve Task",
-            "documentation": "",
+            "display_name": "Wan Retrieve Task by Ace Data Cloud",
+            "documentation": "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/wan.md",
             "minimized": false,
             "custom_fields": {},
             "output_types": [],
@@ -514,7 +514,7 @@
             "edited": false,
             "metadata": {
               "module": "_lfx_ext.official.ace_data_cloud.wan_task",
-              "code_hash": "966a9ce4a206",
+              "code_hash": "e88ca0f10962",
               "dependencies": {
                 "total_dependencies": 1,
                 "dependencies": [
@@ -528,7 +528,7 @@
             "tool_mode": false,
             "extension": "lfx-acedatacloud",
             "bundle": "ace_data_cloud",
-            "extension_version": "0.1.1",
+            "extension_version": "0.1.6",
             "namespaced_id": "ext:ace_data_cloud:WanRetrieveTaskComponent@official",
             "name": "WanRetrieveTaskComponent"
           },

@@ -4,8 +4,9 @@ from lfx_acedatacloud.components.base import AceGenerationComponent, generation_
 
 
 class SeedreamGenerateComponent(AceGenerationComponent):
-    display_name = "Seedream Generate"
-    description = "Run the Ace Data Cloud Seedream first-run API action."
-    icon = "Bot"
+    display_name = "Seedream Generate by Ace Data Cloud"
+    description = "Generate a Seedream image from text."
+    icon = "Image"
+    documentation = "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/seedream.md"
     service_name = "seedream"
     inputs = generation_inputs("seedream")

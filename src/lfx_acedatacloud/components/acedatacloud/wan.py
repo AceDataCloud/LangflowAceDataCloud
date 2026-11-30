@@ -4,8 +4,11 @@ from lfx_acedatacloud.components.base import AceGenerationComponent, generation_
 
 
 class WanGenerateComponent(AceGenerationComponent):
-    display_name = "Wan Generate"
-    description = "Run the Ace Data Cloud Wan first-run API action."
-    icon = "Bot"
+    display_name = "Wan Generate by Ace Data Cloud"
+    description = "Generate a Wan video from text."
+    icon = "Clapperboard"
+    documentation = (
+        "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/wan.md"
+    )
     service_name = "wan"
     inputs = generation_inputs("wan")

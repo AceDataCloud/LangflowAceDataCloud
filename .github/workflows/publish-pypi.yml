@@ -10,7 +10,7 @@ on:
       scope:
         description: Distributions to publish from the selected release
         type: choice
-        options: [existing, acemusic, veo-google-search]
+        options: [existing, acemusic, veo-google-search, seedream-wan]
         default: existing
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       matrix:
         # Suno/Seedance project creation remains rate-limited; do not retry it here.
-        package: ${{ fromJSON(inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
+        package: ${{ fromJSON(inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
       PACKAGE: ${{ matrix.package }}
@@ -104,8 +104,19 @@ jobs:
               required_text = ["Allowed APIs", "Credential", "/veo/videos", "/veo/tasks", "veo31-fast", "Trace ID"]
           elif package == "lfx-acedatacloud-google-search":
               required_text = ["Allowed APIs", "Credential", "/serp/google", "image_size", "result.organic"]
+          elif package == "lfx-acedatacloud-seedream":
+              required_text = ["Allowed APIs", "Credential", "/seedream/images", "/seedream/tasks", "doubao-seedream-5-0-lite-260128"]
+          elif package == "lfx-acedatacloud-wan":
+              required_text = ["Allowed APIs", "Credential", "/wan/videos", "/wan/tasks", "wan3.0-video", "text2video"]
           for text in required_text:
               if text not in data["info"]["description"]:
                   raise SystemExit(f"PyPI README missing {text}")
           print(f"Verified {package}=={version}: two files and complete onboarding/UTM")
           PY
+
+  verify-published:
+    needs: publish
+    uses: ./.github/workflows/pypi-release.yml
+    with:
+      release_tag: ${{ inputs.release_tag }}
+      require_aggregate: ${{ inputs.scope != 'seedream-wan' }}
