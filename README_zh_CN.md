@@ -8,7 +8,7 @@
 
 [English guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [源码](https://github.com/AceDataCloud/LangflowAceDataCloud)
 
-> **版本 0.1.4：** 可安装合集或单个服务，使用 [GitHub Release 的 wheel](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4)。[Langflow 官方默认收录](https://github.com/langflow-ai/langflow/pull/15659)仍在审核中。
+可从 [最新 GitHub Release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest) 安装合集或单个服务。[Langflow 官方默认收录](https://github.com/langflow-ai/langflow/pull/15659)仍在审核中。
 
 
 ## 先按服务名找入口
@@ -48,12 +48,12 @@
 ```bash
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install "langflow==1.12.6" "lfx-acedatacloud==0.1.4"
+uv pip install "langflow==1.12.6" lfx-acedatacloud
 lfx extension list
 langflow run
 ```
 
-[v0.1.4 GitHub Release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4) 提供相同六个发行包的 wheel 和源码归档。合集 wheel 为 `lfx_acedatacloud-0.1.4-py3-none-any.whl`。下载后在服务器的同一 Python 环境安装并重启；合集提供 17 个生成动作、15 个任务查询节点和命名 Ace Data Cloud 模型 Provider。
+[最新 GitHub Release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest) 同时提供合集与公开独立发行包的 wheel 和源码归档。下载后在服务器的同一 Python 环境安装并重启；合集提供 17 个生成动作、15 个任务查询节点和命名 Ace Data Cloud 模型 Provider。
 
 ![Langflow 1.12.5 历史组件分类截图](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.4/_assets/tutorial/04-service-components.png)
 

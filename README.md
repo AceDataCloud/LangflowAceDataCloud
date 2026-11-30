@@ -1,12 +1,12 @@
 # Ace Data Cloud for Langflow
 
-The [ACE Music integration](guides/acemusic.md) provides Generate, Retrieve Task and Assets in the [v0.1.5 aggregate and standalone wheels](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.5).
+The [ACE Music integration](guides/acemusic.md) provides Generate, Retrieve Task and Assets in the [aggregate and standalone wheels](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest).
 
 Use Ace Data Cloud chat models and service components in Langflow 1.12.5 or later. One Extension Bundle supplies a named **Ace Data Cloud** model provider and separate components for 17 image, video, audio, search, and face service families. The examples contain no credentials.
 
 [简体中文教程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/README_zh_CN.md) · [Current models and prices](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [Source](https://github.com/AceDataCloud/LangflowAceDataCloud)
 
-> **Version 0.1.4:** install the aggregate or a single service using the wheels in the [GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4). [Official Langflow default inclusion](https://github.com/langflow-ai/langflow/pull/15659) remains under review.
+Install the aggregate or a single service from the [latest GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest). [Official Langflow default inclusion](https://github.com/langflow-ai/langflow/pull/15659) remains under review.
 
 
 ## Find the service you already know
@@ -46,12 +46,12 @@ Service flows use `ext:ace_<service>:*` IDs. Root `examples/` keep aggregate `ex
 ```bash
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install "langflow==1.12.6" "lfx-acedatacloud==0.1.4"
+uv pip install "langflow==1.12.6" lfx-acedatacloud
 lfx extension list
 langflow run
 ```
 
-The [v0.1.4 GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4) provides the same six distributions as wheels and source archives. The aggregate wheel is `lfx_acedatacloud-0.1.4-py3-none-any.whl`. Install downloaded wheels in the server's Python environment, then restart. The aggregate exposes 17 generation actions, 15 task readers and the named Ace Data Cloud model provider under **Components → Ace Data Cloud**.
+The [latest GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest) also provides the aggregate and public standalone distributions as wheels and source archives. Install downloaded wheels in the server's Python environment, then restart. The aggregate exposes 17 generation actions, 15 task readers and the named Ace Data Cloud model provider under **Components → Ace Data Cloud**.
 
 ![Historical Ace component group on Langflow 1.12.5](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.4/_assets/tutorial/04-service-components.png)
 
