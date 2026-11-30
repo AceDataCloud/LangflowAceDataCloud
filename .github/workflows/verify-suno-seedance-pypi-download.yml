@@ -1,0 +1,59 @@
+name: Verify public Suno and Seedance PyPI downloads
+on:
+  push:
+    branches: [ci/verify-suno-seedance-pypi-download-20261201]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch and compare the four anonymous public downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, urllib.request
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          def get(url):
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  return response.read()
+
+          release = json.loads(subprocess.check_output([
+              "gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/releases/tags/v0.1.7"
+          ]))
+          assert not release["draft"] and not release["prerelease"]
+          github = {asset["name"]: asset for asset in release["assets"]}
+          evidence = {}
+          for service in ("suno", "seedance"):
+              package = f"lfx-acedatacloud-{service}"
+              api = f"https://pypi.org/pypi/{package}/0.1.7/json"
+              index = json.loads(get(api))
+              assert index["info"]["name"] == package and index["info"]["version"] == "0.1.7"
+              words = ["Initialize General Application", "Manage Keys", "Allowed APIs", "Credential", "utm_source=", "utm_medium=", "utm_campaign=", f"/{service}/tasks"]
+              words.append(f"/{service}/" + ("audios" if service == "suno" else "videos"))
+              assert all(word in index["info"]["description"] for word in words)
+              prefix = f"{package.replace('-', '_')}-0.1.7"
+              assert {item["filename"] for item in index["urls"]} == {prefix + ".tar.gz", prefix + "-py3-none-any.whl"}
+              files = []
+              for item in index["urls"]:
+                  name, url = item["filename"], item["url"]
+                  host = urlsplit(url)
+                  assert host.scheme == "https" and host.hostname == "files.pythonhosted.org" and not item["yanked"]
+                  raw = get(url)
+                  digest = hashlib.sha256(raw).hexdigest()
+                  assert digest == item["digests"]["sha256"] and github[name]["digest"] == "sha256:" + digest
+                  assert get(github[name]["browser_download_url"]) == raw
+                  files.append({"name": name, "sha256": digest, "url": url, "size": len(raw), "published_at": item["upload_time_iso_8601"]})
+              evidence[service] = {"project": f"https://pypi.org/project/{package}/0.1.7/", "api": api, "files": files}
+          Path("pypi-exact-readback.json").write_text(json.dumps(evidence, indent=2) + "\n")
+          print("Four anonymous PyPI downloads match their published GitHub bytes")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-public-pypi-digests
+          path: pypi-exact-readback.json
+          if-no-files-found: error
