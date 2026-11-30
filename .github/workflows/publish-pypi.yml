@@ -92,15 +92,28 @@ jobs:
       - name: Verify PyPI serves exactly the uploaded files and new documentation
         run: |
           python - <<'PY'
-          import json, os, urllib.request
+          import json, os, time, urllib.error, urllib.request
           from pathlib import Path
           package, version = os.environ["PACKAGE"], os.environ["RELEASE_TAG"][1:]
-          with urllib.request.urlopen(f"https://pypi.org/pypi/{package}/{version}/json", timeout=60) as response:
-              data = json.load(response)
-          actual = {item["filename"]: item["digests"]["sha256"] for item in data["urls"]}
           expected = json.loads(Path("expected.json").read_text())
-          if any(actual.get(name) != digest for name, digest in expected.items()):
-              raise SystemExit("Published PyPI file digest mismatch")
+          url = f"https://pypi.org/pypi/{package}/{version}/json"
+          # The upload may finish before both files appear in the public index.
+          for delay in (0, 2, 4, 8, 15, 30):
+              time.sleep(delay)
+              try:
+                  with urllib.request.urlopen(url, timeout=60) as response:
+                      data = json.load(response)
+              except urllib.error.HTTPError as error:
+                  if error.code == 404:
+                      continue
+                  raise
+              actual = {item["filename"]: item["digests"]["sha256"] for item in data["urls"]}
+              if any(actual[name] != expected[name] for name in actual.keys() & expected.keys()):
+                  raise SystemExit("Published PyPI file digest mismatch")
+              if expected.keys() <= actual.keys():
+                  break
+          else:
+              raise SystemExit(f"PyPI had not indexed all files for {package}=={version}")
           required_text = ["Initialize General Application", "Manage Keys", "Allowed APIs", "Credential",
                            "utm_source=", "utm_medium=", "utm_campaign="]
           if package == "lfx-acedatacloud-acemusic":
