@@ -4,7 +4,7 @@ Midjourney 独立包为 Langflow 1.12.5 及以上版本提供 **Midjourney Gener
 
 ## 安装
 
-独立包 `lfx-acedatacloud-midjourney` 上架后可从 [PyPI](https://pypi.org/project/lfx-acedatacloud-midjourney/) 安装。也可以在 Langflow 使用的 Python 环境中，从[完整源码仓库](https://github.com/AceDataCloud/LangflowAceDataCloud)安装。
+此独立包是面向已开通 Midjourney 权限账号的私有预览。请在 Langflow 使用的 Python 环境中，从[完整源码仓库](https://github.com/AceDataCloud/LangflowAceDataCloud)安装。
 
 ```bash
 python -m pip install ./packages/midjourney

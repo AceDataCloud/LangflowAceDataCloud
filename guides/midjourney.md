@@ -4,7 +4,7 @@ Install **Midjourney Generate** and **Midjourney Retrieve Task** for text-to-ima
 
 ## Install
 
-In Langflow's Python environment, install `lfx-acedatacloud-midjourney` from [PyPI](https://pypi.org/project/lfx-acedatacloud-midjourney/) when the distribution is listed. To build from the [complete source checkout](https://github.com/AceDataCloud/LangflowAceDataCloud), use the following command.
+This standalone package is a private preview for accounts with Midjourney access. Install it from the [complete source checkout](https://github.com/AceDataCloud/LangflowAceDataCloud) in Langflow's Python environment.
 
 ```bash
 python -m pip install ./packages/midjourney
