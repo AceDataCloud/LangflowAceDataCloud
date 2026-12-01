@@ -55,5 +55,6 @@ jobs:
         with:
           name: service-distributions-and-install-evidence
           path: |
+            dist/
             service-dist/
             service-evidence/
