@@ -36,6 +36,7 @@
 | HappyHorse | `lfx-acedatacloud-happyhorse` | `python -m pip install "lfx-acedatacloud-happyhorse==0.1.4"` |
 | GPT Image | `lfx-acedatacloud-gpt-image` | `python -m pip install "lfx-acedatacloud-gpt-image==0.1.4"` |
 | Nano Banana | `lfx-acedatacloud-nano-banana` | `python -m pip install "lfx-acedatacloud-nano-banana==0.1.4"` |
+| Flux Image | `lfx-acedatacloud-flux` | `python -m pip install "lfx-acedatacloud-flux==0.1.8"` |
 
 每包只注册本服务的 Generate 和 Retrieve Task 两个节点，分类为 **服务名 by Ace Data Cloud**，不安装完整合集、不注册聊天 Provider。安装后重启服务器。每个 wheel 的 Python 包内 `examples/` 附生成与纯查询两份无 Key 流程。
 

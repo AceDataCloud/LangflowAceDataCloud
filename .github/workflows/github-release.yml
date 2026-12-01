@@ -34,7 +34,7 @@ jobs:
           uv venv "$RUNNER_TEMP/github-venv"
           uv pip install --python "$RUNNER_TEMP/github-venv/bin/python" 'lfx==1.12.6'
           services=(suno seedance happyhorse gpt-image nano-banana)
-          for service in acemusic veo google-search seedream wan; do
+          for service in acemusic veo google-search seedream wan flux; do
             wheel=lfx_acedatacloud_${service//-/_}-$release_version-py3-none-any.whl
             if jq -er --arg wheel "$wheel" '.assets | any(.name == $wheel)' "$RUNNER_TEMP/github-release.json" > /dev/null; then
               services+=("$service")

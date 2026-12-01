@@ -19,6 +19,7 @@ SERVICES = {
     "midjourney": ("midjourney", "Midjourney", "Image"),
     "seedream": ("seedream", "Seedream", "Image"),
     "wan": ("wan", "Wan", "Clapperboard"),
+    "flux": ("flux", "Flux Image", "Image"),
 }
 SERVICE_ROUTES = {
     "acemusic": ("/acemusic/audios", "/acemusic/tasks"),
@@ -32,9 +33,10 @@ SERVICE_ROUTES = {
     "midjourney": ("/midjourney/imagine", "/midjourney/tasks"),
     "seedream": ("/seedream/images", "/seedream/tasks"),
     "wan": ("/wan/videos", "/wan/tasks"),
+    "flux": ("/flux/images", "/flux/tasks"),
 }
 AUTHORED_GUIDES = frozenset(
-    {"acemusic", "veo", "google-search", "midjourney", "seedream", "wan"}
+    {"acemusic", "veo", "google-search", "midjourney", "seedream", "wan", "flux"}
 )
 
 

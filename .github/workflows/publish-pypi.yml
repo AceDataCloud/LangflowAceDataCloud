@@ -10,7 +10,7 @@ on:
       scope:
         description: Distributions to publish from the selected release
         type: choice
-        options: [existing, acemusic, veo-google-search, seedream-wan, suno-seedance]
+        options: [existing, acemusic, veo-google-search, seedream-wan, suno-seedance, flux]
         default: existing
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: ${{ fromJSON(inputs.scope == 'suno-seedance' && '["lfx-acedatacloud-suno","lfx-acedatacloud-seedance"]' || inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
+        package: ${{ fromJSON(inputs.scope == 'flux' && '["lfx-acedatacloud-flux"]' || inputs.scope == 'suno-seedance' && '["lfx-acedatacloud-suno","lfx-acedatacloud-seedance"]' || inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
       RELEASE_SCOPE: ${{ inputs.scope }}
@@ -130,6 +130,9 @@ jobs:
               required_text += ["/suno/audios", "/suno/tasks"]
           elif package == "lfx-acedatacloud-seedance":
               required_text += ["/seedance/videos", "/seedance/tasks"]
+          elif package == "lfx-acedatacloud-flux":
+              required_text = ["Manage Keys", "Allowed APIs", "Credential", "utm_source=",
+                               "utm_medium=", "utm_campaign=", "/flux/images", "/flux/tasks", "flux-dev"]
           for text in required_text:
               if text not in data["info"]["description"]:
                   raise SystemExit(f"PyPI README missing {text}")
@@ -141,4 +144,4 @@ jobs:
     uses: ./.github/workflows/pypi-release.yml
     with:
       release_tag: ${{ inputs.release_tag }}
-      require_aggregate: ${{ inputs.scope != 'seedream-wan' && inputs.scope != 'suno-seedance' }}
+      require_aggregate: ${{ inputs.scope != 'seedream-wan' && inputs.scope != 'suno-seedance' && inputs.scope != 'flux' }}
