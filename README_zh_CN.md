@@ -37,6 +37,11 @@
 | GPT Image | `lfx-acedatacloud-gpt-image` | `python -m pip install "lfx-acedatacloud-gpt-image==0.1.4"` |
 | Nano Banana | `lfx-acedatacloud-nano-banana` | `python -m pip install "lfx-acedatacloud-nano-banana==0.1.4"` |
 | Flux Image | `lfx-acedatacloud-flux` | `python -m pip install "lfx-acedatacloud-flux==0.1.8"` |
+| Fish Audio | `lfx-acedatacloud-fish-audio` | `python -m pip install "lfx-acedatacloud-fish-audio==0.1.9"` |
+| Qwen Image | `lfx-acedatacloud-qwen-image` | `python -m pip install "lfx-acedatacloud-qwen-image==0.1.9"` |
+| Grok Video | `lfx-acedatacloud-grok-video` | `python -m pip install "lfx-acedatacloud-grok-video==0.1.9"` |
+| MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"` |
+| Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
 
 每包只注册本服务的 Generate 和 Retrieve Task 两个节点，分类为 **服务名 by Ace Data Cloud**，不安装完整合集、不注册聊天 Provider。安装后重启服务器。每个 wheel 的 Python 包内 `examples/` 附生成与纯查询两份无 Key 流程。
 

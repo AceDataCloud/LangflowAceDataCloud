@@ -57,7 +57,7 @@ jobs:
           uv venv "$RUNNER_TEMP/pypi-venv"
           uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" 'lfx==1.12.6'
           services=(suno seedance happyhorse gpt-image nano-banana)
-          for service in acemusic veo google-search seedream wan flux; do
+          for service in acemusic veo google-search seedream wan flux fish-audio qwen-image grok-video minimax-h3 kling; do
             wheel=lfx_acedatacloud_${service//-/_}-$release_version-py3-none-any.whl
             if ! grep -Fxq "$wheel" "$RUNNER_TEMP/release-assets.txt"; then
               continue
@@ -75,7 +75,7 @@ jobs:
             package="lfx-acedatacloud-$service"
             requirement="$package"
             case "$service" in
-              acemusic|veo|google-search|seedream|wan|flux) requirement="$package==$release_version" ;;
+              acemusic|veo|google-search|seedream|wan|flux|fish-audio|qwen-image|grok-video|minimax-h3|kling) requirement="$package==$release_version" ;;
             esac
             requirements+=("$requirement")
             uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" "$requirement"
