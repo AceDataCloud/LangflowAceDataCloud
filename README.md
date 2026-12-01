@@ -27,6 +27,8 @@ These integrations are provided by Ace Data Cloud and do not claim endorsement b
 
 > **PyPI availability (verified 2026-11-07):** the aggregate and all five service distributions are published at version 0.1.4. Install by the exact PyPI package/version below, or use the unchanged GitHub release wheels.
 
+MiniMax H3 and Kling use their GitHub release wheels while their PyPI projects await publication.
+
 | Service | Distribution | Install in Langflow's Python environment |
 | --- | --- | --- |
 | Suno | `lfx-acedatacloud-suno` | `python -m pip install "lfx-acedatacloud-suno==0.1.4"` |
@@ -38,8 +40,8 @@ These integrations are provided by Ace Data Cloud and do not claim endorsement b
 | Fish Audio | `lfx-acedatacloud-fish-audio` | `python -m pip install "lfx-acedatacloud-fish-audio==0.1.9"` |
 | Qwen Image | `lfx-acedatacloud-qwen-image` | `python -m pip install "lfx-acedatacloud-qwen-image==0.1.9"` |
 | Grok Video | `lfx-acedatacloud-grok-video` | `python -m pip install "lfx-acedatacloud-grok-video==0.1.9"` |
-| MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"` |
-| Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
+| MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_minimax_h3-0.1.9-py3-none-any.whl"` |
+| Kling | `lfx-acedatacloud-kling` | `python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_kling-0.1.9-py3-none-any.whl"` |
 
 Each service package registers only Generate and Retrieve Task under **Components → service name by Ace Data Cloud**, with no chat provider or aggregate dependency. Restart an existing server after installation. Each wheel includes matching no-key flows in its Python package's `examples/` directory.
 

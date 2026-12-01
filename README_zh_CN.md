@@ -29,6 +29,8 @@
 
 > **PyPI 状态（2026-11-07已核验）：** 合集及五个独立服务包均已发布0.1.4。可按下方精确PyPI包名/版本安装，也可继续使用原GitHub Release wheel。
 
+MiniMax H3 和 Kling 的 PyPI 项目待发布，当前可安装 GitHub Release 的 wheel。
+
 | 服务 | 发行包 | 在 Langflow 同一 Python 环境安装 |
 | --- | --- | --- |
 | Suno | `lfx-acedatacloud-suno` | `python -m pip install "lfx-acedatacloud-suno==0.1.4"` |
@@ -40,8 +42,8 @@
 | Fish Audio | `lfx-acedatacloud-fish-audio` | `python -m pip install "lfx-acedatacloud-fish-audio==0.1.9"` |
 | Qwen Image | `lfx-acedatacloud-qwen-image` | `python -m pip install "lfx-acedatacloud-qwen-image==0.1.9"` |
 | Grok Video | `lfx-acedatacloud-grok-video` | `python -m pip install "lfx-acedatacloud-grok-video==0.1.9"` |
-| MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"` |
-| Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
+| MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_minimax_h3-0.1.9-py3-none-any.whl"` |
+| Kling | `lfx-acedatacloud-kling` | `python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_kling-0.1.9-py3-none-any.whl"` |
 
 每包只注册本服务的 Generate 和 Retrieve Task 两个节点，分类为 **服务名 by Ace Data Cloud**，不安装完整合集、不注册聊天 Provider。安装后重启服务器。每个 wheel 的 Python 包内 `examples/` 附生成与纯查询两份无 Key 流程。
 

@@ -7,11 +7,11 @@ Generate video from text with MiniMax H3. The independent package provides **Min
 ## Install
 
 ```bash
-python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"
+python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_minimax_h3-0.1.9-py3-none-any.whl"
 lfx extension list
 ```
 
-The [GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.9) also provides the standalone wheel. Install it in the same Python environment as Langflow 1.12.5 or later, then restart the host. The independent package can coexist with the aggregate. Use the credential-free example flows bundled in `lfx_acedatacloud_minimax_h3/examples/`.
+The command installs the standalone wheel from the [GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.9). Install it in the same Python environment as Langflow 1.12.5 or later, then restart the host. The independent package can coexist with the aggregate. Use the credential-free example flows bundled in `lfx_acedatacloud_minimax_h3/examples/`.
 
 ## Connect your application API key
 
