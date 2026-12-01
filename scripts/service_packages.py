@@ -20,6 +20,11 @@ SERVICES = {
     "seedream": ("seedream", "Seedream", "Image"),
     "wan": ("wan", "Wan", "Clapperboard"),
     "flux": ("flux", "Flux Image", "Image"),
+    "fish-audio": ("fish_audio", "Fish Audio", "Music"),
+    "qwen-image": ("qwen_image", "Qwen Image", "Image"),
+    "grok-video": ("grok", "Grok Video", "Clapperboard"),
+    "minimax-h3": ("minimax_h3", "MiniMax H3", "Clapperboard"),
+    "kling": ("kling", "Kling", "Clapperboard"),
 }
 SERVICE_ROUTES = {
     "acemusic": ("/acemusic/audios", "/acemusic/tasks"),
@@ -34,9 +39,27 @@ SERVICE_ROUTES = {
     "seedream": ("/seedream/images", "/seedream/tasks"),
     "wan": ("/wan/videos", "/wan/tasks"),
     "flux": ("/flux/images", "/flux/tasks"),
+    "fish-audio": ("/fish/tts", "/fish/tasks"),
+    "qwen-image": ("/qwen-image/images", "/qwen-image/tasks"),
+    "grok-video": ("/grok/videos", "/grok/tasks"),
+    "minimax-h3": ("/minimax/videos", "/minimax/tasks"),
+    "kling": ("/kling/videos", "/kling/tasks"),
 }
 AUTHORED_GUIDES = frozenset(
-    {"acemusic", "veo", "google-search", "midjourney", "seedream", "wan", "flux"}
+    {
+        "acemusic",
+        "veo",
+        "google-search",
+        "midjourney",
+        "seedream",
+        "wan",
+        "flux",
+        "fish-audio",
+        "qwen-image",
+        "grok-video",
+        "minimax-h3",
+        "kling",
+    }
 )
 
 
