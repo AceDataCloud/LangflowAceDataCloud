@@ -40,6 +40,17 @@ jobs:
             services=(midjourney)
           else
             services=(suno seedance happyhorse gpt-image nano-banana)
+            if jq -e --arg version "$aggregate_version" '.assets | map(.name) | sort == ["lfx_acedatacloud-" + $version + "-py3-none-any.whl", "lfx_acedatacloud-" + $version + ".tar.gz"]' "$RUNNER_TEMP/github-release.json" >/dev/null; then
+              gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" | jq -e '
+                first(.[] | select((.draft or .prerelease) | not) | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")) | . as $release |
+                  ($release.tag_name | ltrimstr("v")) as $version |
+                  select(all(["suno", "seedance", "happyhorse", "gpt_image", "nano_banana"][]; . as $service |
+                    any($release.assets[]; .name == "lfx_acedatacloud_" + $service + "-" + $version + "-py3-none-any.whl"))))
+              ' > "$RUNNER_TEMP/standalone-release.json"
+              mv "$RUNNER_TEMP/standalone-release.json" "$RUNNER_TEMP/github-release.json"
+              release_tag=$(jq -er .tag_name "$RUNNER_TEMP/github-release.json")
+              release_version=${release_tag#v}
+            fi
             for service in acemusic veo google-search seedream wan flux fish-audio qwen-image grok-video minimax-h3 kling; do
               wheel=lfx_acedatacloud_${service//-/_}-$release_version-py3-none-any.whl
               if jq -er --arg wheel "$wheel" '.assets | any(.name == $wheel)' "$RUNNER_TEMP/github-release.json" > /dev/null; then

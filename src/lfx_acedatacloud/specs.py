@@ -274,15 +274,6 @@ SERVICES: dict[str, Service] = {
             Field("source_image_url", "Source face URL"),
             Field("target_image_url", "Target image URL"),
         ),
-        advanced=(
-            "mode",
-            "face_model_version",
-            "need_rotate_detection",
-            "age",
-            "gender",
-            "callback_url",
-            "async",
-        ),
     ),
     "midjourney": Service(
         "midjourney",
@@ -395,4 +386,15 @@ FACE_PATHS = {
     "swap": "/face/swap",
     "cartoon": "/face/cartoon",
     "liveness": "/face/detect-live",
+}
+
+
+FACE_PARAMETERS = {
+    "keypoints": ("mode", "face_model_version", "need_rotate_detection"),
+    "beautify": ("smoothing", "whitening", "face_lifting", "eye_enlarging"),
+    "age": ("age_infos",),
+    "gender": ("gender_infos",),
+    "swap": ("timeout", "callback_url", "async"),
+    "cartoon": (),
+    "liveness": ("face_model_version",),
 }

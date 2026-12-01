@@ -10,7 +10,7 @@ on:
       scope:
         description: Distributions to publish from the selected release
         type: choice
-        options: [existing, acemusic, veo-google-search, seedream-wan, suno-seedance, flux, five-public-media, minimax-h3, kling, midjourney]
+        options: [aggregate, existing, acemusic, veo-google-search, seedream-wan, suno-seedance, flux, five-public-media, minimax-h3, kling, midjourney]
         default: existing
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       max-parallel: ${{ inputs.scope == 'five-public-media' && 1 || 4 }}
       matrix:
-        package: ${{ fromJSON(inputs.scope == 'midjourney' && '["lfx-acedatacloud-midjourney"]' || inputs.scope == 'minimax-h3' && '["lfx-acedatacloud-minimax-h3"]' || inputs.scope == 'kling' && '["lfx-acedatacloud-kling"]' || inputs.scope == 'five-public-media' && '["lfx-acedatacloud-fish-audio","lfx-acedatacloud-qwen-image","lfx-acedatacloud-grok-video","lfx-acedatacloud-minimax-h3","lfx-acedatacloud-kling"]' || inputs.scope == 'flux' && '["lfx-acedatacloud-flux"]' || inputs.scope == 'suno-seedance' && '["lfx-acedatacloud-suno","lfx-acedatacloud-seedance"]' || inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
+        package: ${{ fromJSON(inputs.scope == 'aggregate' && '["lfx-acedatacloud"]' || inputs.scope == 'midjourney' && '["lfx-acedatacloud-midjourney"]' || inputs.scope == 'minimax-h3' && '["lfx-acedatacloud-minimax-h3"]' || inputs.scope == 'kling' && '["lfx-acedatacloud-kling"]' || inputs.scope == 'five-public-media' && '["lfx-acedatacloud-fish-audio","lfx-acedatacloud-qwen-image","lfx-acedatacloud-grok-video","lfx-acedatacloud-minimax-h3","lfx-acedatacloud-kling"]' || inputs.scope == 'flux' && '["lfx-acedatacloud-flux"]' || inputs.scope == 'suno-seedance' && '["lfx-acedatacloud-suno","lfx-acedatacloud-seedance"]' || inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
       RELEASE_SCOPE: ${{ inputs.scope }}
@@ -56,7 +56,7 @@ jobs:
           tag_prefix = "midjourney-v" if os.environ["RELEASE_SCOPE"] == "midjourney" else "v"
           if not re.fullmatch(tag_prefix + r"[0-9]+\.[0-9]+\.[0-9]+", tag):
               raise SystemExit(f"Expected a stable {tag_prefix}X.Y.Z release tag")
-          if os.environ["RELEASE_SCOPE"] == "suno-seedance":
+          if os.environ["RELEASE_SCOPE"] in {"aggregate", "suno-seedance"}:
               with urllib.request.urlopen(f"https://pypi.org/pypi/{package}/json", timeout=60) as response:
                   project = json.load(response)
               if project["info"]["name"] != package or not project["urls"]:

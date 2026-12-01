@@ -180,7 +180,7 @@ langflow run
 | Veo | 文生视频 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/veo.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/veo.json) |
 | Google Search | 网页搜索，同步返回 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/google_search.json) | 无任务 ID |
 | Grok Video | 文生视频 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/grok.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/grok.json) |
-| Face Transform | 人脸关键点分析，同步返回 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/face_transform.json) | 无任务 ID |
+| Face Transform | [七个独立操作，需有权限的应用密钥](guides/face-transform.md) | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/face_transform.json) | 异步换脸可返回待处理任务 ID |
 | Midjourney | 生成一张图 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/midjourney.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/midjourney.json) |
 | Flux | 生成一张图 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/flux.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/flux.json) |
 | MiniMax H3 | 文生视频 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/minimax_h3.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/minimax_h3.json) |
