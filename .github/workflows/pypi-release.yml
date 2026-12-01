@@ -42,8 +42,9 @@ jobs:
           REQUIRE_AGGREGATE: ${{ inputs.require_aggregate }}
         run: |
           release_tag=${RELEASE_TAG:-$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)}
-          [[ "$release_tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
-          release_version=${release_tag#v}
+          version_tag=${release_tag#midjourney-}
+          [[ "$version_tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          release_version=${version_tag#v}
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$release_tag" --jq '.assets[].name' > "$RUNNER_TEMP/release-assets.txt"
           aggregate_status=$(curl --silent --show-error --retry 2 --output /dev/null --write-out '%{http_code}' "https://pypi.org/pypi/lfx-acedatacloud/$release_version/json")
           case "$aggregate_status" in
@@ -56,26 +57,31 @@ jobs:
           fi
           uv venv "$RUNNER_TEMP/pypi-venv"
           uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" 'lfx==1.12.6'
-          services=(suno seedance happyhorse gpt-image nano-banana)
-          for service in acemusic veo google-search seedream wan flux fish-audio qwen-image grok-video minimax-h3 kling; do
-            wheel=lfx_acedatacloud_${service//-/_}-$release_version-py3-none-any.whl
-            if ! grep -Fxq "$wheel" "$RUNNER_TEMP/release-assets.txt"; then
-              continue
-            fi
-            package="lfx-acedatacloud-$service"
-            status=$(curl --silent --show-error --retry 2 --output /dev/null --write-out '%{http_code}' "https://pypi.org/pypi/$package/$release_version/json")
-            case "$status" in
-              200) services+=("$service") ;;
-              404) echo "$package==$release_version is awaiting PyPI publication" ;;
-              *) echo "::error::PyPI returned HTTP $status for $package==$release_version"; exit 1 ;;
-            esac
-          done
+          if [[ "$release_tag" == midjourney-v* ]]; then
+            grep -Fxq "lfx_acedatacloud_midjourney-$release_version-py3-none-any.whl" "$RUNNER_TEMP/release-assets.txt"
+            services=(midjourney)
+          else
+            services=(suno seedance happyhorse gpt-image nano-banana)
+            for service in acemusic veo google-search seedream wan flux fish-audio qwen-image grok-video minimax-h3 kling; do
+              wheel=lfx_acedatacloud_${service//-/_}-$release_version-py3-none-any.whl
+              if ! grep -Fxq "$wheel" "$RUNNER_TEMP/release-assets.txt"; then
+                continue
+              fi
+              package="lfx-acedatacloud-$service"
+              status=$(curl --silent --show-error --retry 2 --output /dev/null --write-out '%{http_code}' "https://pypi.org/pypi/$package/$release_version/json")
+              case "$status" in
+                200) services+=("$service") ;;
+                404) echo "$package==$release_version is awaiting PyPI publication" ;;
+                *) echo "::error::PyPI returned HTTP $status for $package==$release_version"; exit 1 ;;
+              esac
+            done
+          fi
           requirements=()
           for service in "${services[@]}"; do
             package="lfx-acedatacloud-$service"
             requirement="$package"
             case "$service" in
-              acemusic|veo|google-search|seedream|wan|flux|fish-audio|qwen-image|grok-video|minimax-h3|kling) requirement="$package==$release_version" ;;
+              acemusic|veo|google-search|seedream|wan|flux|fish-audio|qwen-image|grok-video|minimax-h3|kling|midjourney) requirement="$package==$release_version" ;;
             esac
             requirements+=("$requirement")
             uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" "$requirement"
@@ -90,7 +96,7 @@ jobs:
           fi
           uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" "lfx-acedatacloud==$release_version"
           "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services "${services[@]}" --aggregate --output pypi-evidence/with-aggregate.json
-          uv pip uninstall --python "$RUNNER_TEMP/pypi-venv/bin/python" lfx-acedatacloud-suno
+          uv pip uninstall --python "$RUNNER_TEMP/pypi-venv/bin/python" "lfx-acedatacloud-${services[0]}"
           "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services "${services[@]:1}" --aggregate --output pypi-evidence/after-uninstall.json
       - uses: actions/upload-artifact@v4
         with:

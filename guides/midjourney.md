@@ -1,13 +1,15 @@
 # Midjourney by Ace Data Cloud for Langflow
 
+![Midjourney](https://cdn.acedata.cloud/wto43b.png)
+
 Install **Midjourney Generate** and **Midjourney Retrieve Task** for text-to-image workflows in Langflow 1.12.5 or later.
 
 ## Install
 
-This standalone package is a private preview for accounts with Midjourney access. Install it from the [complete source checkout](https://github.com/AceDataCloud/LangflowAceDataCloud) in Langflow's Python environment.
+Install the public wheel in Langflow's Python environment. Running the nodes requires an Ace Data Cloud application API key with existing Midjourney API access.
 
 ```bash
-python -m pip install ./packages/midjourney
+python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/midjourney-v0.1.9/lfx_acedatacloud_midjourney-0.1.9-py3-none-any.whl"
 lfx extension list
 ```
 
@@ -15,7 +17,7 @@ Restart Langflow. Find **Midjourney by Ace Data Cloud** under Components. The wh
 
 ## Connect your application API key
 
-1. Copy your application API key from the [Applications console](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) or create one under **Manage Keys**. If you restrict **Allowed APIs**, allow `/midjourney/imagine` and `/midjourney/tasks`.
+1. In the [Applications console](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen), use an application with existing Midjourney API access. Copy its API key or create an integration key under **Manage Keys**. If you restrict **Allowed APIs**, allow `/midjourney/imagine` and `/midjourney/tasks`.
 2. In **Settings → Global Variables → Add New**, create a **Credential** named `ACEDATACLOUD_API_KEY` and save the raw token. In both nodes, bind **Ace Data Cloud API key** to that Credential.
 
 ## Generate and retrieve
@@ -26,4 +28,4 @@ The reader sends `POST /midjourney/tasks` with the original task ID. A successfu
 
 Check [current model pricing](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) before submission and match the original task or trace to a record in [Usage History](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen).
 
-[API reference](https://platform.acedata.cloud/documents/midjourney-imagine) · [简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/midjourney_zh_CN.md)
+[API definitions](https://platform.acedata.cloud/api/v1/services/midjourney/?lang=en) · [简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/midjourney_zh_CN.md)

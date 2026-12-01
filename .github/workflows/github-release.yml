@@ -25,21 +25,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LANGFLOW_CONFIG_DIR: ${{ runner.temp }}/langflow-github-install
+          PUBLISHED_TAG: ${{ github.event.release.tag_name }}
         run: |
           gh api repos/AceDataCloud/LangflowAceDataCloud/releases/latest > "$RUNNER_TEMP/github-release.json"
-          release_version=$(jq -er .tag_name "$RUNNER_TEMP/github-release.json")
-          [[ "$release_version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
-          release_tag=$release_version
-          release_version=${release_version#v}
+          aggregate_tag=$(jq -er .tag_name "$RUNNER_TEMP/github-release.json")
+          [[ "$aggregate_tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          aggregate_version=${aggregate_tag#v}
+          release_tag=$aggregate_tag
+          release_version=$aggregate_version
+          if [[ "$PUBLISHED_TAG" == midjourney-v* ]]; then
+            [[ "$PUBLISHED_TAG" =~ ^midjourney-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+            release_tag=$PUBLISHED_TAG
+            release_version=${PUBLISHED_TAG#midjourney-v}
+            services=(midjourney)
+          else
+            services=(suno seedance happyhorse gpt-image nano-banana)
+            for service in acemusic veo google-search seedream wan flux fish-audio qwen-image grok-video minimax-h3 kling; do
+              wheel=lfx_acedatacloud_${service//-/_}-$release_version-py3-none-any.whl
+              if jq -er --arg wheel "$wheel" '.assets | any(.name == $wheel)' "$RUNNER_TEMP/github-release.json" > /dev/null; then
+                services+=("$service")
+              fi
+            done
+          fi
           uv venv "$RUNNER_TEMP/github-venv"
           uv pip install --python "$RUNNER_TEMP/github-venv/bin/python" 'lfx==1.12.6'
-          services=(suno seedance happyhorse gpt-image nano-banana)
-          for service in acemusic veo google-search seedream wan flux fish-audio qwen-image grok-video minimax-h3 kling; do
-            wheel=lfx_acedatacloud_${service//-/_}-$release_version-py3-none-any.whl
-            if jq -er --arg wheel "$wheel" '.assets | any(.name == $wheel)' "$RUNNER_TEMP/github-release.json" > /dev/null; then
-              services+=("$service")
-            fi
-          done
           wheels=()
           for service in "${services[@]}"; do
             url="https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/$release_tag/lfx_acedatacloud_${service//-/_}-$release_version-py3-none-any.whl"
@@ -50,9 +59,9 @@ jobs:
           done
           uv pip install --python "$RUNNER_TEMP/github-venv/bin/python" "${wheels[@]}"
           "$RUNNER_TEMP/github-venv/bin/python" scripts/check_service_install.py --services "${services[@]}" --output github-evidence/together.json
-          uv pip install --python "$RUNNER_TEMP/github-venv/bin/python" "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/$release_tag/lfx_acedatacloud-$release_version-py3-none-any.whl"
+          uv pip install --python "$RUNNER_TEMP/github-venv/bin/python" "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/$aggregate_tag/lfx_acedatacloud-$aggregate_version-py3-none-any.whl"
           "$RUNNER_TEMP/github-venv/bin/python" scripts/check_service_install.py --services "${services[@]}" --aggregate --output github-evidence/with-aggregate.json
-          uv pip uninstall --python "$RUNNER_TEMP/github-venv/bin/python" lfx-acedatacloud-suno
+          uv pip uninstall --python "$RUNNER_TEMP/github-venv/bin/python" "lfx-acedatacloud-${services[0]}"
           "$RUNNER_TEMP/github-venv/bin/python" scripts/check_service_install.py --services "${services[@]:1}" --aggregate --output github-evidence/after-uninstall.json
       - uses: actions/upload-artifact@v4
         with:
