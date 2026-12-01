@@ -1,13 +1,15 @@
 # Langflow 的 Midjourney by Ace Data Cloud
 
+![Midjourney](https://cdn.acedata.cloud/wto43b.png)
+
 Midjourney 独立包为 Langflow 1.12.5 及以上版本提供 **Midjourney Generate** 和 **Midjourney Retrieve Task**，用于从文本生成图片和查询原任务。
 
 ## 安装
 
-此独立包是面向已开通 Midjourney 权限账号的私有预览。请在 Langflow 使用的 Python 环境中，从[完整源码仓库](https://github.com/AceDataCloud/LangflowAceDataCloud)安装。
+请在 Langflow 使用的 Python 环境中安装公开 wheel。运行节点时，需要已有 Midjourney API 访问权限的 Ace Data Cloud 应用密钥。
 
 ```bash
-python -m pip install ./packages/midjourney
+python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/midjourney-v0.1.9/lfx_acedatacloud_midjourney-0.1.9-py3-none-any.whl"
 lfx extension list
 ```
 
@@ -15,7 +17,7 @@ lfx extension list
 
 ## 绑定应用 API Key
 
-1. 从 [Applications 控制台](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)复制应用 API Key，或通过 **Manage Keys** 创建。如果启用了 **Allowed APIs**，允许 `/midjourney/imagine` 和 `/midjourney/tasks`。
+1. 在 [Applications 控制台](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)打开已开通 Midjourney API 访问权限的应用。复制应用 API Key，或通过 **Manage Keys** 创建专用密钥。如果启用了 **Allowed APIs**，允许 `/midjourney/imagine` 和 `/midjourney/tasks`。
 2. 在 **Settings → Global Variables → Add New** 创建名为 `ACEDATACLOUD_API_KEY` 的 **Credential**，保存原始 token。两个节点的 **Ace Data Cloud API key** 都绑定到该变量。
 
 ## 生成与查询
@@ -26,4 +28,4 @@ lfx extension list
 
 提交前查看[当前模型价格](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)。可在[用量记录](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)中核对原任务或 Trace ID。
 
-[API 参考](https://platform.acedata.cloud/documents/midjourney-imagine) · [English](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/midjourney.md)
+[API 定义](https://platform.acedata.cloud/api/v1/services/midjourney/?lang=en) · [English](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/midjourney.md)

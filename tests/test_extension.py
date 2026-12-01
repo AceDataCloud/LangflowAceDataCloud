@@ -432,6 +432,24 @@ def test_pending_trace_without_task_id_remains_queryable() -> None:
     assert result["trace_id"] == "known-trace"
 
 
+def test_midjourney_preview_requires_a_terminal_marker() -> None:
+    preview = {
+        "id": "task-1",
+        "response": {"raw_image_url": "https://example.org/preview.png"},
+    }
+    pending = normalize(
+        preview, service="midjourney", retrieved=True, requested_task_id="task-1"
+    )
+    assert pending["status"] == "pending" and pending["media_urls"] == []
+
+    preview["finished_at"] = 1791504000
+    completed = normalize(
+        preview, service="midjourney", retrieved=True, requested_task_id="task-1"
+    )
+    assert completed["status"] == "succeeded"
+    assert completed["media_urls"] == ["https://example.org/preview.png"]
+
+
 def test_pending_preview_is_not_a_completed_result() -> None:
     result = normalize(
         {

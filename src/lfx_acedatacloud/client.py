@@ -193,7 +193,9 @@ def normalize(
     completed_by_record = bool(
         retrieved and isinstance(body, dict) and body.get("finished_at") and response
     )
-    completed_by_url = bool(retrieved and urls and not states)
+    completed_by_url = bool(
+        retrieved and service != "midjourney" and urls and not states
+    )
     if (
         service == "acemusic"
         and isinstance(response, dict)

@@ -85,10 +85,8 @@ def generated_files() -> dict[Path, str]:
         generation_route, task_route = SERVICE_ROUTES[slug]
         operation = "generation and same-task retrieval" if task_route else "search"
         task_config = "" if task_route else "\nhas-task = false"
-        private_classifier = (
-            '\nclassifiers = ["Private :: Do Not Upload"]'
-            if slug == "midjourney"
-            else ""
+        access_requirement = (
+            ". Requires existing Midjourney API access." if slug == "midjourney" else ""
         )
         files[
             directory / "pyproject.toml"
@@ -100,12 +98,12 @@ build-backend = "hatchling.build"
 [project]
 name = "{distribution}"
 version = "{version}"
-description = "{display}: {operation} for Langflow"
+description = "{display}: {operation} for Langflow{access_requirement}"
 readme = "README.md"
 requires-python = ">=3.10,<3.15"
 license = "MIT"
 authors = [{{name = "Ace Data Cloud", email = "dev@acedata.cloud"}}]
-keywords = ["langflow", "lfx", "{slug}", "acedatacloud"]{private_classifier}
+keywords = ["langflow", "lfx", "{slug}", "acedatacloud"]
 dependencies = ["lfx>=1.12.5,<2", "httpx>=0.24,<1"]
 
 [project.urls]
