@@ -120,7 +120,7 @@ jobs:
                   break
           else:
               raise SystemExit(f"PyPI had not indexed all files for {package}=={version}")
-          required_text = ["Initialize General Application", "Manage Keys", "Allowed APIs", "Credential",
+          required_text = ["General application", "Manage Keys", "Allowed APIs", "Credential",
                            "utm_source=", "utm_medium=", "utm_campaign="]
           if package == "lfx-acedatacloud-acemusic":
               required_text = ["application API key", "/acemusic/audios", "/acemusic/tasks", "Assets", "v1.1"]

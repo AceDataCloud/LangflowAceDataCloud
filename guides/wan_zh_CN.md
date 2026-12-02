@@ -15,7 +15,7 @@ lfx extension list
 
 ## 绑定应用 API Key
 
-应用页还没有通用应用时，先点击 **初始化通用应用（Initialize General Application）**。
+在应用页打开**通用应用**。
 
 1. 从 [Applications 控制台](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)复制应用 API Key，或通过 **Manage Keys** 创建。如果启用了 **Allowed APIs**，允许 `/wan/videos` 和 `/wan/tasks`。
 2. 在 **Settings → Global Variables → Add New** 创建名为 `ACEDATACLOUD_API_KEY` 的 **Credential**，保存原始 token。两个节点的 **Ace Data Cloud API key** 都绑定到该变量。

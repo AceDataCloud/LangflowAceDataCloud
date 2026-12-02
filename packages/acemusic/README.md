@@ -6,7 +6,7 @@ Restart Langflow and search Components for **ACE Music**. The standalone package
 
 ## Connect your application API key
 
-1. Open the [Applications console](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen). If there is no General application yet, choose **Initialize General Application**.
+1. Open the [Applications console](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen). Open **General application**.
 2. Copy your application API key or create one under **Manage Keys**. If the key uses **Allowed APIs**, allow `/acemusic/audios` and `/acemusic/tasks`. Add `/acemusic/assets` if you use the Assets node.
 3. In Langflow, open **Settings → Global Variables → Add New** and create a **Credential** named `ACEDATACLOUD_API_KEY`. Save the token and bind the appropriate nodes to that Credential.
 

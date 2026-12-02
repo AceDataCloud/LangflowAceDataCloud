@@ -11,7 +11,7 @@ lfx extension list
 
 组件分类为 **Google Search by Ace Data Cloud**。安装包内 `lfx_acedatacloud_google_search/examples/google_search.json` 是无密钥示例。合集与独立包使用不同的组件 ID，可同时安装。
 
-应用页还没有通用应用时，先点击 **初始化通用应用（Initialize General Application）**。
+在应用页打开**通用应用**。
 
 1. 在 [Applications 控制台](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)复制应用 API Key，或通过 **Manage Keys** 创建。如果启用了 **Allowed APIs**，允许 `/serp/google`。
 2. 在 Langflow 的 **Settings → Global Variables → Add New** 创建名为 `ACEDATACLOUD_API_KEY` 的 **Credential**，并在节点的 **Ace Data Cloud API key** 中绑定该变量。

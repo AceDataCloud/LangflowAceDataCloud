@@ -15,7 +15,7 @@ Find **Veo by Ace Data Cloud** in Components. Its wheel contains two credential-
 
 ## Connect your application API key
 
-If your account has no General application yet, choose **Initialize General Application** in the Applications console first.
+Open **General application** in the Applications console.
 
 1. Copy your key from the [Applications console](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen), or create one under **Manage Keys**. If the key uses **Allowed APIs**, allow `/veo/videos` and `/veo/tasks`.
 2. In Langflow, open **Settings → Global Variables → Add New**. Create a **Credential** named `ACEDATACLOUD_API_KEY` and save the raw token. In both nodes, bind **Ace Data Cloud API key** to that Credential.

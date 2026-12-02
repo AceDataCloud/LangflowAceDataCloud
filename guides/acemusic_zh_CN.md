@@ -6,7 +6,7 @@
 
 ## 绑定应用 API Key
 
-1. 打开 [Applications 控制台](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)。应用页还没有通用应用时，先点击 **初始化通用应用（Initialize General Application）**。
+1. 打开 [Applications 控制台](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)。打开**通用应用**。
 2. 复制应用 API Key，或通过 **Manage Keys** 创建。如果启用了 **Allowed APIs**，允许 `/acemusic/audios` 和 `/acemusic/tasks`。使用 Assets 节点时再允许 `/acemusic/assets`。
 3. 在 Langflow 中打开 **Settings → Global Variables → Add New**，创建名为 `ACEDATACLOUD_API_KEY` 的 **Credential**，保存后绑定到对应节点。
 
