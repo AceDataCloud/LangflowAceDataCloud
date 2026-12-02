@@ -24,6 +24,7 @@ def main() -> None:
     parser.add_argument("--release", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--langflow-version", required=True)
+    parser.add_argument("--examples", type=Path)
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parents[1]
@@ -57,11 +58,26 @@ def main() -> None:
                 "form": "accepted",
             }
         )
-    if len(components) != 34:
-        raise RuntimeError(f"Expected 34 service components, got {len(components)}")
+    from lfx_acedatacloud.specs import SERVICES
+
+    expected_components = sum(1 + bool(spec.task_path) for spec in SERVICES.values())
+    if (package_root / "components/acedatacloud/acemusic_assets.py").is_file():
+        expected_components += 1
+        if not any(
+            item["display_name"] == "ACE Music Assets by Ace Data Cloud"
+            for item in components
+        ):
+            raise RuntimeError(
+                "The installed ACE Music Assets component was not registered"
+            )
+    if len(components) != expected_components:
+        raise RuntimeError(
+            f"Expected {expected_components} service components, got {len(components)}"
+        )
 
     flows = []
-    for path in sorted((repo_root / "examples").rglob("*.json")):
+    examples = args.examples or repo_root / "examples"
+    for path in sorted(examples.rglob("*.json")):
         payload = json.loads(path.read_text())
         for node in payload["data"]["nodes"]:
             key_field = node["data"]["node"]["template"].get("api_key")
@@ -72,7 +88,7 @@ def main() -> None:
             raise RuntimeError(f"Graph parser lost nodes: {path.name}")
         flows.append(
             {
-                "path": str(path.relative_to(repo_root)),
+                "path": str(Path("examples") / path.relative_to(examples)),
                 "nodes": len(graph.vertices),
                 "parse": "accepted",
             }

@@ -75,6 +75,12 @@ SERVICES: dict[str, Service] = {
                 default="acemusic-v1.1",
                 options=("acemusic-v1.1", "acemusic-v1"),
             ),
+            Field("asset_id", "Reference asset ID"),
+            Field(
+                "asset_type",
+                "Reference asset type",
+                options=("", "midi", "image", "video"),
+            ),
         ),
         fixed=(("action", "generate"), ("custom", False)),
         advanced=("async",),
@@ -195,11 +201,16 @@ SERVICES: dict[str, Service] = {
         "/veo/tasks",
         (
             Field("prompt", "Prompt", "multiline", required=True),
-            Field("model", "Model", default="veo31-fast", options=("veo31-fast",)),
+            Field(
+                "model",
+                "Model",
+                default="veo31-fast",
+                options=("veo31-fast", "veo31", "veo3-fast", "veo3"),
+            ),
             Field("aspect_ratio", "Aspect ratio", default="16:9"),
         ),
         fixed=(("action", "text2video"),),
-        advanced=("resolution", "callback_url", "async"),
+        advanced=("resolution", "translation", "callback_url", "async"),
     ),
     "google_search": Service(
         "google_search",
@@ -262,15 +273,6 @@ SERVICES: dict[str, Service] = {
             Field("image_url", "Image URL"),
             Field("source_image_url", "Source face URL"),
             Field("target_image_url", "Target image URL"),
-        ),
-        advanced=(
-            "mode",
-            "face_model_version",
-            "need_rotate_detection",
-            "age",
-            "gender",
-            "callback_url",
-            "async",
         ),
     ),
     "midjourney": Service(
@@ -384,4 +386,15 @@ FACE_PATHS = {
     "swap": "/face/swap",
     "cartoon": "/face/cartoon",
     "liveness": "/face/detect-live",
+}
+
+
+FACE_PARAMETERS = {
+    "keypoints": ("mode", "face_model_version", "need_rotate_detection"),
+    "beautify": ("smoothing", "whitening", "face_lifting", "eye_enlarging"),
+    "age": ("age_infos",),
+    "gender": ("gender_infos",),
+    "swap": ("timeout", "callback_url", "async"),
+    "cartoon": (),
+    "liveness": ("face_model_version",),
 }

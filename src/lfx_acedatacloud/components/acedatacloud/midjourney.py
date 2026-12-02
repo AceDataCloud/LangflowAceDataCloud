@@ -4,8 +4,9 @@ from lfx_acedatacloud.components.base import AceGenerationComponent, generation_
 
 
 class MidjourneyGenerateComponent(AceGenerationComponent):
-    display_name = "Midjourney Generate"
-    description = "Run the Ace Data Cloud Midjourney first-run API action."
-    icon = "Bot"
+    display_name = "Midjourney Generate by Ace Data Cloud"
+    description = "Generate a Midjourney image from text."
+    icon = "Image"
+    documentation = "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/midjourney.md"
     service_name = "midjourney"
     inputs = generation_inputs("midjourney")

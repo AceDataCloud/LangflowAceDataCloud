@@ -58,7 +58,7 @@
                 "list": false,
                 "show": true,
                 "multiline": true,
-                "value": "\"\"\"Veo task reader.\"\"\"\n\nfrom lfx_acedatacloud.components.base import AceTaskComponent, task_inputs\n\n\nclass VeoRetrieveTaskComponent(AceTaskComponent):\n    display_name = \"Veo Retrieve Task\"\n    description = \"Read a submitted task without starting another paid generation.\"\n    icon = \"Bot\"\n    service_name = \"veo\"\n    inputs = task_inputs(\"veo\")\n",
+                "value": "\"\"\"Veo task reader.\"\"\"\n\nfrom lfx_acedatacloud.components.base import AceTaskComponent, task_inputs\n\n\nclass VeoRetrieveTaskComponent(AceTaskComponent):\n    display_name = \"Veo Retrieve Task by Ace Data Cloud\"\n    description = \"Retrieve the result of an existing Veo task.\"\n    icon = \"Clapperboard\"\n    documentation = (\n        \"https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/veo.md\"\n    )\n    service_name = \"veo\"\n    inputs = task_inputs(\"veo\")\n",
                 "fileTypes": [],
                 "file_path": "",
                 "password": false,
@@ -144,13 +144,13 @@
                 "_input_type": "MessageTextInput"
               }
             },
-            "description": "Read a submitted task without starting another paid generation.",
-            "icon": "Bot",
+            "description": "Retrieve the result of an existing Veo task.",
+            "icon": "Clapperboard",
             "base_classes": [
               "JSON"
             ],
-            "display_name": "Veo Retrieve Task",
-            "documentation": "",
+            "display_name": "Veo Retrieve Task by Ace Data Cloud",
+            "documentation": "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/veo.md",
             "minimized": false,
             "custom_fields": {},
             "output_types": [],
@@ -185,7 +185,7 @@
             "edited": false,
             "metadata": {
               "module": "_lfx_ext.official.ace_data_cloud.veo_task",
-              "code_hash": "4a0d6044e1fb",
+              "code_hash": "ee0c653667ec",
               "dependencies": {
                 "total_dependencies": 1,
                 "dependencies": [
@@ -199,7 +199,7 @@
             "tool_mode": false,
             "extension": "lfx-acedatacloud",
             "bundle": "ace_data_cloud",
-            "extension_version": "0.1.1",
+            "extension_version": "0.1.6",
             "namespaced_id": "ext:ace_data_cloud:VeoRetrieveTaskComponent@official",
             "name": "VeoRetrieveTaskComponent"
           },
@@ -560,7 +560,6 @@
   },
   "description": "No-key read-only task lookup. Enter an existing task ID; this flow never submits a new generation.",
   "endpoint_name": "acedatacloud_veo_retrieve",
-  "id": "9c0cce10-b527-5839-a895-532bb3047fad",
   "is_component": false,
   "last_tested_version": "1.12.5",
   "locked": false,

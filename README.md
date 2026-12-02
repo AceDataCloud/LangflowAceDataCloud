@@ -1,14 +1,12 @@
 # Ace Data Cloud for Langflow
 
-The [ACE Music source integration](guides/acemusic.md) adds Generate and Retrieve Task components, also buildable as a separate service wheel.
-
-The [ACE Music source integration](guides/acemusic.md) adds Generate and Retrieve Task components, also buildable as a separate service wheel.
+The [ACE Music integration](guides/acemusic.md) provides Generate, Retrieve Task and Assets in the [aggregate and standalone wheels](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest).
 
 Use Ace Data Cloud chat models and service components in Langflow 1.12.5 or later. One Extension Bundle supplies a named **Ace Data Cloud** model provider and separate components for 17 image, video, audio, search, and face service families. The examples contain no credentials.
 
 [简体中文教程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/README_zh_CN.md) · [Current models and prices](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [Source](https://github.com/AceDataCloud/LangflowAceDataCloud)
 
-> **Version 0.1.4:** install the aggregate or a single service using the wheels in the [GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4). [Official Langflow default inclusion](https://github.com/langflow-ai/langflow/pull/15659) remains under review.
+Install the aggregate or a single service from the [latest GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest). [Official Langflow default inclusion](https://github.com/langflow-ai/langflow/pull/15659) remains under review.
 
 
 ## Find the service you already know
@@ -29,6 +27,8 @@ These integrations are provided by Ace Data Cloud and do not claim endorsement b
 
 > **PyPI availability (verified 2026-11-07):** the aggregate and all five service distributions are published at version 0.1.4. Install by the exact PyPI package/version below, or use the unchanged GitHub release wheels.
 
+MiniMax H3 and Kling use their GitHub release wheels while their PyPI projects await publication.
+
 | Service | Distribution | Install in Langflow's Python environment |
 | --- | --- | --- |
 | Suno | `lfx-acedatacloud-suno` | `python -m pip install "lfx-acedatacloud-suno==0.1.4"` |
@@ -36,22 +36,30 @@ These integrations are provided by Ace Data Cloud and do not claim endorsement b
 | HappyHorse | `lfx-acedatacloud-happyhorse` | `python -m pip install "lfx-acedatacloud-happyhorse==0.1.4"` |
 | GPT Image | `lfx-acedatacloud-gpt-image` | `python -m pip install "lfx-acedatacloud-gpt-image==0.1.4"` |
 | Nano Banana | `lfx-acedatacloud-nano-banana` | `python -m pip install "lfx-acedatacloud-nano-banana==0.1.4"` |
+| Flux Image | `lfx-acedatacloud-flux` | `python -m pip install "lfx-acedatacloud-flux==0.1.8"` |
+| Fish Audio | `lfx-acedatacloud-fish-audio` | `python -m pip install "lfx-acedatacloud-fish-audio==0.1.9"` |
+| Qwen Image | `lfx-acedatacloud-qwen-image` | `python -m pip install "lfx-acedatacloud-qwen-image==0.1.9"` |
+| Grok Video | `lfx-acedatacloud-grok-video` | `python -m pip install "lfx-acedatacloud-grok-video==0.1.9"` |
+| MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_minimax_h3-0.1.9-py3-none-any.whl"` |
+| Kling | `lfx-acedatacloud-kling` | `python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_kling-0.1.9-py3-none-any.whl"` |
 
 Each service package registers only Generate and Retrieve Task under **Components → service name by Ace Data Cloud**, with no chat provider or aggregate dependency. Restart an existing server after installation. Each wheel includes matching no-key flows in its Python package's `examples/` directory.
 
-Service flows use `ext:ace_<service>:*` IDs. Root `examples/` keep aggregate `ext:ace_data_cloud:*` IDs and require the aggregate. All five packages can coexist; with the aggregate installed, both categories remain so saved flows keep their IDs. Installation does not migrate saved nodes.
+For new standalone builds, see [Veo](guides/veo.md), [Midjourney](guides/midjourney.md), [Seedream](guides/seedream.md), or [Wan](guides/wan.md) for generation and same-task retrieval. [Google Search](guides/google-search.md) provides one synchronous search node.
+
+Service flows use `ext:ace_<service>:*` IDs. Root `examples/` keep aggregate `ext:ace_data_cloud:*` IDs and require the aggregate. The standalone packages can coexist; with the aggregate installed, both categories remain so saved flows keep their IDs. Installation does not migrate saved nodes.
 
 ### Install the aggregate and native chat provider
 
 ```bash
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install "langflow==1.12.6" "lfx-acedatacloud==0.1.4"
+uv pip install "langflow==1.12.6" lfx-acedatacloud
 lfx extension list
 langflow run
 ```
 
-The [v0.1.4 GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4) provides the same six distributions as wheels and source archives. The aggregate wheel is `lfx_acedatacloud-0.1.4-py3-none-any.whl`. Install downloaded wheels in the server's Python environment, then restart. The aggregate exposes 17 generation actions, 15 task readers and the named Ace Data Cloud model provider under **Components → Ace Data Cloud**.
+The [latest GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest) also provides the aggregate and public standalone distributions as wheels and source archives. Install downloaded wheels in the server's Python environment, then restart. The aggregate exposes 17 generation actions, 15 task readers and the named Ace Data Cloud model provider under **Components → Ace Data Cloud**.
 
 ![Historical Ace component group on Langflow 1.12.5](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.4/_assets/tutorial/04-service-components.png)
 
@@ -168,7 +176,7 @@ The exact public routes, default values, and proof level for each action are in 
 | Veo | Generate text-to-video | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/veo.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/veo.json) |
 | Google Search | Web search, synchronous | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/google_search.json) | No task ID |
 | Grok Video | Generate text-to-video | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/grok.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/grok.json) |
-| Face Transform | Analyze face keypoints, synchronous | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/face_transform.json) | No task ID |
+| Face Transform | [Seven actions with an authorized application key](guides/face-transform.md) | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/face_transform.json) | Optional pending ID for asynchronous Face Swap |
 | Midjourney | Imagine one image | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/midjourney.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/midjourney.json) |
 | Flux | Generate one image | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/flux.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/flux.json) |
 | MiniMax H3 | Generate text-to-video | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/minimax_h3.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/minimax_h3.json) |

@@ -16,6 +16,7 @@ from lfx_acedatacloud.client import AceAPIError, normalize, post_json, scrub
 from lfx_acedatacloud.components.acedatacloud.fish_audio_task import (
     FishAudioRetrieveTaskComponent,
 )
+from lfx_acedatacloud.components.acedatacloud.google_search import GoogleSearchComponent
 from lfx_acedatacloud.components.acedatacloud.gpt_image import GPTImageGenerateComponent
 from lfx_acedatacloud.components.acedatacloud.gpt_image_task import (
     GPTImageRetrieveTaskComponent,
@@ -24,6 +25,8 @@ from lfx_acedatacloud.components.acedatacloud.midjourney_task import (
     MidjourneyRetrieveTaskComponent,
 )
 from lfx_acedatacloud.components.acedatacloud.suno_task import SunoRetrieveTaskComponent
+from lfx_acedatacloud.components.acedatacloud.veo import VeoGenerateComponent
+from lfx_acedatacloud.components.acedatacloud.veo_task import VeoRetrieveTaskComponent
 from lfx_acedatacloud.components.base import _payload, generation_inputs
 from lfx_acedatacloud.provider import (
     API_BASE,
@@ -42,14 +45,16 @@ def test_manifest_loads_every_named_service_and_its_task_reader() -> None:
     result = load_extension(ROOT)
     assert not result.errors
     names = {component.class_name for component in result.components}
-    assert len(names) == 34
+    assert len(names) == 35
     for slug, spec in SERVICES.items():
         related = [
             component
             for component in result.components
             if component.klass.service_name == slug
         ]
-        assert len(related) == (2 if spec.task_path else 1), slug
+        assert len(related) == (
+            1 + int(bool(spec.task_path)) + int(slug == "acemusic")
+        ), slug
         assert all(component.bundle == "ace_data_cloud" for component in related)
 
 
@@ -209,6 +214,116 @@ def test_protocol_special_cases() -> None:
         )
 
 
+def test_veo_text_model_and_same_task_contract(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = []
+
+    async def fake_post(path: str, key: str, body: dict, **_: object) -> dict:
+        assert key == "test-key"
+        calls.append((path, body))
+        if path == "/veo/videos":
+            return {"task_id": "original-task"}
+        return {
+            "id": "original-task",
+            "finished_at": "2026-11-30T00:00:00Z",
+            "response": {
+                "success": True,
+                "data": [{"video_url": "https://example.org/result.mp4"}],
+            },
+        }
+
+    monkeypatch.setattr("lfx_acedatacloud.components.base.post_json", fake_post)
+    generator = VeoGenerateComponent()
+    model_input = next(item for item in generator.inputs if item.name == "model")
+    assert model_input.value == "veo31-fast"
+    assert model_input.options == ["veo31-fast", "veo31", "veo3-fast", "veo3"]
+    generator.api_key = "test-key"
+    generator.prompt = "Snow falls on a cedar tree"
+    generator.model = "veo31"
+    generator.extra_parameters = {"async": True, "translation": True}
+    submitted = asyncio.run(generator.run())
+    assert submitted.data["status"] == "pending"
+
+    reader = VeoRetrieveTaskComponent()
+    reader.api_key = "test-key"
+    reader.submitted_task = submitted
+    result = asyncio.run(reader.run())
+    assert result.data["status"] == "succeeded"
+    assert result.data["media_urls"] == ["https://example.org/result.mp4"]
+    assert calls == [
+        (
+            "/veo/videos",
+            {
+                "action": "text2video",
+                "prompt": "Snow falls on a cedar tree",
+                "model": "veo31",
+                "aspect_ratio": "16:9",
+                "async": True,
+                "translation": True,
+            },
+        ),
+        ("/veo/tasks", {"action": "retrieve", "id": "original-task"}),
+    ]
+
+    calls.clear()
+    reader.submitted_task = None
+    reader.trace_id = "original-trace"
+    assert asyncio.run(reader.run()).data["task_id"] == "original-task"
+    assert calls == [
+        ("/veo/tasks", {"action": "retrieve", "trace_id": "original-trace"})
+    ]
+
+
+@pytest.mark.parametrize(
+    ("search_type", "filters", "result_field"),
+    [
+        ("search", {"range": "qdr:w"}, "organic"),
+        ("images", {"image_size": "4mp"}, "images"),
+    ],
+)
+def test_google_search_preserves_synchronous_results(
+    monkeypatch: pytest.MonkeyPatch,
+    search_type: str,
+    filters: dict,
+    result_field: str,
+) -> None:
+    calls = []
+    upstream = {
+        result_field: [{"title": "Langflow", "link": "https://www.langflow.org/"}]
+    }
+
+    async def fake_post(path: str, key: str, body: dict, **_: object) -> dict:
+        assert key == "test-key"
+        calls.append((path, body))
+        return upstream
+
+    monkeypatch.setattr("lfx_acedatacloud.components.base.post_json", fake_post)
+    search = GoogleSearchComponent()
+    search.api_key = "test-key"
+    search.query = " Langflow "
+    search.type = search_type
+    search.country = "us"
+    search.language = "en"
+    search.extra_parameters = filters
+    result = asyncio.run(search.run())
+    assert result.data["status"] == "succeeded"
+    assert result.data["task_id"] == ""
+    assert result.data["result"] == upstream
+    assert calls == [
+        (
+            "/serp/google",
+            {
+                "query": "Langflow",
+                "type": search_type,
+                "country": "us",
+                "language": "en",
+                "number": 3,
+                "page": 1,
+                **filters,
+            },
+        )
+    ]
+
+
 def test_submit_once_and_retrieve_same_task_without_regeneration(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -315,6 +430,24 @@ def test_pending_trace_without_task_id_remains_queryable() -> None:
     )
     assert result["status"] == "pending" and result["task_id"] == ""
     assert result["trace_id"] == "known-trace"
+
+
+def test_midjourney_preview_requires_a_terminal_marker() -> None:
+    preview = {
+        "id": "task-1",
+        "response": {"raw_image_url": "https://example.org/preview.png"},
+    }
+    pending = normalize(
+        preview, service="midjourney", retrieved=True, requested_task_id="task-1"
+    )
+    assert pending["status"] == "pending" and pending["media_urls"] == []
+
+    preview["finished_at"] = 1791504000
+    completed = normalize(
+        preview, service="midjourney", retrieved=True, requested_task_id="task-1"
+    )
+    assert completed["status"] == "succeeded"
+    assert completed["media_urls"] == ["https://example.org/preview.png"]
 
 
 def test_pending_preview_is_not_a_completed_result() -> None:
@@ -503,3 +636,56 @@ def test_acemusic_generation_and_partial_task_keep_public_contract(monkeypatch):
     ]
     assert result["status"] == "partial_failed" and result["success"] is False
     assert result["media_urls"] == ["https://example.com/song.mp3"]
+
+
+def test_acemusic_assets_use_explicit_operations_and_never_resubmit_reads(monkeypatch):
+    from lfx_acedatacloud.components.acedatacloud import acemusic_assets
+
+    calls = []
+
+    async def post(path, key, body):
+        calls.append((path, body))
+        return (
+            {"items": [], "count": 0}
+            if body["action"] == "retrieve"
+            else {"task_id": "saved"}
+        )
+
+    monkeypatch.setattr(acemusic_assets, "post_json", post)
+    component = SimpleNamespace(
+        api_key="fixture",
+        action="retrieve",
+        asset_id="",
+        url="",
+        asset_type="image",
+        page=2,
+        page_size=20,
+        asset_name="",
+    )
+    assert asyncio.run(acemusic_assets.AceMusicAssetsComponent.run(component)).data == {
+        "items": [],
+        "count": 0,
+    }
+    component.action = "upload"
+    component.url = "https://example.org/ref.png"
+    assert (
+        asyncio.run(acemusic_assets.AceMusicAssetsComponent.run(component)).data[
+            "task_id"
+        ]
+        == "saved"
+    )
+    assert calls == [
+        (
+            "/acemusic/assets",
+            {"action": "retrieve", "page": 2, "page_size": 20, "type": "image"},
+        ),
+        (
+            "/acemusic/assets",
+            {
+                "action": "upload",
+                "url": "https://example.org/ref.png",
+                "type": "image",
+                "async": True,
+            },
+        ),
+    ]

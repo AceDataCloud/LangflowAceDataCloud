@@ -8,7 +8,7 @@
 
 [English guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [源码](https://github.com/AceDataCloud/LangflowAceDataCloud)
 
-> **版本 0.1.4：** 可安装合集或单个服务，使用 [GitHub Release 的 wheel](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4)。[Langflow 官方默认收录](https://github.com/langflow-ai/langflow/pull/15659)仍在审核中。
+可从 [最新 GitHub Release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest) 安装合集或单个服务。[Langflow 官方默认收录](https://github.com/langflow-ai/langflow/pull/15659)仍在审核中。
 
 
 ## 先按服务名找入口
@@ -29,6 +29,8 @@
 
 > **PyPI 状态（2026-11-07已核验）：** 合集及五个独立服务包均已发布0.1.4。可按下方精确PyPI包名/版本安装，也可继续使用原GitHub Release wheel。
 
+MiniMax H3 和 Kling 的 PyPI 项目待发布，当前可安装 GitHub Release 的 wheel。
+
 | 服务 | 发行包 | 在 Langflow 同一 Python 环境安装 |
 | --- | --- | --- |
 | Suno | `lfx-acedatacloud-suno` | `python -m pip install "lfx-acedatacloud-suno==0.1.4"` |
@@ -36,22 +38,30 @@
 | HappyHorse | `lfx-acedatacloud-happyhorse` | `python -m pip install "lfx-acedatacloud-happyhorse==0.1.4"` |
 | GPT Image | `lfx-acedatacloud-gpt-image` | `python -m pip install "lfx-acedatacloud-gpt-image==0.1.4"` |
 | Nano Banana | `lfx-acedatacloud-nano-banana` | `python -m pip install "lfx-acedatacloud-nano-banana==0.1.4"` |
+| Flux Image | `lfx-acedatacloud-flux` | `python -m pip install "lfx-acedatacloud-flux==0.1.8"` |
+| Fish Audio | `lfx-acedatacloud-fish-audio` | `python -m pip install "lfx-acedatacloud-fish-audio==0.1.9"` |
+| Qwen Image | `lfx-acedatacloud-qwen-image` | `python -m pip install "lfx-acedatacloud-qwen-image==0.1.9"` |
+| Grok Video | `lfx-acedatacloud-grok-video` | `python -m pip install "lfx-acedatacloud-grok-video==0.1.9"` |
+| MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_minimax_h3-0.1.9-py3-none-any.whl"` |
+| Kling | `lfx-acedatacloud-kling` | `python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_kling-0.1.9-py3-none-any.whl"` |
 
 每包只注册本服务的 Generate 和 Retrieve Task 两个节点，分类为 **服务名 by Ace Data Cloud**，不安装完整合集、不注册聊天 Provider。安装后重启服务器。每个 wheel 的 Python 包内 `examples/` 附生成与纯查询两份无 Key 流程。
 
-独立服务流程使用 `ext:ace_<service>:*` ID；仓库根目录的原示例仍使用合集 `ext:ace_data_cloud:*` ID，需安装合集。五包可共存；与合集共存时保留两个分类和原保存流 ID，不自动迁移节点。
+新增独立包的源码安装说明见 [Veo](guides/veo_zh_CN.md)、[Midjourney](guides/midjourney_zh_CN.md)、[Seedream](guides/seedream_zh_CN.md)、[Wan](guides/wan_zh_CN.md)的生成与查询指南，以及 [Google Search 同步搜索](guides/google-search_zh_CN.md)。
+
+独立服务流程使用 `ext:ace_<service>:*` ID；仓库根目录的原示例仍使用合集 `ext:ace_data_cloud:*` ID，需安装合集。独立包可共存；与合集共存时保留两个分类和原保存流 ID，不自动迁移节点。
 
 ### 安装合集与原生聊天 Provider
 
 ```bash
 uv venv --python 3.12
 source .venv/bin/activate
-uv pip install "langflow==1.12.6" "lfx-acedatacloud==0.1.4"
+uv pip install "langflow==1.12.6" lfx-acedatacloud
 lfx extension list
 langflow run
 ```
 
-[v0.1.4 GitHub Release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4) 提供相同六个发行包的 wheel 和源码归档。合集 wheel 为 `lfx_acedatacloud-0.1.4-py3-none-any.whl`。下载后在服务器的同一 Python 环境安装并重启；合集提供 17 个生成动作、15 个任务查询节点和命名 Ace Data Cloud 模型 Provider。
+[最新 GitHub Release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest) 同时提供合集与公开独立发行包的 wheel 和源码归档。下载后在服务器的同一 Python 环境安装并重启；合集提供 17 个生成动作、15 个任务查询节点和命名 Ace Data Cloud 模型 Provider。
 
 ![Langflow 1.12.5 历史组件分类截图](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.4/_assets/tutorial/04-service-components.png)
 
@@ -168,7 +178,7 @@ langflow run
 | Veo | 文生视频 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/veo.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/veo.json) |
 | Google Search | 网页搜索，同步返回 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/google_search.json) | 无任务 ID |
 | Grok Video | 文生视频 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/grok.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/grok.json) |
-| Face Transform | 人脸关键点分析，同步返回 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/face_transform.json) | 无任务 ID |
+| Face Transform | [七个独立操作，需有权限的应用密钥](guides/face-transform.md) | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/face_transform.json) | 异步换脸可返回待处理任务 ID |
 | Midjourney | 生成一张图 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/midjourney.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/midjourney.json) |
 | Flux | 生成一张图 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/flux.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/flux.json) |
 | MiniMax H3 | 文生视频 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/minimax_h3.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/minimax_h3.json) |

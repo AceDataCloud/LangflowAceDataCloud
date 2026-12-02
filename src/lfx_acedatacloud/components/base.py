@@ -20,7 +20,7 @@ from lfx.io import (
 from lfx.schema.data import Data
 
 from lfx_acedatacloud.client import normalize, post_json
-from lfx_acedatacloud.specs import FACE_PATHS, SERVICES, Field, Service
+from lfx_acedatacloud.specs import FACE_PARAMETERS, FACE_PATHS, SERVICES, Field, Service
 
 TRACE_QUERY_SERVICES = frozenset({"gpt_image", "midjourney", "veo"})
 MAX_WAIT_SECONDS = 240
@@ -64,7 +64,11 @@ def generation_inputs(service_name: str) -> list[Any]:
             display_name="Additional route parameters",
             value={"async": True} if service.task_path else {},
             advanced=True,
-            info="Only published fields for this action are accepted. Leave empty for the first run.",
+            info=(
+                "Age needs age_infos, and gender needs gender_infos. Use the fields for the selected Face Transform action."
+                if service_name == "face_transform"
+                else "Only published fields for this action are accepted. Leave empty for the first run."
+            ),
         ),
     ]
 
@@ -111,6 +115,64 @@ def task_inputs(service_name: str) -> list[Any]:
     return inputs
 
 
+def _face_payload(
+    body: dict[str, Any], extra: dict[str, Any]
+) -> tuple[str, dict[str, Any], dict[str, str]]:
+    action = body.pop("action", "keypoints")
+    if action not in FACE_PATHS:
+        raise ValueError("Unsupported face action.")
+
+    parameters = {key: value for key, value in extra.items() if value is not None}
+    if action in {"age", "gender"}:
+        info_key = f"{action}_infos"
+        if action in parameters:
+            if info_key in parameters:
+                raise ValueError(f"Use either {info_key} or the legacy {action} field.")
+            parameters[info_key] = [{action: parameters.pop(action)}]
+        items = parameters.get(info_key)
+        if not isinstance(items, list) or not items:
+            raise ValueError(f"{info_key} must be a non-empty list of objects.")
+        for item in items:
+            value = item.get(action) if isinstance(item, dict) else None
+            if action == "age":
+                if type(value) not in (int, float) or not 10 <= value <= 80:
+                    raise ValueError(
+                        "Each age_infos item needs a numeric age from 10 to 80."
+                    )
+            else:
+                if type(value) not in (int, float) or value not in (0, 1):
+                    raise ValueError("Each gender_infos item needs gender 0 or 1.")
+                rect = item.get("face_rect")
+                if rect is not None and (
+                    not isinstance(rect, dict)
+                    or set(rect) - {"x", "y", "width", "height"}
+                    or any(
+                        type(coordinate) not in (int, float)
+                        for coordinate in rect.values()
+                    )
+                ):
+                    raise ValueError(
+                        "face_rect must be an object with numeric x, y, width, or height values."
+                    )
+
+    unsupported = set(parameters) - set(FACE_PARAMETERS[action])
+    if unsupported:
+        raise ValueError(
+            f"Unsupported additional parameter for {action}: {min(unsupported)}."
+        )
+    if action == "swap":
+        if not body.get("source_image_url") or not body.get("target_image_url"):
+            raise ValueError("Face swap requires both source and target image URLs.")
+        body.pop("image_url", None)
+    else:
+        if not body.get("image_url"):
+            raise ValueError("Image URL is required for this face action.")
+        body.pop("source_image_url", None)
+        body.pop("target_image_url", None)
+    body.update(parameters)
+    return FACE_PATHS[action], body, {}
+
+
 def _payload(
     service: Service, component: Component
 ) -> tuple[str, dict[str, Any], dict[str, str]]:
@@ -126,6 +188,8 @@ def _payload(
     extra = getattr(component, "extra_parameters", None) or {}
     if not isinstance(extra, dict):
         raise TypeError("Additional route parameters must be an object.")
+    if service.name == "face_transform":
+        return _face_payload(body, extra)
     unknown = set(extra) - set(service.advanced)
     if unknown:
         raise ValueError(f"Unsupported additional parameter: {min(unknown)}.")
@@ -136,6 +200,14 @@ def _payload(
     body.update({k: v for k, v in extra.items() if v is not None})
     path = service.path
     if service.name == "acemusic":
+        if ("asset_id" in body or "asset_type" in body) and not (
+            body.get("asset_id")
+            and body.get("asset_type") in {"midi", "image", "video"}
+            and body.get("model") == "acemusic-v1.1"
+        ):
+            raise ValueError(
+                "Reference generation requires both an asset ID and type with acemusic-v1.1."
+            )
         if len(body["prompt"]) > 20000:
             raise ValueError(
                 "ACE Music accepts up to 20000 characters in a music idea."
@@ -144,22 +216,6 @@ def _payload(
             raise ValueError("Choose a supported ACE Music model.")
     if service.prompt_as_content:
         body["content"] = [{"type": "text", "text": body.pop("prompt")}]
-    if service.name == "face_transform":
-        action = body.pop("action", "keypoints")
-        if action not in FACE_PATHS:
-            raise ValueError("Unsupported face action.")
-        path = FACE_PATHS[action]
-        if action == "swap":
-            if not body.get("source_image_url") or not body.get("target_image_url"):
-                raise ValueError(
-                    "Face swap requires both source and target image URLs."
-                )
-            body.pop("image_url", None)
-        else:
-            if not body.get("image_url"):
-                raise ValueError("Image URL is required for this face action.")
-            body.pop("source_image_url", None)
-            body.pop("target_image_url", None)
     if (
         service.name == "google_search"
         and body.get("image_size")
