@@ -20,12 +20,13 @@
 | MiniMax H3 | `MiniMax-H3` 视频；文本转换为 content 数组 | `/minimax/videos` | `/minimax/tasks` | 新组件调用、完成、媒体 200、唯一账单 |
 | Wan | `wan3.0-video`、720P、关闭音频的文生视频 | `/wan/videos` | `/wan/tasks` | 新组件调用、完成、媒体 200、唯一账单 |
 | Kling | `kling-v3-turbo` 标准模式文生视频 | `/kling/videos` | `/kling/tasks` | 新组件调用、完成、媒体 200、唯一账单 |
+| Hailuo | `generate` 文本或首图生成视频 | `/hailuo/videos` | `/hailuo/tasks` | 安装后的 LFX 流程与隔离夹具；未新增生产调用或账单 |
 | Nano Banana | `nano-banana-2-lite`、1K 图片 | `/nano-banana/images` | `/nano-banana/tasks` | 新组件调用、完成、媒体 200、唯一账单 |
 
 模型 Provider 固定使用 Ace Data Cloud 的 OpenAI 兼容 `/v1` 接口，注册 `ChatAceDataCloud`，内置 5 条已知首选模型，并在用户连接 Key 后取当前公开 `type=chat` 目录与鉴权 `/v1/models` 的交集。实际调用模型必须提供 Key。新文本对话模型无需扩展发版即可进入列表；图像生成变体与 embedding 模型不会误入。公开目录没有逐模型的工具调用能力声明，因此 Provider 暂不向 Langflow Agent 选择器宣称支持工具调用。Chat Completions 不自动重试。`gpt-4.1-mini` 已完成真实 Langflow 流程，返回 16 tokens，并匹配到 Credits 用量记录。
 
-15 类异步服务分别有 Generate 和 Retrieve Task 组件。首跑 flow 预填 `{"async": true}`，以尽快返回任务 ID。Generate 只发一次 HTTP 请求，不自动重试；Retrieve Task 仅访问对应 `/tasks`，可接收生成结果或已有任务 ID，且会核对已连接任务的服务身份。GPT Image、Midjourney、Veo 在提交已接收但超时、未拿到任务 ID 时还支持用 trace ID 只读查询。Fish Audio 若同步完成，则已完成结果直接通过查询节点，不再调用 API。状态明确为 `pending`、`succeeded` 或 `failed`，只有 `succeeded` 才显示媒体链接。15 个 `retrieve_only` 示例均不含生成节点。
+已发布合集 0.1.10 的 15 类异步服务分别有 Generate 和 Retrieve Task 组件；源码新增第 16 类 Hailuo，终态缺少视频 URL 时返回 `incomplete`。首跑 flow 预填 `{"async": true}`，以尽快返回任务 ID。Generate 只发一次 HTTP 请求，不自动重试；Retrieve Task 仅访问对应 `/tasks`，可接收生成结果或已有任务 ID。GPT Image、Midjourney、Veo 还支持用 trace ID 只读查询。Fish Audio 若同步完成，则已完成结果直接通过查询节点，不再调用 API。只有 `succeeded` 才显示媒体链接，等待中不算完成；纯查询示例均不含生成节点。
 
-编辑、续写、批量查询、声音管理、视频口型同步等高级动作，以及关键点之外的人脸动作，**尚未全部配有独立首跑流程和真实测试**，不能宣称已在 Langflow 全面支持。Hailuo、Luma、Producer 不属于这次 Dify 正式投稿对标清单，因此未纳入本包。
+编辑、续写、批量查询、声音管理、视频口型同步等高级动作，以及关键点之外的人脸动作，**尚未全部配有独立首跑流程和真实测试**，不能宣称已在 Langflow 全面支持。Hailuo 是后续新增的独立源码包，已发布的合集 0.1.10 早于该组件；Luma 和 Producer 仍未纳入本包。
 
 验证记录：`lfx extension validate --execute-imports` 通过；公开的 0.1.1 wheel 在新的 Langflow 1.12.5 环境中加载了 32 个命名服务组件与模型 Provider；18 个首跑 JSON 和 15 个独立查询 JSON 均可导入。GPT Image UI 首跑后，其余 14 个媒体服务也各新发一次组件调用，全部到终态、媒体可打开、各匹配唯一扣费。Midjourney、Grok 原同步提交超时后只读找回原任务，未重试生成。[脱敏读回](tests/evidence/)区分新付费调用、旧任务查询和账单。

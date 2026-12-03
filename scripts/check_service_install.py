@@ -20,7 +20,7 @@ from service_packages import SERVICE_ROUTES, SERVICES
 
 # These projects first shipped with the rewritten standalone example format.
 CURRENT_EXAMPLE_SERVICES = frozenset(
-    {"veo", "google-search", "midjourney", "seedream", "wan"}
+    {"veo", "google-search", "midjourney", "seedream", "wan", "hailuo"}
 )
 
 

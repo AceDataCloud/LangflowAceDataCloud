@@ -214,6 +214,17 @@ def _payload(
             )
         if body.get("model") not in {"acemusic-v1.1", "acemusic-v1"}:
             raise ValueError("Choose a supported ACE Music model.")
+    if service.name == "hailuo":
+        if body.get("model") not in {
+            "minimax-t2v",
+            "minimax-i2v",
+            "minimax-i2v-director",
+        }:
+            raise ValueError("Choose a supported Hailuo model.")
+        if body["model"] in {"minimax-i2v", "minimax-i2v-director"} and not body.get(
+            "first_image_url"
+        ):
+            raise ValueError("First image URL is required for image-to-video.")
     if service.prompt_as_content:
         body["content"] = [{"type": "text", "text": body.pop("prompt")}]
     if (

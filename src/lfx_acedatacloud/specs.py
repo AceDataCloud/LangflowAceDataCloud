@@ -333,6 +333,24 @@ SERVICES: dict[str, Service] = {
         fixed=(("action", "text2video"),),
         advanced=("negative_prompt", "seed", "callback_url", "async"),
     ),
+    "hailuo": Service(
+        "hailuo",
+        "Hailuo",
+        "/hailuo/videos",
+        "/hailuo/tasks",
+        (
+            Field("prompt", "Prompt", "multiline", required=True),
+            Field(
+                "model",
+                "Model",
+                default="minimax-t2v",
+                options=("minimax-t2v", "minimax-i2v", "minimax-i2v-director"),
+            ),
+            Field("first_image_url", "First image URL"),
+        ),
+        fixed=(("action", "generate"),),
+        advanced=("callback_url", "async"),
+    ),
     "kling": Service(
         "kling",
         "Kling",

@@ -45,7 +45,7 @@ def test_manifest_loads_every_named_service_and_its_task_reader() -> None:
     result = load_extension(ROOT)
     assert not result.errors
     names = {component.class_name for component in result.components}
-    assert len(names) == 35
+    assert len(names) == 37
     for slug, spec in SERVICES.items():
         related = [
             component
@@ -517,7 +517,7 @@ def test_importable_examples_have_no_keys_and_connect_existing_nodes() -> None:
 
     examples = sorted((ROOT.parents[1] / "examples").glob("*.json"))
     queries = sorted((ROOT.parents[1] / "examples" / "retrieve_only").glob("*.json"))
-    assert len(examples) == 19 and len(queries) == 16
+    assert len(examples) == 20 and len(queries) == 17
     for path in [*examples, *queries]:
         flow = json.loads(path.read_text())
         nodes = flow["data"]["nodes"]

@@ -2,7 +2,7 @@
 
 The [ACE Music integration](guides/acemusic.md) provides Generate, Retrieve Task and Assets in the [aggregate and standalone wheels](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest).
 
-Use Ace Data Cloud chat models and service components in Langflow 1.12.5 or later. One Extension Bundle supplies a named **Ace Data Cloud** model provider and separate components for 17 image, video, audio, search, and face service families. The examples contain no credentials.
+Use Ace Data Cloud chat models and service components in Langflow 1.12.5 or later. The published aggregate 0.1.10 supplies a named **Ace Data Cloud** model provider and components for 17 service families. This source also provides an independent [Hailuo package](guides/hailuo.md); it is not included in that aggregate release. The examples contain no credentials.
 
 [简体中文教程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/README_zh_CN.md) · [Current models and prices](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [Source](https://github.com/AceDataCloud/LangflowAceDataCloud)
 
@@ -42,6 +42,7 @@ These integrations are provided by Ace Data Cloud and do not claim endorsement b
 | Grok Video | `lfx-acedatacloud-grok-video` | `python -m pip install "lfx-acedatacloud-grok-video==0.1.9"` |
 | MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"` |
 | Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
+| Hailuo | `lfx-acedatacloud-hailuo` | `python -m pip install ./packages/hailuo` from this source checkout; see [availability](guides/hailuo.md) |
 
 Each service package registers only Generate and Retrieve Task under **Components → service name by Ace Data Cloud**, with no chat provider or aggregate dependency. Restart an existing server after installation. Each wheel includes matching no-key flows in its Python package's `examples/` directory.
 

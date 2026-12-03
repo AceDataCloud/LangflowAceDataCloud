@@ -4,7 +4,7 @@
 
 [ACE Music 源码接入](guides/acemusic_zh_CN.md)提供生成与查询节点，也可从源码单独构建服务组件包。
 
-在 Langflow 1.12.5 及以上版本中使用 Ace Data Cloud 对话模型与服务组件。一个 Extension Bundle 提供命名的 **Ace Data Cloud** 模型 Provider，以及图像、视频、音频、搜索和人脸共 17 类服务的独立组件。示例文件不含密钥。
+在 Langflow 1.12.5 及以上版本中使用 Ace Data Cloud 对话模型与服务组件。已发布的合集 0.1.10 提供命名的 **Ace Data Cloud** 模型 Provider 和 17 类服务组件；本源码还提供独立 [Hailuo 包](guides/hailuo_zh_CN.md)，该组件不在上述合集版本内。示例文件不含密钥。
 
 [English guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [源码](https://github.com/AceDataCloud/LangflowAceDataCloud)
 
@@ -44,6 +44,7 @@
 | Grok Video | `lfx-acedatacloud-grok-video` | `python -m pip install "lfx-acedatacloud-grok-video==0.1.9"` |
 | MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"` |
 | Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
+| Hailuo | `lfx-acedatacloud-hailuo` | 在此源码目录执行 `python -m pip install ./packages/hailuo`；[发行状态](guides/hailuo_zh_CN.md) |
 
 每包只注册本服务的 Generate 和 Retrieve Task 两个节点，分类为 **服务名 by Ace Data Cloud**，不安装完整合集、不注册聊天 Provider。安装后重启服务器。每个 wheel 的 Python 包内 `examples/` 附生成与纯查询两份无 Key 流程。
 

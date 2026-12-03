@@ -1,0 +1,167 @@
+"""Hailuo's public action, original-task and delivered-video contracts."""
+
+from __future__ import annotations
+
+import asyncio
+from types import SimpleNamespace
+
+import pytest
+from lfx.custom.utils import create_component_template
+
+from lfx_acedatacloud.client import AceAPIError, normalize
+from lfx_acedatacloud.components.acedatacloud.hailuo import HailuoGenerateComponent
+from lfx_acedatacloud.components.acedatacloud.hailuo_task import (
+    HailuoRetrieveTaskComponent,
+)
+from lfx_acedatacloud.components.base import _payload
+from lfx_acedatacloud.specs import SERVICES
+
+
+@pytest.mark.parametrize("model", ["minimax-i2v", "minimax-i2v-director"])
+def test_image_models_require_first_image_before_sending(model: str) -> None:
+    with pytest.raises(ValueError, match="First image URL"):
+        _payload(
+            SERVICES["hailuo"], SimpleNamespace(prompt="A bird flies", model=model)
+        )
+    path, body, _ = _payload(
+        SERVICES["hailuo"],
+        SimpleNamespace(
+            prompt="A bird flies",
+            model=model,
+            first_image_url="https://example.org/bird.png",
+            extra_parameters={"async": True},
+        ),
+    )
+    assert path == "/hailuo/videos"
+    assert body == {
+        "action": "generate",
+        "prompt": "A bird flies",
+        "model": model,
+        "first_image_url": "https://example.org/bird.png",
+        "async": True,
+    }
+
+
+def test_hailuo_rejects_unsupported_model_and_action() -> None:
+    with pytest.raises(ValueError, match="supported Hailuo model"):
+        _payload(
+            SERVICES["hailuo"], SimpleNamespace(prompt="A bird flies", model="other")
+        )
+    with pytest.raises(ValueError, match="Unsupported additional parameter"):
+        _payload(
+            SERVICES["hailuo"],
+            SimpleNamespace(prompt="A bird flies", extra_parameters={"action": "ping"}),
+        )
+
+
+def test_hailuo_forms_and_same_task_fixture(monkeypatch: pytest.MonkeyPatch) -> None:
+    generated, _ = create_component_template(
+        component_extractor=HailuoGenerateComponent()
+    )
+    retrieved, _ = create_component_template(
+        component_extractor=HailuoRetrieveTaskComponent()
+    )
+    assert {"prompt", "model", "first_image_url"} <= set(generated["field_order"])
+    assert "task_id" in retrieved["field_order"]
+    calls = []
+
+    async def transport(path: str, key: str, body: dict, **_: object) -> dict:
+        assert key == "fixture-only"
+        calls.append((path, body.copy()))
+        if path == "/hailuo/videos":
+            return {"success": True, "task_id": "original-task"}
+        return {
+            "id": "original-task",
+            "finished_at": 1,
+            "response": {
+                "success": True,
+                "data": [
+                    {"state": "succeeded", "video_url": "https://example.org/video.mp4"}
+                ],
+            },
+        }
+
+    monkeypatch.setattr("lfx_acedatacloud.components.base.post_json", transport)
+    generator = HailuoGenerateComponent()
+    generator.api_key = "fixture-only"
+    generator.prompt = "A bird flies"
+    generator.extra_parameters = {"async": True}
+    submitted = asyncio.run(generator.run())
+    assert submitted.data["status"] == "pending"
+    reader = HailuoRetrieveTaskComponent()
+    reader.api_key = "fixture-only"
+    reader.submitted_task = submitted
+    reader.wait_seconds = 0
+    completed = asyncio.run(reader.run()).data
+    assert completed["status"] == "succeeded"
+    assert completed["task_id"] == "original-task"
+    assert completed["media_urls"] == ["https://example.org/video.mp4"]
+    assert calls == [
+        (
+            "/hailuo/videos",
+            {
+                "action": "generate",
+                "prompt": "A bird flies",
+                "model": "minimax-t2v",
+                "async": True,
+            },
+        ),
+        ("/hailuo/tasks", {"action": "retrieve", "id": "original-task"}),
+    ]
+
+
+def test_hailuo_hides_previews_and_does_not_report_empty_delivery_as_success() -> None:
+    response = {
+        "id": "task-1",
+        "finished_at": None,
+        "response": {
+            "success": True,
+            "data": [{"video_url": "https://example.org/preview.mp4"}],
+        },
+    }
+    pending = normalize(
+        response, service="hailuo", retrieved=True, requested_task_id="task-1"
+    )
+    assert pending["status"] == "pending" and not pending["media_urls"]
+    assert "preview.mp4" not in str(pending["result"])
+    response.pop("finished_at")
+    unknown = normalize(
+        response, service="hailuo", retrieved=True, requested_task_id="task-1"
+    )
+    assert unknown["status"] == "pending" and not unknown["media_urls"]
+    response["finished_at"] = 1
+    response["response"] = {"success": True, "data": []}
+    incomplete = normalize(
+        response, service="hailuo", retrieved=True, requested_task_id="task-1"
+    )
+    assert incomplete["status"] == "incomplete" and not incomplete["success"]
+    assert not incomplete["media_urls"]
+    assert (
+        normalize({"success": True, "data": []}, service="hailuo")["status"]
+        == "incomplete"
+    )
+
+
+def test_hailuo_requires_the_original_task_and_preserves_failure() -> None:
+    with pytest.raises(AceAPIError, match="requested task ID"):
+        normalize(
+            {
+                "id": "other-task",
+                "finished_at": 1,
+                "response": {"video_url": "https://example.org/video.mp4"},
+            },
+            service="hailuo",
+            retrieved=True,
+            requested_task_id="task-1",
+        )
+    failure = normalize(
+        {
+            "id": "task-1",
+            "finished_at": None,
+            "response": {"success": False, "error": {"message": "private"}},
+        },
+        service="hailuo",
+        retrieved=True,
+        requested_task_id="task-1",
+    )
+    assert failure["status"] == "failed" and "private" not in str(failure)
