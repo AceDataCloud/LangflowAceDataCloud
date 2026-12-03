@@ -43,9 +43,9 @@ jobs:
           import hashlib, json, os, urllib.request
           from pathlib import Path
           root = Path(os.environ["RUNNER_TEMP"]) / "veo-package"
-          with urllib.request.urlopen("https://pypi.org/pypi/lfx-acedatacloud-veo/0.1.12/json", timeout=60) as response:
+          with urllib.request.urlopen("https://pypi.org/pypi/lfx-acedatacloud-veo/0.1.13/json", timeout=60) as response:
               metadata = json.load(response)
-          names = {"lfx_acedatacloud_veo-0.1.12-py3-none-any.whl", "lfx_acedatacloud_veo-0.1.12.tar.gz"}
+          names = {"lfx_acedatacloud_veo-0.1.13-py3-none-any.whl", "lfx_acedatacloud_veo-0.1.13.tar.gz"}
           assets = {item["filename"]: item for item in metadata["urls"] if item["filename"] in names}
           assert set(assets) == names
           for name, item in assets.items():
@@ -58,14 +58,14 @@ jobs:
           else
             exit 1
           fi
-          sha256sum "$RUNNER_TEMP"/veo-package/lfx_acedatacloud_veo-0.1.12* > "$RUNNER_TEMP/veo-package/SHA256SUMS"
+          sha256sum "$RUNNER_TEMP"/veo-package/lfx_acedatacloud_veo-0.1.13* > "$RUNNER_TEMP/veo-package/SHA256SUMS"
       - name: Install and execute in the supported LFX host
         env:
           LANGFLOW_CONFIG_DIR: ${{ runner.temp }}/veo-settings
         run: |
           uv venv "$RUNNER_TEMP/veo-venv"
           uv pip install --python "$RUNNER_TEMP/veo-venv/bin/python" "lfx==$LFX_VERSION"
-          uv pip install --python "$RUNNER_TEMP/veo-venv/bin/python" "$RUNNER_TEMP/veo-package/lfx_acedatacloud_veo-0.1.12-py3-none-any.whl"
+          uv pip install --python "$RUNNER_TEMP/veo-venv/bin/python" "$RUNNER_TEMP/veo-package/lfx_acedatacloud_veo-0.1.13-py3-none-any.whl"
           "$RUNNER_TEMP/veo-venv/bin/python" scripts/check_service_install.py --services veo --output "$RUNNER_TEMP/veo-evidence/install.json"
           "$RUNNER_TEMP/veo-venv/bin/python" scripts/check_veo_fixture.py --output "$RUNNER_TEMP/veo-evidence/fixture.json"
       - uses: actions/upload-artifact@v4

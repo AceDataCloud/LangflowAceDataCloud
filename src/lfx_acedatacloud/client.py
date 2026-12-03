@@ -266,8 +266,7 @@ def normalize(
 
         urls = list(dict.fromkeys(video_urls(safe)))
         terminal_record = (
-            retrieved
-            and isinstance(body, dict)
+            isinstance(body, dict)
             and "finished_at" in body
             and body["finished_at"] is not None
         )

@@ -189,6 +189,29 @@ def test_hailuo_hides_previews_and_does_not_report_empty_delivery_as_success() -
     )
 
 
+def test_hailuo_sync_terminal_empty_result_is_incomplete(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async def transport(path: str, key: str, body: dict, **_: object) -> dict:
+        assert path == "/hailuo/videos" and key == "fixture-only"
+        assert body["async"] is False
+        return {
+            "success": True,
+            "task_id": "original-task",
+            "finished_at": 1,
+            "data": [],
+        }
+
+    monkeypatch.setattr("lfx_acedatacloud.components.base.post_json", transport)
+    generator = HailuoGenerateComponent()
+    generator.api_key = "fixture-only"
+    generator.prompt = "A bird flies"
+    generator.extra_parameters = {"async": False}
+    result = asyncio.run(generator.run()).data
+    assert result["status"] == "incomplete" and not result["success"]
+    assert result["task_id"] == "original-task"
+
+
 def test_hailuo_requires_the_original_task_and_preserves_failure() -> None:
     with pytest.raises(AceAPIError, match="requested task ID"):
         normalize(
