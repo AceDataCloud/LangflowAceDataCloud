@@ -33,8 +33,8 @@ jobs:
           aggregate_version=${aggregate_tag#v}
           release_tag=$aggregate_tag
           release_version=$aggregate_version
-          if [[ "$PUBLISHED_TAG" == midjourney-v* || "$PUBLISHED_TAG" == hailuo-v* ]]; then
-            [[ "$PUBLISHED_TAG" =~ ^(midjourney|hailuo)-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          if [[ "$PUBLISHED_TAG" == midjourney-v* || "$PUBLISHED_TAG" == hailuo-v* || "$PUBLISHED_TAG" == veo-v* ]]; then
+            [[ "$PUBLISHED_TAG" =~ ^(midjourney|hailuo|veo)-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
             release_tag=$PUBLISHED_TAG
             service=${PUBLISHED_TAG%%-v*}
             release_version=${PUBLISHED_TAG#*-v}
@@ -69,6 +69,8 @@ jobs:
             "$RUNNER_TEMP/github-venv/bin/python" scripts/check_service_install.py --services "$service" --output "github-evidence/$service.json"
             if [[ "$service" == hailuo ]]; then
               "$RUNNER_TEMP/github-venv/bin/python" scripts/check_hailuo_fixture.py --output github-evidence/hailuo-fixture.json
+            elif [[ "$service" == veo && "$PUBLISHED_TAG" == veo-v* ]]; then
+              "$RUNNER_TEMP/github-venv/bin/python" scripts/check_veo_fixture.py --output github-evidence/veo-fixture.json
             fi
             uv pip uninstall --python "$RUNNER_TEMP/github-venv/bin/python" "lfx-acedatacloud-$service"
           done

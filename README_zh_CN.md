@@ -44,11 +44,12 @@
 | Grok Video | `lfx-acedatacloud-grok-video` | `python -m pip install "lfx-acedatacloud-grok-video==0.1.9"` |
 | MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"` |
 | Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
+| Veo | `lfx-acedatacloud-veo` | `python -m pip install "lfx-acedatacloud-veo==0.1.12"` |
 | Hailuo | `lfx-acedatacloud-hailuo` | 在此源码目录执行 `python -m pip install ./packages/hailuo`；[发行状态](guides/hailuo_zh_CN.md) |
 
 每包只注册本服务的 Generate 和 Retrieve Task 两个节点，分类为 **服务名 by Ace Data Cloud**，不安装完整合集、不注册聊天 Provider。安装后重启服务器。每个 wheel 的 Python 包内 `examples/` 附生成与纯查询两份无 Key 流程。
 
-新增独立包的源码安装说明见 [Veo](guides/veo_zh_CN.md)、[Midjourney](guides/midjourney_zh_CN.md)、[Seedream](guides/seedream_zh_CN.md)、[Wan](guides/wan_zh_CN.md)的生成与查询指南，以及 [Google Search 同步搜索](guides/google-search_zh_CN.md)。
+生成与查询说明见 [Veo](guides/veo_zh_CN.md)、[Midjourney](guides/midjourney_zh_CN.md)、[Seedream](guides/seedream_zh_CN.md)、[Wan](guides/wan_zh_CN.md)指南，以及 [Google Search 同步搜索](guides/google-search_zh_CN.md)。
 
 独立服务流程使用 `ext:ace_<service>:*` ID；仓库根目录的原示例仍使用合集 `ext:ace_data_cloud:*` ID，需安装合集。独立包可共存；与合集共存时保留两个分类和原保存流 ID，不自动迁移节点。
 

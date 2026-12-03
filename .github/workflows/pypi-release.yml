@@ -44,6 +44,7 @@ jobs:
           release_tag=${RELEASE_TAG:-$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)}
           version_tag=${release_tag#midjourney-}
           version_tag=${version_tag#hailuo-}
+          version_tag=${version_tag#veo-}
           [[ "$version_tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
           release_version=${version_tag#v}
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$release_tag" --jq '.assets[].name' > "$RUNNER_TEMP/release-assets.txt"
@@ -64,6 +65,9 @@ jobs:
           elif [[ "$release_tag" == hailuo-v* ]]; then
             grep -Fxq "lfx_acedatacloud_hailuo-$release_version-py3-none-any.whl" "$RUNNER_TEMP/release-assets.txt"
             services=(hailuo)
+          elif [[ "$release_tag" == veo-v* ]]; then
+            grep -Fxq "lfx_acedatacloud_veo-$release_version-py3-none-any.whl" "$RUNNER_TEMP/release-assets.txt"
+            services=(veo)
           else
             services=(suno seedance happyhorse gpt-image nano-banana)
             for service in acemusic veo google-search seedream wan flux fish-audio qwen-image grok-video minimax-h3 kling; do
@@ -92,6 +96,8 @@ jobs:
             "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_service_install.py --services "$service" --output "pypi-evidence/$service.json"
             if [[ "$service" == hailuo ]]; then
               "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_hailuo_fixture.py --output pypi-evidence/hailuo-fixture.json
+            elif [[ "$service" == veo && "$release_tag" == veo-v* ]]; then
+              "$RUNNER_TEMP/pypi-venv/bin/python" scripts/check_veo_fixture.py --output pypi-evidence/veo-fixture.json
             fi
             uv pip uninstall --python "$RUNNER_TEMP/pypi-venv/bin/python" "$package"
           done
