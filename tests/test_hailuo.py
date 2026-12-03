@@ -189,8 +189,20 @@ def test_hailuo_hides_previews_and_does_not_report_empty_delivery_as_success() -
     )
 
 
-def test_hailuo_sync_terminal_empty_result_is_incomplete(
-    monkeypatch: pytest.MonkeyPatch,
+@pytest.mark.parametrize(
+    ("finished_at", "items", "expected"),
+    [
+        (1, [], "incomplete"),
+        (
+            1,
+            [{"state": "succeeded", "video_url": "https://example.org/video.mp4"}],
+            "succeeded",
+        ),
+        (None, [], "pending"),
+    ],
+)
+def test_hailuo_generate_honors_synchronous_terminal_marker(
+    monkeypatch: pytest.MonkeyPatch, finished_at: object, items: list, expected: str
 ) -> None:
     async def transport(path: str, key: str, body: dict, **_: object) -> dict:
         assert path == "/hailuo/videos" and key == "fixture-only"
@@ -198,8 +210,8 @@ def test_hailuo_sync_terminal_empty_result_is_incomplete(
         return {
             "success": True,
             "task_id": "original-task",
-            "finished_at": 1,
-            "data": [],
+            "finished_at": finished_at,
+            "data": items,
         }
 
     monkeypatch.setattr("lfx_acedatacloud.components.base.post_json", transport)
@@ -208,7 +220,8 @@ def test_hailuo_sync_terminal_empty_result_is_incomplete(
     generator.prompt = "A bird flies"
     generator.extra_parameters = {"async": False}
     result = asyncio.run(generator.run()).data
-    assert result["status"] == "incomplete" and not result["success"]
+    assert result["status"] == expected
+    assert result["success"] is (expected == "succeeded")
     assert result["task_id"] == "original-task"
 
 

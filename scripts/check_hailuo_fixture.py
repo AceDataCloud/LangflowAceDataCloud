@@ -139,6 +139,38 @@ async def verify() -> dict:
         ("/hailuo/tasks", {"action": "retrieve", "id": "fixture-task"})
     ]
     assert cancelled == [True]
+    sync_calls = []
+
+    async def synchronous_transport(
+        route: str, key: str, body: dict, **_: object
+    ) -> dict:
+        assert (
+            route == "/hailuo/videos"
+            and key == "fixture-only"
+            and body["async"] is False
+        )
+        sync_calls.append((route, body.copy()))
+        return {
+            "success": True,
+            "task_id": "fixture-task",
+            "finished_at": 1,
+            "data": [],
+        }
+
+    generator = classes["HailuoGenerateComponent"]()
+    generator.api_key = "fixture-only"
+    generator.prompt = "A paper bird"
+    generator.extra_parameters = {"async": False}
+    with (
+        patch.object(base, "post_json", synchronous_transport),
+        patch(
+            "httpx.AsyncClient.post",
+            side_effect=AssertionError("Unexpected network request"),
+        ),
+    ):
+        synchronous = (await generator.run()).data
+    assert synchronous["status"] == "incomplete" and not synchronous["success"]
+    assert synchronous["task_id"] == "fixture-task" and len(sync_calls) == 1
     return {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "lfx_version": version("lfx"),
@@ -152,6 +184,7 @@ async def verify() -> dict:
             "empty terminal result is incomplete",
             "different task ID rejected",
             "wait deadline cancels a slow read",
+            "synchronous terminal response without a video is incomplete",
         ],
         "fixture_requests": [route for route, _ in calls],
         "production_requests": 0,

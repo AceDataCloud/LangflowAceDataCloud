@@ -46,7 +46,7 @@
 | Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
 | Veo | `lfx-acedatacloud-veo` | `python -m pip install "lfx-acedatacloud-veo==0.1.13"` |
 | Google Search | `lfx-acedatacloud-google-search` | `python -m pip install "lfx-acedatacloud-google-search==0.1.10"` |
-| Hailuo | `lfx-acedatacloud-hailuo` | 在此源码目录执行 `python -m pip install ./packages/hailuo`；[发行状态](guides/hailuo_zh_CN.md) |
+| Hailuo | `lfx-acedatacloud-hailuo` | `python -m pip install "lfx-acedatacloud-hailuo==0.1.12"` |
 
 异步服务包注册 Generate 和 Retrieve Task，分类为 **服务名 by Ace Data Cloud**，不安装完整合集、不注册聊天 Provider；ACE Music 另有 Assets，Google Search 只有一个同步节点。安装后重启服务器。每个 wheel 的 Python 包内 `examples/` 附无 Key 流程。
 
