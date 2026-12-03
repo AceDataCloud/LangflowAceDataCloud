@@ -165,3 +165,32 @@ def test_hailuo_requires_the_original_task_and_preserves_failure() -> None:
         requested_task_id="task-1",
     )
     assert failure["status"] == "failed" and "private" not in str(failure)
+
+
+def test_hailuo_wait_budget_cancels_a_slow_read_without_resubmitting(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = []
+    cancelled = []
+
+    async def slow_read(path: str, key: str, body: dict, **_: object) -> dict:
+        calls.append((path, body.copy()))
+        try:
+            await asyncio.Event().wait()
+        finally:
+            cancelled.append(True)
+        return {}
+
+    monkeypatch.setattr("lfx_acedatacloud.components.base.post_json", slow_read)
+    reader = HailuoRetrieveTaskComponent()
+    reader.api_key = "fixture-only"
+    reader.task_id = "original-task"
+    reader.wait_seconds = 1
+
+    async def run_with_outer_deadline():
+        return await asyncio.wait_for(reader.run(), timeout=2)
+
+    result = asyncio.run(run_with_outer_deadline()).data
+    assert result["status"] == "pending" and result["task_id"] == "original-task"
+    assert calls == [("/hailuo/tasks", {"action": "retrieve", "id": "original-task"})]
+    assert cancelled == [True]

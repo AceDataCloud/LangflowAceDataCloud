@@ -6,7 +6,7 @@ Use the independent Hailuo Generate and Retrieve Task components with Langflow 1
 
 ## Install
 
-When available, install `lfx-acedatacloud-hailuo==0.1.9` from [PyPI](https://pypi.org/project/lfx-acedatacloud-hailuo/). From a complete [source checkout](https://github.com/AceDataCloud/LangflowAceDataCloud), run:
+When available, install `lfx-acedatacloud-hailuo==0.1.10` from [PyPI](https://pypi.org/project/lfx-acedatacloud-hailuo/). From a complete [source checkout](https://github.com/AceDataCloud/LangflowAceDataCloud), run:
 
 ```bash
 python -m pip install ./packages/hailuo

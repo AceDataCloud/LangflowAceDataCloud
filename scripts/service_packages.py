@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STANDALONE_VERSION = "0.1.9"
+SERVICE_VERSIONS = {"hailuo": "0.1.10"}
 SERVICES = {
     "acemusic": ("acemusic", "ACE Music", "Music"),
     "suno": ("suno", "Suno", "Music"),
@@ -68,9 +69,9 @@ AUTHORED_GUIDES = frozenset(
 
 def generated_files() -> dict[Path, str]:
     """Return reproducible metadata and hook copies for each service project."""
-    version = STANDALONE_VERSION
     files = {}
     for slug, (key, label, icon) in SERVICES.items():
+        version = SERVICE_VERSIONS.get(slug, STANDALONE_VERSION)
         module = f"lfx_acedatacloud_{key}"
         distribution = f"lfx-acedatacloud-{slug}"
         bundle = f"ace_{key}"

@@ -310,12 +310,29 @@ class AceTaskComponent(Component):
             if task_id
             else {"action": "retrieve", "trace_id": trace_id}
         )
+        last_result = {
+            "service": self.service_name,
+            "status": "pending",
+            "success": False,
+            "task_id": task_id,
+            "trace_id": trace_id,
+            "media_urls": [],
+            "result": {},
+        }
         while True:
-            payload = await post_json(
-                service.task_path,
-                _key(self.api_key),
-                lookup,
-            )
+            if self.service_name == "hailuo" and wait_seconds:
+                remaining = deadline - asyncio.get_running_loop().time()
+                if remaining <= 0:
+                    return Data(data=last_result)
+                try:
+                    payload = await asyncio.wait_for(
+                        post_json(service.task_path, _key(self.api_key), lookup),
+                        timeout=remaining,
+                    )
+                except TimeoutError:
+                    return Data(data=last_result)
+            else:
+                payload = await post_json(service.task_path, _key(self.api_key), lookup)
             resolved_id = task_id or (
                 str(payload.get("id") or payload.get("task_id") or "")
                 if isinstance(payload, dict)
@@ -328,6 +345,7 @@ class AceTaskComponent(Component):
                 requested_task_id=resolved_id,
                 requested_trace_id=trace_id,
             )
+            last_result = result
             if (
                 result["status"] != "pending"
                 or asyncio.get_running_loop().time() >= deadline

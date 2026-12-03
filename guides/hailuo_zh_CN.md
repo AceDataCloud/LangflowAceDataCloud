@@ -6,7 +6,7 @@
 
 ## 安装
 
-PyPI 上有该版本时，安装 `lfx-acedatacloud-hailuo==0.1.9`。也可在完整[源码目录](https://github.com/AceDataCloud/LangflowAceDataCloud)执行：
+PyPI 上有该版本时，安装 `lfx-acedatacloud-hailuo==0.1.10`。也可在完整[源码目录](https://github.com/AceDataCloud/LangflowAceDataCloud)执行：
 
 ```bash
 python -m pip install ./packages/hailuo
