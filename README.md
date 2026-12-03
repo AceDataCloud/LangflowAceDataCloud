@@ -43,9 +43,10 @@ These integrations are provided by Ace Data Cloud and do not claim endorsement b
 | MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"` |
 | Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
 | Veo | `lfx-acedatacloud-veo` | `python -m pip install "lfx-acedatacloud-veo==0.1.12"` |
+| Google Search | `lfx-acedatacloud-google-search` | `python -m pip install "lfx-acedatacloud-google-search==0.1.10"` |
 | Hailuo | `lfx-acedatacloud-hailuo` | `python -m pip install ./packages/hailuo` from this source checkout; see [availability](guides/hailuo.md) |
 
-Each service package registers only Generate and Retrieve Task under **Components → service name by Ace Data Cloud**, with no chat provider or aggregate dependency. Restart an existing server after installation. Each wheel includes matching no-key flows in its Python package's `examples/` directory.
+Each asynchronous service package registers Generate and Retrieve Task under **Components → service name by Ace Data Cloud**, with no chat provider or aggregate dependency. ACE Music also has Assets; Google Search has one synchronous node. Restart an existing server after installation. Each wheel includes matching no-key flows in its Python package's `examples/` directory.
 
 See [Veo](guides/veo.md), [Midjourney](guides/midjourney.md), [Seedream](guides/seedream.md), or [Wan](guides/wan.md) for generation and same-task retrieval. [Google Search](guides/google-search.md) provides one synchronous search node.
 
@@ -176,7 +177,7 @@ The exact public routes, default values, and proof level for each action are in 
 | Happy Horse | Generate text-to-video | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/happy_horse.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/happy_horse.json) |
 | Qwen Image | Generate one image | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/qwen_image.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/qwen_image.json) |
 | Veo | Generate text-to-video | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/veo.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/veo.json) |
-| Google Search | Web search, synchronous | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/google_search.json) | No task ID |
+| Google Search | Web search, synchronous | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.10/examples/google_search.json) | No task ID |
 | Grok Video | Generate text-to-video | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/grok.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/grok.json) |
 | Face Transform | [Seven actions with an authorized application key](guides/face-transform.md) | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/face_transform.json) | Optional pending ID for asynchronous Face Swap |
 | Midjourney | Imagine one image | [Flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/midjourney.json) | [Lookup](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/midjourney.json) |

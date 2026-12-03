@@ -233,6 +233,57 @@ def _validate_veo_payload(body: dict[str, Any]) -> None:
         raise ValueError("4K is only supported for text-to-video with veo31.")
 
 
+def _validate_google_search_payload(body: dict[str, Any]) -> None:
+    query = body.get("query")
+    if not isinstance(query, str) or not query.strip() or len(query) > 2048:
+        raise ValueError("Search query must contain 1 to 2048 characters.")
+    search_type = body.get("type", "search")
+    if search_type not in ("search", "images", "news", "maps", "places", "videos"):
+        raise ValueError("Choose a supported Google Search type.")
+    for field in ("number", "page"):
+        value = body.get(field)
+        if value is not None and (type(value) is not int or not 1 <= value <= 100):
+            raise ValueError(f"{field.capitalize()} must be an integer from 1 to 100.")
+    for field in ("country", "language"):
+        value = body.get(field)
+        if value is not None and (not isinstance(value, str) or len(value) > 32):
+            raise ValueError(f"{field.capitalize()} must be at most 32 characters.")
+    search_range = body.get("range")
+    if search_range is not None and search_range not in (
+        "h",
+        "d",
+        "w",
+        "m",
+        "y",
+        "qdr:h",
+        "qdr:d",
+        "qdr:w",
+        "qdr:m",
+        "qdr:y",
+    ):
+        raise ValueError("Choose a supported search time range.")
+    image_size = body.get("image_size")
+    if image_size is not None:
+        if search_type != "images":
+            raise ValueError("Image size applies only to image search.")
+        if image_size not in (
+            "large",
+            "medium",
+            "icon",
+            "2mp",
+            "4mp",
+            "6mp",
+            "8mp",
+            "10mp",
+            "12mp",
+            "15mp",
+            "20mp",
+            "40mp",
+            "70mp",
+        ):
+            raise ValueError("Choose a supported image size.")
+
+
 def _payload(
     service: Service, component: Component
 ) -> tuple[str, dict[str, Any], dict[str, str]]:
@@ -315,12 +366,8 @@ def _payload(
         _validate_veo_payload(body)
     if service.prompt_as_content:
         body["content"] = [{"type": "text", "text": body.pop("prompt")}]
-    if (
-        service.name == "google_search"
-        and body.get("image_size")
-        and body.get("type") != "images"
-    ):
-        raise ValueError("Image size applies only to image search.")
+    if service.name == "google_search":
+        _validate_google_search_payload(body)
     headers = {}
     if service.fish_model_header:
         headers["model"] = str(body.pop("model"))
