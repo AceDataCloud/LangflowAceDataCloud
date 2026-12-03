@@ -6,10 +6,10 @@
 
 ## 安装
 
-可从 [Hailuo 0.1.11 GitHub 发行页](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/hailuo-v0.1.11)安装 wheel；PyPI 发布仍待完成。也可在完整[源码目录](https://github.com/AceDataCloud/LangflowAceDataCloud)执行：
+在 Langflow 的 Python 环境安装独立包 0.1.12，然后重启 Langflow：
 
 ```bash
-python -m pip install ./packages/hailuo
+python -m pip install "lfx-acedatacloud-hailuo==0.1.12"
 lfx extension list
 ```
 

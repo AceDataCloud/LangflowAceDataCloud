@@ -44,7 +44,7 @@ These integrations are provided by Ace Data Cloud and do not claim endorsement b
 | Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
 | Veo | `lfx-acedatacloud-veo` | `python -m pip install "lfx-acedatacloud-veo==0.1.13"` |
 | Google Search | `lfx-acedatacloud-google-search` | `python -m pip install "lfx-acedatacloud-google-search==0.1.10"` |
-| Hailuo | `lfx-acedatacloud-hailuo` | `python -m pip install ./packages/hailuo` from this source checkout; see [availability](guides/hailuo.md) |
+| Hailuo | `lfx-acedatacloud-hailuo` | `python -m pip install "lfx-acedatacloud-hailuo==0.1.12"` |
 
 Each asynchronous service package registers Generate and Retrieve Task under **Components → service name by Ace Data Cloud**, with no chat provider or aggregate dependency. ACE Music also has Assets; Google Search has one synchronous node. Restart an existing server after installation. Each wheel includes matching no-key flows in its Python package's `examples/` directory.
 
