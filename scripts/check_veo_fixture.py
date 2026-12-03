@@ -110,6 +110,38 @@ async def verify() -> dict:
         assert '"status": "succeeded"' in str(result)
         checks.append(f"{mode}: one submission and original-task lookup")
 
+    sync_calls = []
+
+    async def synchronous_transport(
+        route: str, key: str, body: dict, **_: object
+    ) -> dict:
+        assert (
+            route == "/veo/videos" and key == "fixture-only" and body["async"] is False
+        )
+        sync_calls.append((route, body.copy()))
+        return {
+            "success": True,
+            "task_id": "fixture-task",
+            "finished_at": 1,
+            "data": [],
+        }
+
+    generator = classes["VeoGenerateComponent"]()
+    generator.api_key = "fixture-only"
+    generator.prompt = "A paper bird"
+    generator.extra_parameters = {"async": False}
+    with (
+        patch.object(base, "post_json", synchronous_transport),
+        patch(
+            "httpx.AsyncClient.post",
+            side_effect=AssertionError("Unexpected network request"),
+        ),
+    ):
+        synchronous = (await generator.run()).data
+    assert synchronous["status"] == "incomplete" and not synchronous["success"]
+    assert synchronous["task_id"] == "fixture-task" and len(sync_calls) == 1
+    checks.append("synchronous terminal response without a video is incomplete")
+
     return {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "lfx_version": version("lfx"),
