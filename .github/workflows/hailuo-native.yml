@@ -1,0 +1,105 @@
+name: Hailuo standalone native acceptance
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Candidate source, GitHub release or PyPI
+        type: choice
+        options: [candidate, github, pypi]
+        default: candidate
+      release_tag:
+        description: Exact Hailuo release tag
+        default: hailuo-v0.1.9
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        lfx: ["1.12.6", "1.13.4"]
+    env:
+      DO_NOT_TRACK: "1"
+      LANGFLOW_MODELS_DEV_REFRESH: "false"
+      LFX_VERSION: ${{ matrix.lfx }}
+      PACKAGE_SOURCE: ${{ inputs.source || 'candidate' }}
+      RELEASE_TAG: ${{ inputs.release_tag || 'hailuo-v0.1.9' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Obtain the exact package
+        run: |
+          mkdir -p "$RUNNER_TEMP/hailuo-package"
+          if [[ "$PACKAGE_SOURCE" == candidate ]]; then
+            uv venv "$RUNNER_TEMP/build-venv"
+            uv pip install --python "$RUNNER_TEMP/build-venv/bin/python" build hatchling
+            "$RUNNER_TEMP/build-venv/bin/python" -m build --no-isolation packages/hailuo --outdir "$RUNNER_TEMP/hailuo-package"
+          elif [[ "$PACKAGE_SOURCE" == github ]]; then
+            [[ "$RELEASE_TAG" == hailuo-v0.1.9 ]] || exit 1
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" > "$RUNNER_TEMP/release.json"
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/hailuo-package" --pattern 'lfx_acedatacloud_hailuo-0.1.9*'
+            python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          release = json.loads((root / "release.json").read_text())
+          assert not release["draft"] and not release["prerelease"]
+          expected = {"lfx_acedatacloud_hailuo-0.1.9-py3-none-any.whl", "lfx_acedatacloud_hailuo-0.1.9.tar.gz"}
+          assets = {asset["name"]: asset for asset in release["assets"] if asset["name"] in expected}
+          assert set(assets) == expected
+          for name, asset in assets.items():
+              digest = hashlib.sha256((root / "hailuo-package" / name).read_bytes()).hexdigest()
+              assert asset["digest"] == "sha256:" + digest, name
+          PY
+          elif [[ "$PACKAGE_SOURCE" == pypi ]]; then
+            [[ "$RELEASE_TAG" == hailuo-v0.1.9 ]] || exit 1
+            python - <<'PY'
+          import hashlib, json, os, urllib.request
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "hailuo-package"
+          with urllib.request.urlopen("https://pypi.org/pypi/lfx-acedatacloud-hailuo/0.1.9/json", timeout=60) as response:
+              metadata = json.load(response)
+          expected = {"lfx_acedatacloud_hailuo-0.1.9-py3-none-any.whl", "lfx_acedatacloud_hailuo-0.1.9.tar.gz"}
+          assets = {item["filename"]: item for item in metadata["urls"] if item["filename"] in expected}
+          assert set(assets) == expected
+          for name, item in assets.items():
+              with urllib.request.urlopen(item["url"], timeout=60) as response:
+                  content = response.read()
+              assert hashlib.sha256(content).hexdigest() == item["digests"]["sha256"]
+              (root / name).write_bytes(content)
+          (root / "pypi-metadata.json").write_text(json.dumps(metadata))
+          PY
+          else
+            exit 1
+          fi
+          sha256sum "$RUNNER_TEMP"/hailuo-package/lfx_acedatacloud_hailuo-0.1.9* > "$RUNNER_TEMP/hailuo-package/SHA256SUMS"
+      - name: Install and execute in the supported LFX host
+        env:
+          LANGFLOW_CONFIG_DIR: ${{ runner.temp }}/hailuo-settings
+        run: |
+          uv venv "$RUNNER_TEMP/hailuo-venv"
+          uv pip install --python "$RUNNER_TEMP/hailuo-venv/bin/python" "lfx==$LFX_VERSION"
+          if [[ "$PACKAGE_SOURCE" == pypi ]]; then
+            uv pip install --python "$RUNNER_TEMP/hailuo-venv/bin/python" 'lfx-acedatacloud-hailuo==0.1.9'
+          else
+            uv pip install --python "$RUNNER_TEMP/hailuo-venv/bin/python" "$RUNNER_TEMP/hailuo-package/lfx_acedatacloud_hailuo-0.1.9-py3-none-any.whl"
+          fi
+          "$RUNNER_TEMP/hailuo-venv/bin/python" scripts/check_service_install.py --services hailuo --output "$RUNNER_TEMP/hailuo-evidence/install.json"
+          "$RUNNER_TEMP/hailuo-venv/bin/python" scripts/check_hailuo_fixture.py --output "$RUNNER_TEMP/hailuo-evidence/fixture.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hailuo-${{ inputs.source || 'candidate' }}-lfx-${{ matrix.lfx }}
+          path: |
+            ${{ runner.temp }}/hailuo-evidence/
+            ${{ runner.temp }}/hailuo-package/SHA256SUMS
+          if-no-files-found: error
