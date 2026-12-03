@@ -45,9 +45,10 @@
 | MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"` |
 | Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
 | Veo | `lfx-acedatacloud-veo` | `python -m pip install "lfx-acedatacloud-veo==0.1.13"` |
+| Google Search | `lfx-acedatacloud-google-search` | `python -m pip install "lfx-acedatacloud-google-search==0.1.10"` |
 | Hailuo | `lfx-acedatacloud-hailuo` | 在此源码目录执行 `python -m pip install ./packages/hailuo`；[发行状态](guides/hailuo_zh_CN.md) |
 
-每包只注册本服务的 Generate 和 Retrieve Task 两个节点，分类为 **服务名 by Ace Data Cloud**，不安装完整合集、不注册聊天 Provider。安装后重启服务器。每个 wheel 的 Python 包内 `examples/` 附生成与纯查询两份无 Key 流程。
+异步服务包注册 Generate 和 Retrieve Task，分类为 **服务名 by Ace Data Cloud**，不安装完整合集、不注册聊天 Provider；ACE Music 另有 Assets，Google Search 只有一个同步节点。安装后重启服务器。每个 wheel 的 Python 包内 `examples/` 附无 Key 流程。
 
 生成与查询说明见 [Veo](guides/veo_zh_CN.md)、[Midjourney](guides/midjourney_zh_CN.md)、[Seedream](guides/seedream_zh_CN.md)、[Wan](guides/wan_zh_CN.md)指南，以及 [Google Search 同步搜索](guides/google-search_zh_CN.md)。
 
@@ -178,7 +179,7 @@ langflow run
 | Happy Horse | 文生视频 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/happy_horse.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/happy_horse.json) |
 | Qwen Image | 生成一张图 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/qwen_image.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/qwen_image.json) |
 | Veo | 文生视频 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/veo.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/veo.json) |
-| Google Search | 网页搜索，同步返回 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/google_search.json) | 无任务 ID |
+| Google Search | 网页搜索，同步返回 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.10/examples/google_search.json) | 无任务 ID |
 | Grok Video | 文生视频 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/grok.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/grok.json) |
 | Face Transform | [七个独立操作，需有权限的应用密钥](guides/face-transform.md) | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/face_transform.json) | 异步换脸可返回待处理任务 ID |
 | Midjourney | 生成一张图 | [流程](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/midjourney.json) | [查询](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.4/examples/retrieve_only/midjourney.json) |

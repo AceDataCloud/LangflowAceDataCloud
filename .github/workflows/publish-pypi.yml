@@ -10,7 +10,7 @@ on:
       scope:
         description: Distributions to publish from the selected release
         type: choice
-        options: [aggregate, existing, acemusic, veo-google-search, veo, seedream-wan, suno-seedance, flux, five-public-media, minimax-h3, kling, midjourney, hailuo]
+        options: [aggregate, existing, acemusic, veo-google-search, veo, google-search, seedream-wan, suno-seedance, flux, five-public-media, minimax-h3, kling, midjourney, hailuo]
         default: existing
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       max-parallel: ${{ inputs.scope == 'five-public-media' && 1 || 4 }}
       matrix:
-        package: ${{ fromJSON(inputs.scope == 'aggregate' && '["lfx-acedatacloud"]' || inputs.scope == 'hailuo' && '["lfx-acedatacloud-hailuo"]' || inputs.scope == 'veo' && '["lfx-acedatacloud-veo"]' || inputs.scope == 'midjourney' && '["lfx-acedatacloud-midjourney"]' || inputs.scope == 'minimax-h3' && '["lfx-acedatacloud-minimax-h3"]' || inputs.scope == 'kling' && '["lfx-acedatacloud-kling"]' || inputs.scope == 'five-public-media' && '["lfx-acedatacloud-fish-audio","lfx-acedatacloud-qwen-image","lfx-acedatacloud-grok-video","lfx-acedatacloud-minimax-h3","lfx-acedatacloud-kling"]' || inputs.scope == 'flux' && '["lfx-acedatacloud-flux"]' || inputs.scope == 'suno-seedance' && '["lfx-acedatacloud-suno","lfx-acedatacloud-seedance"]' || inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
+        package: ${{ fromJSON(inputs.scope == 'aggregate' && '["lfx-acedatacloud"]' || inputs.scope == 'hailuo' && '["lfx-acedatacloud-hailuo"]' || inputs.scope == 'veo' && '["lfx-acedatacloud-veo"]' || inputs.scope == 'google-search' && '["lfx-acedatacloud-google-search"]' || inputs.scope == 'midjourney' && '["lfx-acedatacloud-midjourney"]' || inputs.scope == 'minimax-h3' && '["lfx-acedatacloud-minimax-h3"]' || inputs.scope == 'kling' && '["lfx-acedatacloud-kling"]' || inputs.scope == 'five-public-media' && '["lfx-acedatacloud-fish-audio","lfx-acedatacloud-qwen-image","lfx-acedatacloud-grok-video","lfx-acedatacloud-minimax-h3","lfx-acedatacloud-kling"]' || inputs.scope == 'flux' && '["lfx-acedatacloud-flux"]' || inputs.scope == 'suno-seedance' && '["lfx-acedatacloud-suno","lfx-acedatacloud-seedance"]' || inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'veo-google-search' && '["lfx-acedatacloud","lfx-acedatacloud-veo","lfx-acedatacloud-google-search"]' || inputs.scope == 'acemusic' && '["lfx-acedatacloud","lfx-acedatacloud-acemusic"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
       RELEASE_SCOPE: ${{ inputs.scope }}
@@ -54,7 +54,7 @@ jobs:
           from pathlib import Path
           tag, package = os.environ["RELEASE_TAG"], os.environ["PACKAGE"]
           scope = os.environ["RELEASE_SCOPE"]
-          tag_prefix = f"{scope}-v" if scope in {"midjourney", "hailuo", "veo"} else "v"
+          tag_prefix = f"{scope}-v" if scope in {"midjourney", "hailuo", "veo", "google-search"} else "v"
           if not re.fullmatch(tag_prefix + r"[0-9]+\.[0-9]+\.[0-9]+", tag):
               raise SystemExit(f"Expected a stable {tag_prefix}X.Y.Z release tag")
           if os.environ["RELEASE_SCOPE"] in {"aggregate", "suno-seedance"}:
@@ -103,7 +103,7 @@ jobs:
           url = f"https://pypi.org/pypi/{package}/{version}/json"
           # The upload may finish before both files appear in the public index.
           delays = (0, 2, 4, 8, 15, 30)
-          if os.environ["RELEASE_SCOPE"] in {"five-public-media", "minimax-h3", "kling", "midjourney", "hailuo", "veo"}:
+          if os.environ["RELEASE_SCOPE"] in {"five-public-media", "minimax-h3", "kling", "midjourney", "hailuo", "veo", "google-search"}:
               delays += (45, 60)
           for delay in delays:
               time.sleep(delay)
@@ -163,4 +163,4 @@ jobs:
     uses: ./.github/workflows/pypi-release.yml
     with:
       release_tag: ${{ inputs.release_tag }}
-      require_aggregate: ${{ inputs.scope != 'seedream-wan' && inputs.scope != 'suno-seedance' && inputs.scope != 'flux' && inputs.scope != 'five-public-media' && inputs.scope != 'minimax-h3' && inputs.scope != 'kling' && inputs.scope != 'midjourney' && inputs.scope != 'hailuo' && inputs.scope != 'veo' }}
+      require_aggregate: ${{ inputs.scope != 'seedream-wan' && inputs.scope != 'suno-seedance' && inputs.scope != 'flux' && inputs.scope != 'five-public-media' && inputs.scope != 'minimax-h3' && inputs.scope != 'kling' && inputs.scope != 'midjourney' && inputs.scope != 'hailuo' && inputs.scope != 'veo' && inputs.scope != 'google-search' }}

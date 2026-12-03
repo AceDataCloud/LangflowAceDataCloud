@@ -1,0 +1,77 @@
+name: Google Search standalone native acceptance
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Candidate source or exact PyPI release
+        type: choice
+        options: [candidate, pypi]
+        default: candidate
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        lfx: ["1.12.6", "1.13.4"]
+    env:
+      DO_NOT_TRACK: "1"
+      LANGFLOW_MODELS_DEV_REFRESH: "false"
+      LFX_VERSION: ${{ matrix.lfx }}
+      PACKAGE_SOURCE: ${{ inputs.source || 'candidate' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Obtain the exact package
+        run: |
+          mkdir -p "$RUNNER_TEMP/google-search-package"
+          if [[ "$PACKAGE_SOURCE" == candidate ]]; then
+            uv venv "$RUNNER_TEMP/build-venv"
+            uv pip install --python "$RUNNER_TEMP/build-venv/bin/python" build hatchling
+            "$RUNNER_TEMP/build-venv/bin/python" -m build --no-isolation packages/google-search --outdir "$RUNNER_TEMP/google-search-package"
+          elif [[ "$PACKAGE_SOURCE" == pypi ]]; then
+            python - <<'PY'
+          import hashlib, json, os, urllib.request
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "google-search-package"
+          with urllib.request.urlopen("https://pypi.org/pypi/lfx-acedatacloud-google-search/0.1.10/json", timeout=60) as response:
+              metadata = json.load(response)
+          names = {"lfx_acedatacloud_google_search-0.1.10-py3-none-any.whl", "lfx_acedatacloud_google_search-0.1.10.tar.gz"}
+          assets = {item["filename"]: item for item in metadata["urls"] if item["filename"] in names}
+          assert set(assets) == names
+          for name, item in assets.items():
+              with urllib.request.urlopen(item["url"], timeout=60) as response:
+                  content = response.read()
+              assert hashlib.sha256(content).hexdigest() == item["digests"]["sha256"]
+              (root / name).write_bytes(content)
+          (root / "pypi-metadata.json").write_text(json.dumps(metadata))
+          PY
+          else
+            exit 1
+          fi
+          sha256sum "$RUNNER_TEMP"/google-search-package/lfx_acedatacloud_google_search-0.1.10* > "$RUNNER_TEMP/google-search-package/SHA256SUMS"
+      - name: Install and execute in the supported LFX host
+        env:
+          LANGFLOW_CONFIG_DIR: ${{ runner.temp }}/google-search-settings
+        run: |
+          uv venv "$RUNNER_TEMP/google-search-venv"
+          uv pip install --python "$RUNNER_TEMP/google-search-venv/bin/python" "lfx==$LFX_VERSION"
+          uv pip install --python "$RUNNER_TEMP/google-search-venv/bin/python" "$RUNNER_TEMP/google-search-package/lfx_acedatacloud_google_search-0.1.10-py3-none-any.whl"
+          "$RUNNER_TEMP/google-search-venv/bin/python" scripts/check_service_install.py --services google-search --output "$RUNNER_TEMP/google-search-evidence/install.json"
+          "$RUNNER_TEMP/google-search-venv/bin/python" scripts/check_google_search_fixture.py --output "$RUNNER_TEMP/google-search-evidence/fixture.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-search-${{ inputs.source || 'candidate' }}-lfx-${{ matrix.lfx }}
+          path: |
+            ${{ runner.temp }}/google-search-evidence/
+            ${{ runner.temp }}/google-search-package/SHA256SUMS
+          if-no-files-found: error
