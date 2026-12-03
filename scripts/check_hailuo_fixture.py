@@ -117,6 +117,28 @@ async def verify() -> dict:
         pass
     else:
         raise AssertionError("A different task ID was accepted")
+    slow_calls = []
+    cancelled = []
+
+    async def slow_read(route: str, key: str, body: dict, **_: object) -> dict:
+        slow_calls.append((route, body.copy()))
+        try:
+            await asyncio.Event().wait()
+        finally:
+            cancelled.append(True)
+        return {}
+
+    reader = classes["HailuoRetrieveTaskComponent"]()
+    reader.api_key = "fixture-only"
+    reader.task_id = "fixture-task"
+    reader.wait_seconds = 1
+    with patch.object(base, "post_json", slow_read):
+        timed = await asyncio.wait_for(reader.run(), timeout=2)
+    assert timed.data["status"] == "pending" and timed.data["task_id"] == "fixture-task"
+    assert slow_calls == [
+        ("/hailuo/tasks", {"action": "retrieve", "id": "fixture-task"})
+    ]
+    assert cancelled == [True]
     return {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "lfx_version": version("lfx"),
@@ -129,6 +151,7 @@ async def verify() -> dict:
             "pending preview hidden",
             "empty terminal result is incomplete",
             "different task ID rejected",
+            "wait deadline cancels a slow read",
         ],
         "fixture_requests": [route for route, _ in calls],
         "production_requests": 0,
