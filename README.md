@@ -42,7 +42,7 @@ These integrations are provided by Ace Data Cloud and do not claim endorsement b
 | Grok Video | `lfx-acedatacloud-grok-video` | `python -m pip install "lfx-acedatacloud-grok-video==0.1.9"` |
 | MiniMax H3 | `lfx-acedatacloud-minimax-h3` | `python -m pip install "lfx-acedatacloud-minimax-h3==0.1.9"` |
 | Kling | `lfx-acedatacloud-kling` | `python -m pip install "lfx-acedatacloud-kling==0.1.9"` |
-| Veo | `lfx-acedatacloud-veo` | `python -m pip install "lfx-acedatacloud-veo==0.1.12"` |
+| Veo | `lfx-acedatacloud-veo` | `python -m pip install "lfx-acedatacloud-veo==0.1.13"` |
 | Hailuo | `lfx-acedatacloud-hailuo` | `python -m pip install ./packages/hailuo` from this source checkout; see [availability](guides/hailuo.md) |
 
 Each service package registers only Generate and Retrieve Task under **Components → service name by Ace Data Cloud**, with no chat provider or aggregate dependency. Restart an existing server after installation. Each wheel includes matching no-key flows in its Python package's `examples/` directory.

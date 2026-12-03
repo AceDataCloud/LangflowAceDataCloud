@@ -4,14 +4,14 @@ The standalone Veo bundle adds **Veo Generate** and **Veo Retrieve Task** for te
 
 ## Install
 
-Install version 0.1.12 in Langflow's Python environment, then restart Langflow.
+Install version 0.1.13 in Langflow's Python environment, then restart Langflow.
 
 ```bash
-python -m pip install "lfx-acedatacloud-veo==0.1.12"
+python -m pip install "lfx-acedatacloud-veo==0.1.13"
 lfx extension list
 ```
 
-Find **Veo by Ace Data Cloud** in Components. Its wheel contains two credential-free JSON flows under `lfx_acedatacloud_veo/examples/`. Open the generation flow to submit and query together, or the `retrieve_only` flow to check an existing task. The [aggregate bundle](https://github.com/AceDataCloud/LangflowAceDataCloud) can coexist with the standalone package and has distinct saved-flow IDs. The published aggregate 0.1.10 predates the new image modes; use the standalone 0.1.12 package for them.
+Find **Veo by Ace Data Cloud** in Components. Its wheel contains two credential-free JSON flows under `lfx_acedatacloud_veo/examples/`. Open the generation flow to submit and query together, or the `retrieve_only` flow to check an existing task. The [aggregate bundle](https://github.com/AceDataCloud/LangflowAceDataCloud) can coexist with the standalone package and has distinct saved-flow IDs. The published aggregate 0.1.10 predates the new image modes; use the standalone 0.1.13 package for them.
 
 ## Connect your application API key
 

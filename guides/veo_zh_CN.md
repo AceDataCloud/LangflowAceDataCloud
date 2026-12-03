@@ -2,14 +2,14 @@
 
 Veo 独立包提供 **Veo Generate** 和 **Veo Retrieve Task**，用于文生视频、首尾帧图生视频、参考图生成和查询原任务。集成由 Ace Data Cloud 提供，节点使用 Langflow 的标准视频图标。
 
-在 Langflow 的 Python 环境安装 0.1.12，然后重启服务。
+在 Langflow 的 Python 环境安装 0.1.13，然后重启服务。
 
 ```bash
-python -m pip install "lfx-acedatacloud-veo==0.1.12"
+python -m pip install "lfx-acedatacloud-veo==0.1.13"
 lfx extension list
 ```
 
-组件分类为 **Veo by Ace Data Cloud**。安装包内 `lfx_acedatacloud_veo/examples/` 含无密钥的生成与纯查询流程。合集与独立包使用不同的组件 ID，可同时安装。已发布的合集 0.1.10 早于本次图生能力；请使用独立包 0.1.12。
+组件分类为 **Veo by Ace Data Cloud**。安装包内 `lfx_acedatacloud_veo/examples/` 含无密钥的生成与纯查询流程。合集与独立包使用不同的组件 ID，可同时安装。已发布的合集 0.1.10 早于本次图生能力；请使用独立包 0.1.13。
 
 1. 在 [Applications 控制台](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)复制应用 API Key，或通过 **Manage Keys** 创建。如果启用了 **Allowed APIs**，允许 `/veo/videos` 和 `/veo/tasks`。
 2. 在 Langflow 的 **Settings → Global Variables → Add New** 创建名为 `ACEDATACLOUD_API_KEY` 的 **Credential**。两个节点的 **Ace Data Cloud API key** 都绑定到该变量。
