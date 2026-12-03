@@ -151,11 +151,11 @@ def normalize(
     requested_trace_id: str = "",
 ) -> dict[str, Any]:
     """Only report success after a terminal task or a synchronous result."""
-    if service == "hailuo" and retrieved and requested_task_id:
+    if service in {"hailuo", "veo"} and retrieved and requested_task_id:
         returned_id = body.get("id") if isinstance(body, dict) else None
         if not isinstance(returned_id, str) or returned_id.strip() != requested_task_id:
             raise AceAPIError(
-                "The Hailuo response did not match the requested task ID."
+                f"The {service.title()} response did not match the requested task ID."
             )
     task_id = requested_task_id or _task_id(body)
     response: Any = (
@@ -241,7 +241,7 @@ def normalize(
         raise AceAPIError(
             "No task ID or completed result was returned. Check request history before submitting again."
         )
-    if service == "hailuo":
+    if service in {"hailuo", "veo"}:
         # A first image or a pending preview is not a delivered video.
         def video_urls(node: Any) -> list[str]:
             if isinstance(node, dict):
