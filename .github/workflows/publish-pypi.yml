@@ -103,7 +103,10 @@ jobs:
           url = f"https://pypi.org/pypi/{package}/{version}/json"
           # The upload may finish before both files appear in the public index.
           delays = (0, 2, 4, 8, 15, 30)
-          if os.environ["RELEASE_SCOPE"] in {"five-public-media", "minimax-h3", "kling", "midjourney", "hailuo", "veo", "google-search"}:
+          if os.environ["RELEASE_SCOPE"] in {
+              "five-public-media", "minimax-h3", "kling", "midjourney", "hailuo", "veo",
+              "google-search", "suno-seedance", "seedream-wan",
+          }:
               delays += (45, 60)
           for delay in delays:
               time.sleep(delay)
