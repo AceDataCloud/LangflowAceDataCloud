@@ -8,23 +8,18 @@ endorsement is not implied.
 
 ## 1. Install the nodes
 
-Version 0.1.9. Install the public GitHub wheel in the same Python environment
-as Langflow (1.12.5 or later):
+Install the published package in the same Python environment as Langflow (1.12.5 or later):
 
 ```bash
-python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_gpt_image-0.1.9-py3-none-any.whl"
+python -m pip install "lfx-acedatacloud-gpt-image==0.1.9"
 lfx extension list
 langflow run
 ```
 
 The [versioned GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.9) provides the wheel
-and a self-contained source archive. No GitHub account is needed to install it.
-If version 0.1.9 is listed on [PyPI](https://pypi.org/project/lfx-acedatacloud-gpt-image/),
-you can also run `python -m pip install "lfx-acedatacloud-gpt-image==0.1.9"`.
-Suno and Seedance project creation was temporarily rate-limited by PyPI at the
-0.1.3 release; the direct wheel command above works independently of PyPI listing
-availability. [Official Langflow default inclusion](https://github.com/langflow-ai/langflow/pull/15659)
-remains under review.
+and a self-contained source archive.
+[Official Langflow inclusion](https://github.com/langflow-ai/langflow/pull/15659)
+is tracked separately.
 
 Restart an existing server. Open **Components → GPT Image by Ace Data Cloud** or search **GPT Image**.
 

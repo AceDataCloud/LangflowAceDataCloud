@@ -81,8 +81,6 @@ def generated_files() -> dict[Path, str]:
         platform = "https://platform.acedata.cloud"
         guide = slug if slug != "happyhorse" else "happy-horse"
         source = "https://github.com/AceDataCloud/LangflowAceDataCloud"
-        wheel = f"lfx_acedatacloud_{slug.replace('-', '_')}-{version}-py3-none-any.whl"
-        wheel_url = f"{source}/releases/download/v{version}/{wheel}"
         source_ref = "main" if slug in AUTHORED_GUIDES else f"v{version}"
         generation_route, task_route = SERVICE_ROUTES[slug]
         operation = "generation and same-task retrieval" if task_route else "search"
@@ -101,7 +99,7 @@ build-backend = "hatchling.build"
 name = "{distribution}"
 version = "{version}"
 description = "{display}: {operation} for Langflow{access_requirement}"
-readme = "README.md"
+readme = "README.pypi.md"
 requires-python = ">=3.10,<3.15"
 license = "MIT"
 authors = [{{name = "Ace Data Cloud", email = "dev@acedata.cloud"}}]
@@ -109,7 +107,7 @@ keywords = ["langflow", "lfx", "{slug}", "acedatacloud"]
 dependencies = ["lfx>=1.12.5,<2", "httpx>=0.24,<1"]
 
 [project.urls]
-Homepage = "{platform}?{attribution}"
+Homepage = "{platform}?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen"
 Documentation = "{source}/blob/{source_ref}/guides/{guide}.md"
 Repository = "https://github.com/AceDataCloud/LangflowAceDataCloud"
 
@@ -131,7 +129,7 @@ bypass-selection = true
 exclude = ["*"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/pyproject.toml", "/README.md", "/LICENSE", "/hatch_build.py", "/src"]
+include = ["/pyproject.toml", "/README.md", "/README.pypi.md", "/LICENSE", "/hatch_build.py", "/src"]
 '''
         files[directory / "hatch_build.py"] = (
             "# Generated from scripts/service_build_hook.py; do not edit.\n"
@@ -153,23 +151,18 @@ endorsement is not implied.
 
 ## 1. Install the nodes
 
-Version {version}. Install the public GitHub wheel in the same Python environment
-as Langflow (1.12.5 or later):
+Install the published package in the same Python environment as Langflow (1.12.5 or later):
 
 ```bash
-python -m pip install "{wheel_url}"
+python -m pip install "{distribution}=={version}"
 lfx extension list
 langflow run
 ```
 
 The [versioned GitHub release]({source}/releases/tag/v{version}) provides the wheel
-and a self-contained source archive. No GitHub account is needed to install it.
-If version {version} is listed on [PyPI](https://pypi.org/project/{distribution}/),
-you can also run `python -m pip install "{distribution}=={version}"`.
-Suno and Seedance project creation was temporarily rate-limited by PyPI at the
-0.1.3 release; the direct wheel command above works independently of PyPI listing
-availability. [Official Langflow default inclusion](https://github.com/langflow-ai/langflow/pull/15659)
-remains under review.
+and a self-contained source archive.
+[Official Langflow inclusion](https://github.com/langflow-ai/langflow/pull/15659)
+is tracked separately.
 
 Restart an existing server. Open **Components → {display}** or search **{label}**.
 
@@ -233,6 +226,33 @@ only these two component files are discoverable. No runtime code is maintained
 in this packaging directory. Maintainers regenerate metadata and hook copies
 with `python scripts/service_packages.py`, then use `--check` to detect drift.
 """
+    for slug in SERVICES:
+        directory = ROOT / "packages" / slug
+        guide = files[directory / "README.md"]
+        guide = guide.replace(
+            "utm_source=opensource&utm_medium=referral&utm_campaign=evergreen",
+            "utm_source=pypi&utm_medium=referral&utm_campaign=evergreen",
+        )
+        # Source-install and direct wheel examples can also contain "pip install".
+        # Lead with the index command when the guide's first command uses another route.
+        distribution = f"lfx-acedatacloud-{slug}"
+        first_pip = next(
+            (
+                line.strip()
+                for line in guide.splitlines()
+                if line.startswith("python -m pip install ")
+            ),
+            "",
+        )
+        if (
+            not first_pip.removeprefix("python -m pip install ")
+            .lstrip('"')
+            .startswith(distribution)
+        ):
+            title, body = guide.split("\n", 1)
+            index_command = f"```bash\npython -m pip install {distribution}\n```"
+            guide = f"{title}\n\nInstall in Langflow's Python environment:\n\n{index_command}\n{body}"
+        files[directory / "README.pypi.md"] = guide
     return files
 
 
