@@ -75,8 +75,6 @@ The [latest GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud
 
 3. Name the new key, for example `Langflow tutorial`, and set expiration, usage and **Allowed APIs** restrictions as needed. Click **Create**, return to the list or application card, and copy the token.
 
-![Create an optional separate API key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.4/_assets/tutorial/create-api-key-en.png)
-
 4. Check service access, current price and balance before a paid run. If **Allowed APIs** is enabled, include both routes used by the flow: `/openai/images/generations` and `/openai/tasks` for GPT Image; `/v1/models` and `/v1/chat/completions` for the chat model. Copy only the token string. Do not prepend `Bearer `, use a platform management token, or put the key in a prompt, flow export or screenshot.
 
 ## 3. Store the key in Langflow

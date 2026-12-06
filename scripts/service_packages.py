@@ -183,8 +183,6 @@ Restart an existing server. Open **Components → {display}** or search **{label
 
 ![Copy the API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v{version}/_assets/tutorial/get-api-key-en.png)
 
-![Create a dedicated application API key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v{version}/_assets/tutorial/create-api-key-en.png)
-
 ## 3. Save a private Credential in Langflow
 
 Open **Settings → Global Variables → Add New**. Set **Type** to **Credential**,
