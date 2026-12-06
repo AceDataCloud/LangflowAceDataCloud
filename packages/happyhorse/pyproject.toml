@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 name = "lfx-acedatacloud-happyhorse"
 version = "0.1.9"
 description = "HappyHorse by Ace Data Cloud: generation and same-task retrieval for Langflow"
-readme = "README.md"
+readme = "README.pypi.md"
 requires-python = ">=3.10,<3.15"
 license = "MIT"
 authors = [{name = "Ace Data Cloud", email = "dev@acedata.cloud"}]
@@ -15,7 +15,7 @@ keywords = ["langflow", "lfx", "happyhorse", "acedatacloud"]
 dependencies = ["lfx>=1.12.5,<2", "httpx>=0.24,<1"]
 
 [project.urls]
-Homepage = "https://platform.acedata.cloud?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen"
+Homepage = "https://platform.acedata.cloud?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen"
 Documentation = "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.9/guides/happy-horse.md"
 Repository = "https://github.com/AceDataCloud/LangflowAceDataCloud"
 
@@ -37,4 +37,4 @@ bypass-selection = true
 exclude = ["*"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/pyproject.toml", "/README.md", "/LICENSE", "/hatch_build.py", "/src"]
+include = ["/pyproject.toml", "/README.md", "/README.pypi.md", "/LICENSE", "/hatch_build.py", "/src"]
