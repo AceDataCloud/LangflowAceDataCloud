@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lfx-acedatacloud-gpt-image"
-version = "0.1.9"
+version = "0.1.11"
 description = "GPT Image by Ace Data Cloud: generation and same-task retrieval for Langflow"
 readme = "README.pypi.md"
 requires-python = ">=3.10,<3.15"
@@ -16,7 +16,7 @@ dependencies = ["lfx>=1.12.5,<2", "httpx>=0.24,<1"]
 
 [project.urls]
 Homepage = "https://platform.acedata.cloud?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen"
-Documentation = "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.9/guides/gpt-image.md"
+Documentation = "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.11/guides/gpt-image.md"
 Repository = "https://github.com/AceDataCloud/LangflowAceDataCloud"
 
 [project.entry-points."langflow.extensions"]
