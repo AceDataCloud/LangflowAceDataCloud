@@ -93,8 +93,8 @@ def main() -> None:
                 "parse": "accepted",
             }
         )
-    if len(flows) != 35:
-        raise RuntimeError(f"Expected 35 no-key flows, got {len(flows)}")
+    if len(flows) != 37:
+        raise RuntimeError(f"Expected 37 no-key flows, got {len(flows)}")
 
     evidence = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
