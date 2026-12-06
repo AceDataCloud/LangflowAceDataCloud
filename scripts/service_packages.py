@@ -7,7 +7,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STANDALONE_VERSION = "0.1.9"
-SERVICE_VERSIONS = {"hailuo": "0.1.12", "veo": "0.1.13", "google-search": "0.1.10"}
+SERVICE_VERSIONS = {
+    "suno": "0.1.11",
+    "gpt-image": "0.1.11",
+    "happyhorse": "0.1.11",
+    "nano-banana": "0.1.11",
+    "seedance": "0.1.11",
+    "hailuo": "0.1.12",
+    "veo": "0.1.13",
+    "google-search": "0.1.10",
+}
 SERVICES = {
     "acemusic": ("acemusic", "ACE Music", "Music"),
     "suno": ("suno", "Suno", "Music"),

@@ -11,12 +11,12 @@ endorsement is not implied.
 Install the published package in the same Python environment as Langflow (1.12.5 or later):
 
 ```bash
-python -m pip install "lfx-acedatacloud-nano-banana==0.1.9"
+python -m pip install "lfx-acedatacloud-nano-banana==0.1.11"
 lfx extension list
 langflow run
 ```
 
-The [versioned GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.9) provides the wheel
+The [versioned GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.11) provides the wheel
 and a self-contained source archive.
 [Official Langflow inclusion](https://github.com/langflow-ai/langflow/pull/15659)
 is tracked separately.
@@ -38,7 +38,7 @@ Restart an existing server. Open **Components → Nano Banana by Ace Data Cloud*
    before a paid run. Copy only the raw token, without `Bearer ` or quotes.
    Use an application API key, not an account-management token.
 
-![Copy the API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.9/_assets/tutorial/get-api-key-en.png)
+![Copy the API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.11/_assets/tutorial/get-api-key-en.png)
 
 ## 3. Save a private Credential in Langflow
 
@@ -51,7 +51,7 @@ and exported flow JSON; inspect exports for literal secrets before sharing.
 Revoke a temporary or exposed key under **Manage Keys**, then update the saved
 Credential if you replace it.
 
-![Create a Credential before entering a key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.9/_assets/tutorial/17-create-credential.png)
+![Create a Credential before entering a key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.11/_assets/tutorial/17-create-credential.png)
 
 ## 4. Run and check the result
 
@@ -60,8 +60,8 @@ is paid according to current service prices; installing this extension is free.
 Use the retrieve-only flow with the original task ID while a task is pending;
 do not rerun Generate just to check progress. Compare the task or trace with
 [Usage History](https://platform.acedata.cloud/console/usages?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen). Charges are in Credits.
-See the [English guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.9/guides/nano-banana.md)
-and [Chinese guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.9/guides/nano-banana_zh_CN.md)
+See the [English guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.11/guides/nano-banana.md)
+and [Chinese guide](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.11/guides/nano-banana_zh_CN.md)
 for first-run inputs and troubleshooting. For 401/403, check the copied key,
 expiry, limits, both allowed routes, service access and balance.
 
@@ -75,7 +75,7 @@ can coexist. With the aggregate installed, its legacy category remains alongside
 the service category; neither replaces the other's saved nodes. Uninstalling
 one package does not remove another package's files.
 
-From the complete `v0.1.9` source checkout, build a wheel and a self-contained sdist with `python -m build packages/nano-banana`. A local source install is `python -m pip install ./packages/nano-banana`.
+From the complete `v0.1.11` source checkout, build a wheel and a self-contained sdist with `python -m build packages/nano-banana`. A local source install is `python -m pip install ./packages/nano-banana`.
 The shared hook stages runtime source under the unique `lfx_acedatacloud_nano_banana` namespace;
 only these two component files are discoverable. No runtime code is maintained
 in this packaging directory. Maintainers regenerate metadata and hook copies
