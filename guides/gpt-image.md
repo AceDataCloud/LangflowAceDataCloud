@@ -19,11 +19,9 @@ The [aggregate installation](../README.md#1-install-the-extension) provides all 
 
 Register or sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen). Open **General application**. Copy its API Key or choose **Manage Keys → Create** for a dedicated Langflow token. Check GPT Image access, expiry, usage limit, [current price](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) and balance. If **Allowed APIs** is restricted, allow both `/openai/images/generations` and `/openai/tasks`.
 
-Copy only the raw token, without `Bearer ` or quotes. Do not use an account-management token. The Console images below are real existing screenshots from the Ace guide (2026-10-12 source revision); displayed keys are redacted.
+Copy only the raw token, without `Bearer ` or quotes. Do not use an account-management token. The console screenshot below is from the Ace guide (2026-10-12 source revision); displayed keys are redacted.
 
 ![Copy or manage an Ace application key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
-
-![Create a dedicated application key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
 
 ## 3. Save the token in Langflow
 

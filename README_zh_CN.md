@@ -77,8 +77,6 @@ langflow run
 
 3. 填名称，例如 `Langflow tutorial`，按需设置过期时间、用量与 **Allowed APIs（允许的 API）**，点击 **Create**，再回到列表或应用卡片复制 token。
 
-![按需新建专用 Key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v0.1.4/_assets/tutorial/create-api-key-en.png)
-
 4. 首次付费调用前检查服务权限、当前价格和余额。若启用 **Allowed APIs**，GPT Image 需要 `/openai/images/generations` 和 `/openai/tasks`；对话模型需要 `/v1/models` 和 `/v1/chat/completions`。只复制 token 本身，不加 `Bearer `，不用平台管理 token，也不把 Key 写进提示词、流程 JSON 或截图。
 
 ## 3. 在 Langflow 中保存凭据

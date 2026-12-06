@@ -22,8 +22,6 @@ python -m pip install "lfx-acedatacloud-seedance==0.1.4"
 
 ![复制应用Key或管理密钥](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![创建可限制权限的专用Key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
 ## 3. 在Langflow粘贴位置
 
 **Settings → Global Variables → Add New**，Type选**Credential**，Name填`ACEDATACLOUD_API_KEY`，Value粘贴token并保存。在Generate和Retrieve Task两个节点的**Ace Data Cloud API key**右侧地球图标中选择此变量。不要把真实Key放到提示词或导出的JSON。
