@@ -41,7 +41,7 @@ jobs:
             services=("$service")
           else
             services=(suno seedance happyhorse gpt-image nano-banana)
-            if jq -e --arg version "$aggregate_version" '.assets | map(.name) | sort == ["lfx_acedatacloud-" + $version + "-py3-none-any.whl", "lfx_acedatacloud-" + $version + ".tar.gz"]' "$RUNNER_TEMP/github-release.json" >/dev/null; then
+            if ! jq -e --arg version "$aggregate_version" '.assets | any(.name == "lfx_acedatacloud_suno-" + $version + "-py3-none-any.whl")' "$RUNNER_TEMP/github-release.json" >/dev/null; then
               gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" | jq -e '
                 first(.[] | select((.draft or .prerelease) | not) | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")) | . as $release |
                   ($release.tag_name | ltrimstr("v")) as $version |

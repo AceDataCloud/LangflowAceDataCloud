@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.31,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lfx-acedatacloud-legacy"
+version = "1.0.0"
+description = "Original Ace Data Cloud canvas node IDs for saved Langflow workflows"
+requires-python = ">=3.10,<3.15"
+license = "MIT"
+readme = "README.md"
+authors = [{name = "Ace Data Cloud", email = "dev@acedata.cloud"}]
+dependencies = ["lfx-acedatacloud>=1,<2"]
+
+[project.urls]
+Repository = "https://github.com/AceDataCloud/ModelProviderLangflow"
+Documentation = "https://github.com/AceDataCloud/ModelProviderLangflow/tree/main/compat"
+
+[project.entry-points."langflow.extensions"]
+lfx-acedatacloud-legacy = "lfx_acedatacloud.components"
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lfx_acedatacloud"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/hatch_build.py", "/pyproject.toml", "/README.md", "/LICENSE"]

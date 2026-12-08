@@ -10,7 +10,7 @@ on:
       scope:
         description: Distributions to publish from the selected release
         type: choice
-        options: [aggregate, existing, veo, seedream-wan, gpt-image-nano-banana, happyhorse, flux, five-public-media, minimax-h3, kling, midjourney, hailuo]
+        options: [aggregate, legacy, existing, veo, seedream-wan, gpt-image-nano-banana, happyhorse, flux, five-public-media, minimax-h3, kling, midjourney, hailuo]
         default: existing
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       max-parallel: ${{ inputs.scope == 'five-public-media' && 1 || 4 }}
       matrix:
-        package: ${{ fromJSON(inputs.scope == 'aggregate' && '["lfx-acedatacloud"]' || inputs.scope == 'hailuo' && '["lfx-acedatacloud-hailuo"]' || inputs.scope == 'veo' && '["lfx-acedatacloud-veo"]' || inputs.scope == 'midjourney' && '["lfx-acedatacloud-midjourney"]' || inputs.scope == 'minimax-h3' && '["lfx-acedatacloud-minimax-h3"]' || inputs.scope == 'kling' && '["lfx-acedatacloud-kling"]' || inputs.scope == 'happyhorse' && '["lfx-acedatacloud-happyhorse"]' || inputs.scope == 'five-public-media' && '["lfx-acedatacloud-fish-audio","lfx-acedatacloud-qwen-image","lfx-acedatacloud-grok-video","lfx-acedatacloud-minimax-h3","lfx-acedatacloud-kling"]' || inputs.scope == 'flux' && '["lfx-acedatacloud-flux"]' || inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'gpt-image-nano-banana' && '["lfx-acedatacloud-gpt-image","lfx-acedatacloud-nano-banana"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
+        package: ${{ fromJSON(inputs.scope == 'legacy' && '["lfx-acedatacloud-legacy"]' || inputs.scope == 'aggregate' && '["lfx-acedatacloud"]' || inputs.scope == 'hailuo' && '["lfx-acedatacloud-hailuo"]' || inputs.scope == 'veo' && '["lfx-acedatacloud-veo"]' || inputs.scope == 'midjourney' && '["lfx-acedatacloud-midjourney"]' || inputs.scope == 'minimax-h3' && '["lfx-acedatacloud-minimax-h3"]' || inputs.scope == 'kling' && '["lfx-acedatacloud-kling"]' || inputs.scope == 'happyhorse' && '["lfx-acedatacloud-happyhorse"]' || inputs.scope == 'five-public-media' && '["lfx-acedatacloud-fish-audio","lfx-acedatacloud-qwen-image","lfx-acedatacloud-grok-video","lfx-acedatacloud-minimax-h3","lfx-acedatacloud-kling"]' || inputs.scope == 'flux' && '["lfx-acedatacloud-flux"]' || inputs.scope == 'seedream-wan' && '["lfx-acedatacloud-seedream","lfx-acedatacloud-wan"]' || inputs.scope == 'gpt-image-nano-banana' && '["lfx-acedatacloud-gpt-image","lfx-acedatacloud-nano-banana"]' || '["lfx-acedatacloud","lfx-acedatacloud-gpt-image","lfx-acedatacloud-happyhorse","lfx-acedatacloud-nano-banana"]') }}
     env:
       RELEASE_TAG: ${{ inputs.release_tag }}
       RELEASE_SCOPE: ${{ inputs.scope }}
@@ -126,7 +126,9 @@ jobs:
               raise SystemExit(f"PyPI had not indexed all files for {package}=={version}")
           required_text = ["General application", "Manage Keys", "Allowed APIs", "Credential",
                            "utm_source=", "utm_medium=", "utm_campaign="]
-          if package == "lfx-acedatacloud-veo":
+          if package == "lfx-acedatacloud-legacy":
+              required_text = ["[legacy]", "37", "migration guide", "0.1.11"]
+          elif package == "lfx-acedatacloud-veo":
               required_text = ["Allowed APIs", "Credential", "/veo/videos", "/veo/tasks", "veo31-fast", "Trace ID", "ingredients2video", "4K"]
           elif package == "lfx-acedatacloud-seedream":
               required_text = ["Allowed APIs", "Credential", "/seedream/images", "/seedream/tasks", "doubao-seedream-5-0-lite-260128"]
@@ -155,6 +157,7 @@ jobs:
 
   verify-published:
     needs: publish
+    if: inputs.scope != 'legacy'
     uses: ./.github/workflows/pypi-release.yml
     with:
       release_tag: ${{ inputs.release_tag }}

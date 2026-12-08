@@ -58,18 +58,35 @@ def main() -> None:
                 "form": "accepted",
             }
         )
-    from lfx_acedatacloud.specs import SERVICES
+    expected_components = 0
+    legacy = installed_version.split(".", 1)[0] == "0"
+    if legacy:
+        from lfx_acedatacloud.specs import SERVICES
 
-    expected_components = sum(1 + bool(spec.task_path) for spec in SERVICES.values())
-    if (package_root / "components/acedatacloud/acemusic_assets.py").is_file():
-        expected_components += 1
-        if not any(
-            item["display_name"] == "ACE Music Assets by Ace Data Cloud"
-            for item in components
-        ):
-            raise RuntimeError(
-                "The installed ACE Music Assets component was not registered"
-            )
+        expected_components = sum(
+            1 + bool(spec.task_path) for spec in SERVICES.values()
+        )
+        if (package_root / "components/acedatacloud/acemusic_assets.py").is_file():
+            expected_components += 1
+            if not any(
+                item["display_name"] == "ACE Music Assets by Ace Data Cloud"
+                for item in components
+            ):
+                raise RuntimeError(
+                    "The installed ACE Music Assets component was not registered"
+                )
+    else:
+        manifest = json.loads((package_root / "extension.json").read_text())
+        assert manifest["version"] == installed_version
+        assert not manifest.get("bundles")
+        assert [item["provider_id"] for item in manifest["providers"]] == [
+            "acedatacloud"
+        ]
+        assert not any(
+            p.parts[:2] == ("lfx_acedatacloud", "components")
+            for p in distribution("lfx-acedatacloud").files
+        )
+
     if len(components) != expected_components:
         raise RuntimeError(
             f"Expected {expected_components} service components, got {len(components)}"
@@ -77,7 +94,9 @@ def main() -> None:
 
     flows = []
     examples = args.examples or repo_root / "examples"
-    for path in sorted(examples.rglob("*.json")):
+    for path in (
+        sorted(examples.rglob("*.json")) if legacy else [examples / "chat_model.json"]
+    ):
         payload = json.loads(path.read_text())
         for node in payload["data"]["nodes"]:
             key_field = node["data"]["node"]["template"].get("api_key")
@@ -93,8 +112,8 @@ def main() -> None:
                 "parse": "accepted",
             }
         )
-    if len(flows) != 37:
-        raise RuntimeError(f"Expected 37 no-key flows, got {len(flows)}")
+    if len(flows) != (37 if legacy else 1):
+        raise RuntimeError(f"Unexpected number of release examples: {len(flows)}")
 
     evidence = {
         "checked_at": datetime.now(timezone.utc).isoformat(),

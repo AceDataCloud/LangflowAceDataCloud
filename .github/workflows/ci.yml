@@ -25,7 +25,28 @@ jobs:
           .venv/bin/lfx extension validate src/lfx_acedatacloud --execute-imports
           .venv/bin/pytest -q tests
       - name: Build distribution
-        run: .venv/bin/python -m build --no-isolation
+        run: |
+          .venv/bin/python -m build --no-isolation
+          .venv/bin/python -m build compat --no-isolation --outdir compat-dist
+      - name: Upgrade old saved flows to the provider, compatibility extra and standalone services
+        env:
+          DO_NOT_TRACK: "1"
+          LANGFLOW_MODELS_DEV_REFRESH: "false"
+          LANGFLOW_CONFIG_DIR: ${{ runner.temp }}/upgrade-config
+        run: |
+          uv venv .upgrade-venv
+          py=.upgrade-venv/bin/python
+          uv pip install --python "$py" 'lfx==1.13.5' 'lfx-acedatacloud==0.1.11'
+          "$py" scripts/check_provider_upgrade.py old
+          uv pip install --python "$py" dist/*.whl
+          "$py" scripts/check_provider_upgrade.py provider
+          uv pip install --python "$py" --no-index --find-links dist --find-links compat-dist 'lfx-acedatacloud[legacy]>=1,<2'
+          "$py" scripts/check_provider_upgrade.py legacy
+          uv pip uninstall --python "$py" lfx-acedatacloud-legacy
+          "$py" scripts/check_provider_upgrade.py provider
+          "$py" -c 'from lfx_acedatacloud.migrate import SERVICES; print(*sorted(set(SERVICES.values())), sep="\n")' > "$RUNNER_TEMP/migration-services.txt"
+          uv pip install --python "$py" -r "$RUNNER_TEMP/migration-services.txt"
+          "$py" scripts/check_provider_upgrade.py migrated
       - name: Build service wheels from self-contained sdists
         run: |
           for project in packages/*/pyproject.toml; do
@@ -56,5 +77,6 @@ jobs:
           name: service-distributions-and-install-evidence
           path: |
             dist/
+            compat-dist/
             service-dist/
             service-evidence/

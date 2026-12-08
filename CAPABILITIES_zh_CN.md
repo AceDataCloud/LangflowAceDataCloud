@@ -1,5 +1,7 @@
 # 已实现的 API 范围
 
+以下画布操作来自独立服务包或 1.x 的可选 legacy 兼容包。默认安装 1.x 只注册聊天模型供应商。
+
 下表只说明本扩展实现的**首跑动作**，不代表 Ace Data Cloud API 的全部能力。公开接口和参数参考 Ace API 指南及 [Ace Data Cloud 已投稿的 Dify 插件](https://github.com/orgs/AceDataCloud/repositories?q=Dify)，并于 2026 年 10 月 9 日复核。每个组件固定公开接口路径；`extra_parameters` 仅接受 [`specs.py`](src/lfx_acedatacloud/specs.py) 中列出的字段。
 
 | 服务 | 首跑操作 | 提交接口 | 任务接口 | 组件验证 |

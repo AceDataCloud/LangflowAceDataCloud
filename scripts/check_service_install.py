@@ -67,7 +67,10 @@ def main() -> None:
     expected_form_count = sum(
         1 + bool(SERVICE_ROUTES[slug][1]) for slug in args.services
     )
-    if args.aggregate:
+    if args.aggregate and any(
+        record.extension_id == "lfx-acedatacloud" and record.manifest.manifest.bundles
+        for record in records
+    ):
         # Use the contract from the installed aggregate, including when testing an older public wheel.
         from lfx_acedatacloud.specs import SERVICES as installed_services
 
