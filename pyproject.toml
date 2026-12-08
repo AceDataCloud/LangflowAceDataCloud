@@ -4,18 +4,24 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lfx-acedatacloud"
-version = "0.1.11"
-description = "Ace Data Cloud model provider and service components for Langflow"
+version = "1.0.0"
+description = "Ace Data Cloud chat model provider for Langflow"
 dynamic = ["readme"]
 requires-python = ">=3.10,<3.15"
 license = "MIT"
 authors = [{name = "Ace Data Cloud", email = "dev@acedata.cloud"}]
-keywords = ["langflow", "lfx", "acedatacloud", "suno", "seedance", "happyhorse", "gpt-image", "nano-banana"]
+keywords = ["langflow", "lfx", "acedatacloud", "chat", "model-provider"]
 dependencies = [
   "lfx>=1.12.5,<2",
   "langchain-openai>=1.1.6,<2",
   "httpx>=0.24,<1",
 ]
+
+[project.optional-dependencies]
+legacy = ["lfx-acedatacloud-legacy>=1,<2"]
+
+[project.scripts]
+lfx-acedatacloud-migrate = "lfx_acedatacloud.migrate:main"
 
 [project.urls]
 Homepage = "https://platform.acedata.cloud?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen"
@@ -27,10 +33,11 @@ lfx-acedatacloud = "lfx_acedatacloud"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lfx_acedatacloud"]
-include = ["src/lfx_acedatacloud/**/*.py", "src/lfx_acedatacloud/extension.json"]
+exclude = ["/src/lfx_acedatacloud/components", "/src/lfx_acedatacloud/client.py", "/src/lfx_acedatacloud/specs.py"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/lfx_acedatacloud", "README.md", "README_zh_CN.md", "PRIVACY.md", "CAPABILITIES.md", "CAPABILITIES_zh_CN.md", "LICENSE", "pyproject.toml", "examples", "guides"]
+include = ["/src/lfx_acedatacloud", "/README.md", "/README_zh_CN.md", "/PRIVACY.md", "/LICENSE", "/pyproject.toml", "/examples/chat_model.json"]
+exclude = ["/src/lfx_acedatacloud/components", "/src/lfx_acedatacloud/client.py", "/src/lfx_acedatacloud/specs.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,5 +1,7 @@
 # Implemented API surface
 
+These canvas operations are available through the individual service packages or the optional 1.x legacy extra. The default 1.x package registers the chat model provider.
+
 This table describes the **first-run actions implemented by this extension**, not every action in the Ace Data Cloud APIs. The route and parameter contracts were checked against the public Ace API guides and the corresponding [Ace Data Cloud Dify submissions](https://github.com/orgs/AceDataCloud/repositories?q=Dify) on 9 October 2026. Each component fixes its public route; `extra_parameters` accepts only the allowlisted fields in [`specs.py`](src/lfx_acedatacloud/specs.py).
 
 | Service | First-run operation | Submit route | Task route | Component evidence |

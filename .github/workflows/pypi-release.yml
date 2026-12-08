@@ -58,6 +58,19 @@ jobs:
             echo "::error::lfx-acedatacloud==$release_version has not been published to PyPI"
             exit 1
           fi
+          if [[ "$release_tag" =~ ^v[1-9] && "$aggregate_status" == 200 ]]; then
+            grep -Fxq "lfx_acedatacloud-$release_version-py3-none-any.whl" "$RUNNER_TEMP/release-assets.txt"
+            grep -Fxq "lfx_acedatacloud_legacy-$release_version-py3-none-any.whl" "$RUNNER_TEMP/release-assets.txt"
+            uv venv "$RUNNER_TEMP/provider-venv"
+            py=$RUNNER_TEMP/provider-venv/bin/python
+            uv pip install --python "$py" 'lfx==1.13.5' "lfx-acedatacloud==$release_version"
+            "$py" scripts/check_service_install.py --aggregate --output pypi-evidence/provider-only.json
+            uv pip install --python "$py" "lfx-acedatacloud[legacy]==$release_version" "lfx-acedatacloud-legacy==$release_version"
+            "$py" scripts/check_provider_upgrade.py legacy
+            uv pip uninstall --python "$py" lfx-acedatacloud-legacy
+            "$py" scripts/check_provider_upgrade.py provider
+            exit 0
+          fi
           uv venv "$RUNNER_TEMP/pypi-venv"
           uv pip install --python "$RUNNER_TEMP/pypi-venv/bin/python" 'lfx==1.12.6'
           if [[ "$release_tag" == midjourney-v* ]]; then

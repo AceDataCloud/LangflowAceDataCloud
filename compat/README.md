@@ -1,0 +1,3 @@
+# Ace Data Cloud legacy canvas nodes
+
+Install `python -m pip install "lfx-acedatacloud[legacy]>=1,<2"` in the Python environment hosting Langflow and restart. This optional package contributes the original 37 `ext:ace_data_cloud:<Class>@official` nodes and serves the `lfx_acedatacloud.components`, `client` and `specs` imports in existing flow exports. Its dependency supplies the named model provider. Use the [migration guide](https://github.com/AceDataCloud/ModelProviderLangflow#upgrading-saved-flows) to move flows to standalone services at your own pace. On older deployments you can keep the complete [0.1.11 release](https://pypi.org/project/lfx-acedatacloud/0.1.11/).

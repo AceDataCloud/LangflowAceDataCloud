@@ -41,27 +41,13 @@ from lfx_acedatacloud.specs import SERVICES
 ROOT = Path(__file__).resolve().parents[1] / "src" / "lfx_acedatacloud"
 
 
-def test_manifest_loads_every_named_service_and_its_task_reader() -> None:
+def test_manifest_contributes_only_the_chat_provider() -> None:
+    manifest = load_manifest(ROOT).manifest
     result = load_extension(ROOT)
     assert not result.errors
-    names = {component.class_name for component in result.components}
-    assert len(names) == 37
-    for slug, spec in SERVICES.items():
-        related = [
-            component
-            for component in result.components
-            if component.klass.service_name == slug
-        ]
-        assert len(related) == (
-            1 + int(bool(spec.task_path)) + int(slug == "acemusic")
-        ), slug
-        assert all(component.bundle == "ace_data_cloud" for component in related)
-
-
-def test_manifest_has_provider_and_bundle() -> None:
-    manifest = load_manifest(ROOT).manifest
-    assert manifest.providers[0].provider_id == "acedatacloud"
-    assert manifest.bundles[0].name == "ace_data_cloud"
+    assert not result.components
+    assert not manifest.bundles
+    assert [p.provider_id for p in manifest.providers] == ["acedatacloud"]
     # Langflow renders api_docs_url as the provider's credential-acquisition link.
     credential_url = urlsplit(manifest.providers[0].metadata["api_docs_url"])
     assert credential_url.scheme == "https"
@@ -543,24 +529,6 @@ def test_importable_examples_have_no_keys_and_connect_existing_nodes() -> None:
             assert len(nodes) == 2 and len(flow["data"]["edges"]) == 1
             assert not any(
                 "GenerateComponent" in node["data"]["type"] for node in nodes
-            )
-
-
-def test_service_first_labels_keep_stable_saved_flow_ids() -> None:
-    loaded = load_extension(ROOT)
-    for component in loaded.components:
-        if component.klass.service_name in {
-            "suno",
-            "seedance",
-            "happy_horse",
-            "gpt_image",
-            "nano_banana",
-        }:
-            assert component.klass.display_name.endswith("by Ace Data Cloud")
-            assert component.klass.icon in {"Music", "Clapperboard", "Image"}
-            assert component.namespaced_id.startswith("ext:ace_data_cloud:")
-            assert component.klass.documentation.startswith(
-                "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/v0.1.3/guides/"
             )
 
 
