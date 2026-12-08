@@ -30,11 +30,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LANGFLOW_VERSION: ${{ matrix.langflow-version }}
         run: |
-          gh api repos/AceDataCloud/LangflowAceDataCloud/releases/latest > "$RUNNER_TEMP/release.json"
+          gh api repos/AceDataCloud/ModelProviderLangflow/releases/latest > "$RUNNER_TEMP/release.json"
           jq -er '"tag=refs/tags/" + .tag_name' "$RUNNER_TEMP/release.json" >> "$GITHUB_OUTPUT"
           wheel_url=$(jq -er '[.assets[] | select(.name | test("^lfx_acedatacloud-[0-9]+\\.[0-9]+\\.[0-9]+-py3-none-any\\.whl$")) | .browser_download_url] | if length == 1 then .[0] else error("Expected exactly one wheel") end' "$RUNNER_TEMP/release.json")
           case "$wheel_url" in
-            https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/*) ;;
+            https://github.com/AceDataCloud/ModelProviderLangflow/releases/download/*) ;;
             *) echo "Unexpected public release origin"; exit 1 ;;
           esac
           uv venv "$RUNNER_TEMP/public-venv"

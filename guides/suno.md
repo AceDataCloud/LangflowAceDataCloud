@@ -11,7 +11,7 @@ In Langflow's Python environment, install `lfx-acedatacloud-suno==0.1.4`, then r
 python -m pip install "lfx-acedatacloud-suno==0.1.4"
 ```
 
-The [v0.1.4 GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4) also provides a wheel for this service. Open **Components → Suno by Ace Data Cloud** or search the service name. This package registers only its two nodes and no chat provider. Its Python package `examples/` directory contains matching no-key Generate and Retrieve-only flows. See the [package README](../packages/suno/README.md).
+The [v0.1.4 GitHub release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/tag/v0.1.4) also provides a wheel for this service. Open **Components → Suno by Ace Data Cloud** or search the service name. This package registers only its two nodes and no chat provider. Its Python package `examples/` directory contains matching no-key Generate and Retrieve-only flows. See the [package README](../packages/suno/README.md).
 
 The [aggregate installation](../README.md#1-install-the-extension) provides all services and a native chat provider. Root [generation](../examples/suno.json) and [retrieve-only](../examples/retrieve_only/suno.json) examples use aggregate IDs. Service-only examples use a separate bundle ID; both categories can coexist without replacing saved nodes. Official default inclusion is still [under review](https://github.com/langflow-ai/langflow/pull/15659); the proposed official documentation URL may remain unavailable until accepted.
 
@@ -27,7 +27,7 @@ Copy only the raw token, without `Bearer ` or quotes. Do not use an account-mana
 
 Open **Settings → Global Variables → Add New**. Choose **Credential**, name it `ACEDATACLOUD_API_KEY`, paste the raw token into **Value**, and save. On both Suno nodes, use the globe icon in **Ace Data Cloud API key** to select that credential. Never put a literal token in prompts or exported flow JSON.
 
-![Real Langflow Create Credential dialog, before a key is entered](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/59beda518889ff106f64da9caaad56e59690a6e4/_assets/tutorial/17-create-credential.png)
+![Real Langflow Create Credential dialog, before a key is entered](https://raw.githubusercontent.com/AceDataCloud/ModelProviderLangflow/59beda518889ff106f64da9caaad56e59690a6e4/_assets/tutorial/17-create-credential.png)
 
 This is a historical Langflow 1.12.5 screenshot from 2026-10-09. Its placement may differ in later versions; it is not a new Suno generation result.
 
@@ -44,9 +44,9 @@ Connect **Suno Generate by Ace Data Cloud → Suno Retrieve Task by Ace Data Clo
 | Additional route parameters | `{"async": true}` |
 | Retrieve Task → Wait up to seconds | `240` |
 
-The [flow file](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/examples/suno.json) contains the exact prompt and route-specific values. Model availability and price can change. Review them before clicking Run; do not replace a model silently.
+The [flow file](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/examples/suno.json) contains the exact prompt and route-specific values. Model availability and price can change. Review them before clicking Run; do not replace a model silently.
 
-![Historical real Langflow wiring: Generate, Retrieve Task, Chat Output](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/59beda518889ff106f64da9caaad56e59690a6e4/_assets/tutorial/13-imported-gpt-image-flow.png)
+![Historical real Langflow wiring: Generate, Retrieve Task, Chat Output](https://raw.githubusercontent.com/AceDataCloud/ModelProviderLangflow/59beda518889ff106f64da9caaad56e59690a6e4/_assets/tutorial/13-imported-gpt-image-flow.png)
 
 This real screenshot is the GPT Image example on Langflow 1.12.5 (2026-10-09), illustrating the shared wiring only. It is not a screenshot of a new Suno run or evidence of official default inclusion.
 
@@ -54,9 +54,9 @@ This real screenshot is the GPT Image example on Langflow 1.12.5 (2026-10-09), i
 
 Click the Chat Output run control **once**. Generate makes one paid submission. The connected reader queries the same task; a green Langflow node or preview does not prove media completion. The terminal success output has `status=succeeded`, `success=true`, and `media_urls` with result links.
 
-If the wait ends with `pending`, use the separate [retrieve-only Suno flow](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/examples/retrieve_only/suno.json), paste the original task ID, and bind the same Credential. Do not rerun Generate just to check status. If a submission was accepted but its response timed out, recover the original ID from request history before considering another submission.
+If the wait ends with `pending`, use the separate [retrieve-only Suno flow](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/examples/retrieve_only/suno.json), paste the original task ID, and bind the same Credential. Do not rerun Generate just to check status. If a submission was accepted but its response timed out, recover the original ID from request history before considering another submission.
 
-Check [Usage History](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) against that original task or trace. Charges are Credits, not a fixed USD amount. Historical component tests are documented in the [capability matrix](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/CAPABILITIES.md); a component test is not proof that every UI path or advanced API action has been exercised.
+Check [Usage History](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) against that original task or trace. Charges are Credits, not a fixed USD amount. Historical component tests are documented in the [capability matrix](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/CAPABILITIES.md); a component test is not proof that every UI path or advanced API action has been exercised.
 
 ## Troubleshooting
 

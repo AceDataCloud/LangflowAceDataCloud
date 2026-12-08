@@ -7,11 +7,11 @@ Submit a text-to-video workflow with Kling and check its result. The independent
 ## Install
 
 ```bash
-python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_kling-0.1.9-py3-none-any.whl"
+python -m pip install "https://github.com/AceDataCloud/ModelProviderLangflow/releases/download/v0.1.9/lfx_acedatacloud_kling-0.1.9-py3-none-any.whl"
 lfx extension list
 ```
 
-The command installs the standalone wheel from the [GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.9). Install it in the same Python environment as Langflow 1.12.5 or later, then restart the host. The independent package can coexist with the aggregate. Use the credential-free example flows bundled in `lfx_acedatacloud_kling/examples/`.
+The command installs the standalone wheel from the [GitHub release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/tag/v0.1.9). Install it in the same Python environment as Langflow 1.12.5 or later, then restart the host. The independent package can coexist with the aggregate. Use the credential-free example flows bundled in `lfx_acedatacloud_kling/examples/`.
 
 ## Connect your application API key
 
@@ -24,4 +24,4 @@ The example selects `kling-v3-turbo` and sends `action=text2video`. The form all
 
 The reader calls `POST /kling/tasks`. Use the retrieve-only example with the same ID while a task is pending. If submission times out, check your application history for the original task before submitting again. Generation may use Credits. [Application history](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [Kling API contract](https://docs.acedata.cloud/openapi/kling.json)
 
-[简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/kling_zh_CN.md)
+[简体中文](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/kling_zh_CN.md)

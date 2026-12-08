@@ -11,7 +11,7 @@ python -m pip install "lfx-acedatacloud-veo==0.1.13"
 lfx extension list
 ```
 
-Find **Veo by Ace Data Cloud** in Components. Its wheel contains two credential-free JSON flows under `lfx_acedatacloud_veo/examples/`. Open the generation flow to submit and query together, or the `retrieve_only` flow to check an existing task. The [aggregate bundle](https://github.com/AceDataCloud/LangflowAceDataCloud) can coexist with the standalone package and has distinct saved-flow IDs. The published aggregate 0.1.10 predates the new image modes; use the standalone 0.1.13 package for them.
+Find **Veo by Ace Data Cloud** in Components. Its wheel contains two credential-free JSON flows under `lfx_acedatacloud_veo/examples/`. Open the generation flow to submit and query together, or the `retrieve_only` flow to check an existing task. The [aggregate bundle](https://github.com/AceDataCloud/ModelProviderLangflow) can coexist with the standalone package and has distinct saved-flow IDs. The published aggregate 0.1.10 predates the new image modes; use the standalone 0.1.13 package for them.
 
 ## Connect your application API key
 
@@ -28,4 +28,4 @@ The reader uses `POST /veo/tasks` with the original task ID. A successful respon
 
 Check [current model pricing](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen) before submission and match the original task or trace to a record in [Usage History](https://platform.acedata.cloud/console/usages?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen).
 
-[简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/veo_zh_CN.md)
+[简体中文](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/veo_zh_CN.md)

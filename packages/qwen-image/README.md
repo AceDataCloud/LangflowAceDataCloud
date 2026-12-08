@@ -11,7 +11,7 @@ python -m pip install "lfx-acedatacloud-qwen-image==0.1.9"
 lfx extension list
 ```
 
-The [GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.9) also provides the standalone wheel. Install it in the same Python environment as Langflow 1.12.5 or later, then restart the host. The independent package can coexist with the aggregate. Use the credential-free example flows bundled in `lfx_acedatacloud_qwen_image/examples/`.
+The [GitHub release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/tag/v0.1.9) also provides the standalone wheel. Install it in the same Python environment as Langflow 1.12.5 or later, then restart the host. The independent package can coexist with the aggregate. Use the credential-free example flows bundled in `lfx_acedatacloud_qwen_image/examples/`.
 
 ## Connect your application API key
 
@@ -24,4 +24,4 @@ The example uses `qwen-image-3.0`. A completed task exposes the HTTPS images in 
 
 The reader calls `POST /qwen-image/tasks`. Use the retrieve-only example with the same ID while a task is pending. If submission times out, check your application history for the original task before submitting again. Generation may use Credits. [Application history](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [Qwen Image API contract](https://docs.acedata.cloud/openapi/qwen-image.json)
 
-[简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/qwen-image_zh_CN.md)
+[简体中文](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/qwen-image_zh_CN.md)

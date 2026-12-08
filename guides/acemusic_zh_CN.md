@@ -1,6 +1,6 @@
 # Langflow 中的 ACE Music
 
-在 Langflow 的 Python 环境中，从 [最新 GitHub Release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest) 安装 ACE Music wheel，或从 [PyPI](https://pypi.org/project/lfx-acedatacloud-acemusic/) 安装已发布版本。也可以在源码目录运行 `python -m pip install ./packages/acemusic`。
+在 Langflow 的 Python 环境中，从 [最新 GitHub Release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/latest) 安装 ACE Music wheel，或从 [PyPI](https://pypi.org/project/lfx-acedatacloud-acemusic/) 安装已发布版本。也可以在源码目录运行 `python -m pip install ./packages/acemusic`。
 
 重启后搜索 **ACE Music**，可以找到生成歌曲、查询任务、管理素材三个节点。
 

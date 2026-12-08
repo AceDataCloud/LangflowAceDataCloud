@@ -19,8 +19,8 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://platform.acedata.cloud?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen"
-Documentation = "https://github.com/AceDataCloud/LangflowAceDataCloud"
-Repository = "https://github.com/AceDataCloud/LangflowAceDataCloud"
+Documentation = "https://github.com/AceDataCloud/ModelProviderLangflow"
+Repository = "https://github.com/AceDataCloud/ModelProviderLangflow"
 
 [project.entry-points."langflow.extensions"]
 lfx-acedatacloud = "lfx_acedatacloud"
@@ -49,4 +49,4 @@ replacement = '\1?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen'
 
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = '(\]\()(?!(?:[a-zA-Z][-+.a-zA-Z0-9]*:|[/#]))([^)\s]+)(?=\))'
-replacement = '\1https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/\2'
+replacement = '\1https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/\2'

@@ -11,7 +11,7 @@ python -m pip install "lfx-acedatacloud-qwen-image==0.1.9"
 lfx extension list
 ```
 
-也可以从 GitHub 下载独立 wheel。在 Langflow 1.12.5 或更高版本的同一环境安装，随后重启宿主。独立包和合集可以一起安装。包内的 `lfx_acedatacloud_qwen_image/examples/` 目录提供无密钥示例。[GitHub 正式发行](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.9)
+也可以从 GitHub 下载独立 wheel。在 Langflow 1.12.5 或更高版本的同一环境安装，随后重启宿主。独立包和合集可以一起安装。包内的 `lfx_acedatacloud_qwen_image/examples/` 目录提供无密钥示例。[GitHub 正式发行](https://github.com/AceDataCloud/ModelProviderLangflow/releases/tag/v0.1.9)
 
 ## 配置密钥
 

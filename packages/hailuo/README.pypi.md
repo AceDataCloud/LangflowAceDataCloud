@@ -26,4 +26,4 @@ Enter a prompt. The model defaults to `minimax-t2v`; `minimax-i2v` and `minimax-
 
 Connect Generate to Retrieve Task, or import the retrieve-only flow and enter the original task ID. A pending task is not a completed video. A terminal response without a video URL returns `incomplete`, not success. Verify the video and match its task or trace to [Usage History](https://platform.acedata.cloud/console/usages?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen). If a submission times out, check request history before submitting again; generation is not automatically retried.
 
-[Public API contract](https://docs.acedata.cloud/openapi/hailuo.json) · [简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/hailuo_zh_CN.md)
+[Public API contract](https://docs.acedata.cloud/openapi/hailuo.json) · [简体中文](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/hailuo_zh_CN.md)

@@ -4,7 +4,7 @@ Seedream 独立包为 Langflow 1.12.5 及以上版本提供 **Seedream Generate*
 
 ## 安装
 
-独立包 `lfx-acedatacloud-seedream` 上架后可从 [PyPI](https://pypi.org/project/lfx-acedatacloud-seedream/) 安装。也可以在 Langflow 使用的 Python 环境中，从[完整源码仓库](https://github.com/AceDataCloud/LangflowAceDataCloud)安装。
+独立包 `lfx-acedatacloud-seedream` 上架后可从 [PyPI](https://pypi.org/project/lfx-acedatacloud-seedream/) 安装。也可以在 Langflow 使用的 Python 环境中，从[完整源码仓库](https://github.com/AceDataCloud/ModelProviderLangflow)安装。
 
 ```bash
 python -m pip install ./packages/seedream
@@ -28,4 +28,4 @@ lfx extension list
 
 提交前查看[当前模型价格](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)。可在[用量记录](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)中核对原任务或 Trace ID。
 
-[API 参考](https://docs.acedata.cloud/openapi/seedream.json) · [English](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/seedream.md)
+[API 参考](https://docs.acedata.cloud/openapi/seedream.json) · [English](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/seedream.md)
