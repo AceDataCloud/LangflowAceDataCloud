@@ -9,6 +9,8 @@ For an agent that needs service tools, use Langflow’s **MCP Tools** component 
 Install the aggregate or a single service from the [latest GitHub release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/latest). [Official Langflow default inclusion](https://github.com/langflow-ai/langflow/pull/15659) remains under review.
 
 
+Standalone Langflow package sources: [Suno](https://github.com/AceDataCloud/MCPs/tree/main/suno/langflow) and [Google Search](https://github.com/AceDataCloud/MCPs/tree/main/serp/langflow). The existing aggregate canvas IDs remain available for saved flows.
+
 ## Find the service you already know
 
 Search the component palette for **suno**, **seedance**, **happyhorse**, **gpt image**, or **nano banana**. The extension exposes independent **Generate** and **Retrieve Task** nodes with service-first labels ending **by Ace Data Cloud**, category-appropriate audio/video/image icons, and their own guide links. Existing `ext:ace_data_cloud:<Class>@official` saved-flow IDs are unchanged.
