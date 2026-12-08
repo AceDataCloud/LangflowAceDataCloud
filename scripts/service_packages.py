@@ -8,14 +8,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STANDALONE_VERSION = "0.1.9"
 SERVICE_VERSIONS = {
-    "suno": "0.1.11",
     "gpt-image": "0.1.11",
     "happyhorse": "0.1.11",
     "nano-banana": "0.1.11",
     "seedance": "0.1.11",
     "hailuo": "0.1.12",
     "veo": "0.1.13",
-    "google-search": "0.1.10",
 }
 SERVICES = {
     "acemusic": ("acemusic", "ACE Music", "Music"),
@@ -79,7 +77,13 @@ AUTHORED_GUIDES = frozenset(
 def generated_files() -> dict[Path, str]:
     """Return reproducible metadata and hook copies for each service project."""
     files = {}
-    for slug, (key, label, icon) in SERVICES.items():
+    # Legacy release checks still need the moved services in SERVICES.
+    local = {
+        slug: info
+        for slug, info in SERVICES.items()
+        if slug not in {"suno", "google-search"}
+    }
+    for slug, (key, label, icon) in local.items():
         version = SERVICE_VERSIONS.get(slug, STANDALONE_VERSION)
         module = f"lfx_acedatacloud_{key}"
         distribution = f"lfx-acedatacloud-{slug}"
@@ -233,7 +237,7 @@ only these two component files are discoverable. No runtime code is maintained
 in this packaging directory. Maintainers regenerate metadata and hook copies
 with `python scripts/service_packages.py`, then use `--check` to detect drift.
 """
-    for slug in SERVICES:
+    for slug in local:
         directory = ROOT / "packages" / slug
         guide = files[directory / "README.md"]
         guide = guide.replace(

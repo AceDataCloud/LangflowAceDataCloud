@@ -9,6 +9,8 @@
 可从 [最新 GitHub Release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/latest) 安装合集或单个服务。[Langflow 官方默认收录](https://github.com/langflow-ai/langflow/pull/15659)仍在审核中。
 
 
+Suno 与 Google Search 单品由各服务目录维护和发包：[Suno](https://github.com/AceDataCloud/MCPs/tree/main/suno/langflow)、[Google Search](https://github.com/AceDataCloud/MCPs/tree/main/serp/langflow)。合集继续提供旧流程使用的节点 ID。
+
 ## 先按服务名找入口
 
 本扩展提供 **Suno / Seedance / Happy Horse / GPT Image / Nano Banana … by Ace Data Cloud** 独立节点；生成和查询分开。可在组件搜索直接输入服务名，不必先知道Ace。图标按音频、视频和图片分类。现有`ext:ace_data_cloud:<Class>@official`流程ID不变。
