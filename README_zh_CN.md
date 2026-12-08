@@ -9,7 +9,7 @@
 可从 [最新 GitHub Release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/latest) 安装合集或单个服务。[Langflow 官方默认收录](https://github.com/langflow-ai/langflow/pull/15659)仍在审核中。
 
 
-Suno 与 Google Search 单品由各服务目录维护和发包：[Suno](https://github.com/AceDataCloud/MCPs/tree/main/suno/langflow)、[Google Search](https://github.com/AceDataCloud/MCPs/tree/main/serp/langflow)。合集继续提供旧流程使用的节点 ID。
+以下单品从各自服务目录发行，合集保留旧流程的原节点 ID。[Suno](https://github.com/AceDataCloud/MCPs/tree/main/suno/langflow) · [Google Search](https://github.com/AceDataCloud/MCPs/tree/main/serp/langflow) · [ACE Music](https://github.com/AceDataCloud/MCPs/tree/main/acemusic/langflow) · [Seedance](https://github.com/AceDataCloud/MCPs/tree/main/seedance/langflow) · [Face Transform](https://github.com/AceDataCloud/MCPs/tree/main/face/langflow)
 
 ## 先按服务名找入口
 
