@@ -89,7 +89,7 @@ def generated_files() -> dict[Path, str]:
         attribution = "utm_source=opensource&utm_medium=referral&utm_campaign=evergreen"
         platform = "https://platform.acedata.cloud"
         guide = slug if slug != "happyhorse" else "happy-horse"
-        source = "https://github.com/AceDataCloud/LangflowAceDataCloud"
+        source = "https://github.com/AceDataCloud/ModelProviderLangflow"
         source_ref = "main" if slug in AUTHORED_GUIDES else f"v{version}"
         generation_route, task_route = SERVICE_ROUTES[slug]
         operation = "generation and same-task retrieval" if task_route else "search"
@@ -118,7 +118,7 @@ dependencies = ["lfx>=1.12.5,<2", "httpx>=0.24,<1"]
 [project.urls]
 Homepage = "{platform}?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen"
 Documentation = "{source}/blob/{source_ref}/guides/{guide}.md"
-Repository = "https://github.com/AceDataCloud/LangflowAceDataCloud"
+Repository = "https://github.com/AceDataCloud/ModelProviderLangflow"
 
 [project.entry-points."langflow.extensions"]
 {distribution} = "{module}"
@@ -190,7 +190,7 @@ Restart an existing server. Open **Components → {display}** or search **{label
    before a paid run. Copy only the raw token, without `Bearer ` or quotes.
    Use an application API key, not an account-management token.
 
-![Copy the API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v{version}/_assets/tutorial/get-api-key-en.png)
+![Copy the API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/ModelProviderLangflow/v{version}/_assets/tutorial/get-api-key-en.png)
 
 ## 3. Save a private Credential in Langflow
 
@@ -203,7 +203,7 @@ and exported flow JSON; inspect exports for literal secrets before sharing.
 Revoke a temporary or exposed key under **Manage Keys**, then update the saved
 Credential if you replace it.
 
-![Create a Credential before entering a key](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/v{version}/_assets/tutorial/17-create-credential.png)
+![Create a Credential before entering a key](https://raw.githubusercontent.com/AceDataCloud/ModelProviderLangflow/v{version}/_assets/tutorial/17-create-credential.png)
 
 ## 4. Run and check the result
 

@@ -11,7 +11,7 @@ python -m pip install "lfx-acedatacloud-grok-video==0.1.9"
 lfx extension list
 ```
 
-The [GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.9) also provides the standalone wheel. Install it in the same Python environment as Langflow 1.12.5 or later, then restart the host. The independent package can coexist with the aggregate. Use the credential-free example flows bundled in `lfx_acedatacloud_grok/examples/`.
+The [GitHub release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/tag/v0.1.9) also provides the standalone wheel. Install it in the same Python environment as Langflow 1.12.5 or later, then restart the host. The independent package can coexist with the aggregate. Use the credential-free example flows bundled in `lfx_acedatacloud_grok/examples/`.
 
 ## Connect your application API key
 
@@ -24,4 +24,4 @@ The example selects `grok-imagine-video-1.5-fast:reverse`, sets a duration and r
 
 The reader calls `POST /grok/tasks`. Use the retrieve-only example with the same ID while a task is pending. If submission times out, check your application history for the original task before submitting again. Generation may use Credits. [Application history](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) · [Grok Video API contract](https://docs.acedata.cloud/openapi/grok.json)
 
-[简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/grok-video_zh_CN.md)
+[简体中文](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/grok-video_zh_CN.md)

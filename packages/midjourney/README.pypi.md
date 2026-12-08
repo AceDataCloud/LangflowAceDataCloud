@@ -15,7 +15,7 @@ Install **Midjourney Generate** and **Midjourney Retrieve Task** for text-to-ima
 Install the public wheel in Langflow's Python environment. Running the nodes requires an Ace Data Cloud application API key with existing Midjourney API access.
 
 ```bash
-python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/midjourney-v0.1.9/lfx_acedatacloud_midjourney-0.1.9-py3-none-any.whl"
+python -m pip install "https://github.com/AceDataCloud/ModelProviderLangflow/releases/download/midjourney-v0.1.9/lfx_acedatacloud_midjourney-0.1.9-py3-none-any.whl"
 lfx extension list
 ```
 
@@ -34,4 +34,4 @@ The reader sends `POST /midjourney/tasks` with the original task ID. A successfu
 
 Check [current model pricing](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen) before submission and match the original task or trace to a record in [Usage History](https://platform.acedata.cloud/console/usages?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen).
 
-[API definitions](https://platform.acedata.cloud/api/v1/services/midjourney/?lang=en) · [简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/midjourney_zh_CN.md)
+[API definitions](https://platform.acedata.cloud/api/v1/services/midjourney/?lang=en) · [简体中文](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/midjourney_zh_CN.md)

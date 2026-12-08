@@ -11,7 +11,7 @@ python -m pip install "lfx-acedatacloud-flux==0.1.8"
 lfx extension list
 ```
 
-也可以从 [GitHub 正式发行](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.8) 下载独立 wheel。在 Langflow 1.12.5 或更高版本的同一环境安装，随后重启宿主。独立包和合集使用不同组件 ID，可以一起安装。包内附不含密钥的流程示例。
+也可以从 [GitHub 正式发行](https://github.com/AceDataCloud/ModelProviderLangflow/releases/tag/v0.1.8) 下载独立 wheel。在 Langflow 1.12.5 或更高版本的同一环境安装，随后重启宿主。独立包和合集使用不同组件 ID，可以一起安装。包内附不含密钥的流程示例。
 
 ## 配置密钥
 

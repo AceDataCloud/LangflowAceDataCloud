@@ -7,11 +7,11 @@
 ## 安装
 
 ```bash
-python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.9/lfx_acedatacloud_minimax_h3-0.1.9-py3-none-any.whl"
+python -m pip install "https://github.com/AceDataCloud/ModelProviderLangflow/releases/download/v0.1.9/lfx_acedatacloud_minimax_h3-0.1.9-py3-none-any.whl"
 lfx extension list
 ```
 
-当前从 GitHub 正式发行安装独立 wheel。在 Langflow 1.12.5 或更高版本的同一环境安装，随后重启宿主。独立包和合集可以一起安装。包内的 `lfx_acedatacloud_minimax_h3/examples/` 目录提供无密钥示例。[GitHub 正式发行](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.9)
+当前从 GitHub 正式发行安装独立 wheel。在 Langflow 1.12.5 或更高版本的同一环境安装，随后重启宿主。独立包和合集可以一起安装。包内的 `lfx_acedatacloud_minimax_h3/examples/` 目录提供无密钥示例。[GitHub 正式发行](https://github.com/AceDataCloud/ModelProviderLangflow/releases/tag/v0.1.9)
 
 ## 配置密钥
 

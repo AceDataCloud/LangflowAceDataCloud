@@ -6,4 +6,4 @@ Store the key as a Langflow **Credential** global variable. Langflow manages tha
 
 Service results may contain generated-media URLs. Anyone who obtains an accessible URL may be able to open the media. Review inputs and outputs before publishing a flow or sharing a trace.
 
-Ace Data Cloud account, API usage, and data handling follow the [Ace Data Cloud site terms and privacy policy](https://platform.acedata.cloud). For package questions, use [GitHub Issues](https://github.com/AceDataCloud/LangflowAceDataCloud/issues) or dev@acedata.cloud.
+Ace Data Cloud account, API usage, and data handling follow the [Ace Data Cloud site terms and privacy policy](https://platform.acedata.cloud). For package questions, use [GitHub Issues](https://github.com/AceDataCloud/ModelProviderLangflow/issues) or dev@acedata.cloud.

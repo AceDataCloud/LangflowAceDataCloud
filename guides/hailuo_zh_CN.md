@@ -26,4 +26,4 @@ lfx extension list
 
 将 Generate 连接到 Retrieve Task，或导入仅查询流程并填入原任务 ID。等待中不表示视频完成；终态缺少视频 URL 时返回 `incomplete`，不会标为成功。核对视频，并用任务或 trace ID 对照[用量记录](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)。提交超时后先查请求记录，再决定是否重新提交；组件不会自动重试生成。
 
-[公开 API 合同](https://docs.acedata.cloud/openapi/hailuo.json) · [English](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/hailuo.md)
+[公开 API 合同](https://docs.acedata.cloud/openapi/hailuo.json) · [English](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/hailuo.md)

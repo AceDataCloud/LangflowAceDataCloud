@@ -16,8 +16,8 @@ dependencies = ["lfx>=1.12.5,<2", "httpx>=0.24,<1"]
 
 [project.urls]
 Homepage = "https://platform.acedata.cloud?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen"
-Documentation = "https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/midjourney.md"
-Repository = "https://github.com/AceDataCloud/LangflowAceDataCloud"
+Documentation = "https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/midjourney.md"
+Repository = "https://github.com/AceDataCloud/ModelProviderLangflow"
 
 [project.entry-points."langflow.extensions"]
 lfx-acedatacloud-midjourney = "lfx_acedatacloud_midjourney"

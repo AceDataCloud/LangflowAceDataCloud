@@ -7,10 +7,10 @@
 在运行 Langflow 的同一 Python 环境安装后重启：
 
 ```bash
-python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/releases/download/v0.1.4/lfx_acedatacloud_gpt_image-0.1.4-py3-none-any.whl"
+python -m pip install "https://github.com/AceDataCloud/ModelProviderLangflow/releases/download/v0.1.4/lfx_acedatacloud_gpt_image-0.1.4-py3-none-any.whl"
 ```
 
-[v0.1.4 GitHub Release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/tag/v0.1.4) 也提供该服务的独立 wheel。打开 **Components → GPT Image by Ace Data Cloud**，或直接搜索服务名。单服务包只注册两个节点，不注册聊天 Provider。使用该 Python 包内 `examples/` 的生成/纯查询两份无 Key 流程；详见[包 README](../packages/gpt-image/README.md)。
+[v0.1.4 GitHub Release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/tag/v0.1.4) 也提供该服务的独立 wheel。打开 **Components → GPT Image by Ace Data Cloud**，或直接搜索服务名。单服务包只注册两个节点，不注册聊天 Provider。使用该 Python 包内 `examples/` 的生成/纯查询两份无 Key 流程；详见[包 README](../packages/gpt-image/README.md)。
 
 [合集安装](../README_zh_CN.md#1-安装扩展)提供全部服务和原生聊天 Provider。根目录[生成示例](../examples/gpt_image.json)及[纯查询示例](../examples/retrieve_only/gpt_image.json)使用合集 ID；独立包的示例使用单服务 ID，两种分类可以共存，不替换旧保存节点。[官方默认收录](https://github.com/langflow-ai/langflow/pull/15659)仍在审核，拟发布官方文档 URL 在获接受前可能不可用。
 
@@ -26,7 +26,7 @@ python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/rele
 
 **Settings → Global Variables → Add New**，Type选**Credential**，Name填`ACEDATACLOUD_API_KEY`，Value粘贴token并保存。在Generate和Retrieve Task两个节点的**Ace Data Cloud API key**右侧地球图标中选择此变量。不要把真实Key放到提示词或导出的JSON。
 
-![尚未填Key的真实Langflow凭据窗口](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/59beda518889ff106f64da9caaad56e59690a6e4/_assets/tutorial/17-create-credential.png)
+![尚未填Key的真实Langflow凭据窗口](https://raw.githubusercontent.com/AceDataCloud/ModelProviderLangflow/59beda518889ff106f64da9caaad56e59690a6e4/_assets/tutorial/17-create-credential.png)
 
 这是2026-10-09、Langflow1.12.5历史截图，不是新GPT Image调用证明；后续版本位置可能变化。
 
@@ -46,7 +46,7 @@ python -m pip install "https://github.com/AceDataCloud/LangflowAceDataCloud/rele
 
 精确提示词和字段见[示例JSON](../examples/gpt_image.json)。只点击一次Chat Output运行按钮。生成是收费提交，查询是同一任务；`pending`不是完成，绿色节点或预览也不代表媒体成功。
 
-![真实Langflow连接方式参考：GPT Image示例](https://raw.githubusercontent.com/AceDataCloud/LangflowAceDataCloud/59beda518889ff106f64da9caaad56e59690a6e4/_assets/tutorial/13-imported-gpt-image-flow.png)
+![真实Langflow连接方式参考：GPT Image示例](https://raw.githubusercontent.com/AceDataCloud/ModelProviderLangflow/59beda518889ff106f64da9caaad56e59690a6e4/_assets/tutorial/13-imported-gpt-image-flow.png)
 
 这是2026-10-09的GPT Image流程配置原图，只说明通用连线，不冒充新GPT Image流程运行或官方内置证明。
 

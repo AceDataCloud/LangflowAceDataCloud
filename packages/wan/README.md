@@ -4,7 +4,7 @@ Install **Wan Generate** and **Wan Retrieve Task** for text-to-video workflows i
 
 ## Install
 
-In Langflow's Python environment, install `lfx-acedatacloud-wan` from [PyPI](https://pypi.org/project/lfx-acedatacloud-wan/) when the distribution is listed. To build from the [complete source checkout](https://github.com/AceDataCloud/LangflowAceDataCloud), use the following command.
+In Langflow's Python environment, install `lfx-acedatacloud-wan` from [PyPI](https://pypi.org/project/lfx-acedatacloud-wan/) when the distribution is listed. To build from the [complete source checkout](https://github.com/AceDataCloud/ModelProviderLangflow), use the following command.
 
 ```bash
 python -m pip install ./packages/wan
@@ -28,4 +28,4 @@ The reader sends `POST /wan/tasks` with the original task ID. A successful respo
 
 Check [current model pricing](https://platform.acedata.cloud/models?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) before submission and match the original task or trace to a record in [Usage History](https://platform.acedata.cloud/console/usages?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen).
 
-[API reference](https://docs.acedata.cloud/openapi/wan.json) · [简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/wan_zh_CN.md)
+[API reference](https://docs.acedata.cloud/openapi/wan.json) · [简体中文](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/wan_zh_CN.md)

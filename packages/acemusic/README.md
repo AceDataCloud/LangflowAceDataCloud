@@ -1,6 +1,6 @@
 # ACE Music for Langflow
 
-Install `lfx-acedatacloud-acemusic` in Langflow's Python environment. Use the ACE Music wheel from the [latest GitHub release](https://github.com/AceDataCloud/LangflowAceDataCloud/releases/latest), or install a published version from [PyPI](https://pypi.org/project/lfx-acedatacloud-acemusic/). From a source checkout, run `python -m pip install ./packages/acemusic`.
+Install `lfx-acedatacloud-acemusic` in Langflow's Python environment. Use the ACE Music wheel from the [latest GitHub release](https://github.com/AceDataCloud/ModelProviderLangflow/releases/latest), or install a published version from [PyPI](https://pypi.org/project/lfx-acedatacloud-acemusic/). From a source checkout, run `python -m pip install ./packages/acemusic`.
 
 Restart Langflow and search Components for **ACE Music**. The standalone package and the aggregate both provide Generate, Retrieve Task, and Assets.
 

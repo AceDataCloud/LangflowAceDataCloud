@@ -11,7 +11,7 @@ python -m pip install "lfx-acedatacloud-google-search==0.1.10"
 lfx extension list
 ```
 
-Find **Google Search by Ace Data Cloud** in Components. The wheel includes a credential-free flow at `lfx_acedatacloud_google_search/examples/google_search.json`. The [aggregate bundle](https://github.com/AceDataCloud/LangflowAceDataCloud) can coexist with the standalone package and uses distinct component IDs. The published aggregate 0.1.10 predates the standalone package's updated parameter validation.
+Find **Google Search by Ace Data Cloud** in Components. The wheel includes a credential-free flow at `lfx_acedatacloud_google_search/examples/google_search.json`. The [aggregate bundle](https://github.com/AceDataCloud/ModelProviderLangflow) can coexist with the standalone package and uses distinct component IDs. The published aggregate 0.1.10 predates the standalone package's updated parameter validation.
 
 ## Connect your application API key
 
@@ -26,4 +26,4 @@ The query must contain 1–2048 characters. **Results** and **Page** accept inte
 
 Each run sends one `POST /serp/google` request and returns results synchronously as Langflow Data. Web results are under `result.organic`. The response fields for other search types vary by type. Check [current pricing](https://platform.acedata.cloud/models?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen) before running and refer to [Usage History](https://platform.acedata.cloud/console/usages?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen) for usage.
 
-[简体中文](https://github.com/AceDataCloud/LangflowAceDataCloud/blob/main/guides/google-search_zh_CN.md)
+[简体中文](https://github.com/AceDataCloud/ModelProviderLangflow/blob/main/guides/google-search_zh_CN.md)
