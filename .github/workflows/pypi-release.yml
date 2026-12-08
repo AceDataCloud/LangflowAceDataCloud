@@ -61,11 +61,25 @@ jobs:
           if [[ "$release_tag" =~ ^v[1-9] && "$aggregate_status" == 200 ]]; then
             grep -Fxq "lfx_acedatacloud-$release_version-py3-none-any.whl" "$RUNNER_TEMP/release-assets.txt"
             grep -Fxq "lfx_acedatacloud_legacy-$release_version-py3-none-any.whl" "$RUNNER_TEMP/release-assets.txt"
+            # The version JSON can be public before pip's Simple API serves its wheel.
+            for project in lfx-acedatacloud lfx-acedatacloud-legacy; do
+              wheel="${project//-/_}-$release_version-py3-none-any.whl"
+              ready=false
+              for delay in 0 3 6 12 24 48 60; do
+                sleep "$delay"
+                if curl -fsS --retry 2 -H 'Accept: application/vnd.pypi.simple.v1+json' "https://pypi.org/simple/$project/" |
+                    jq -e --arg wheel "$wheel" 'any(.files[]; .filename == $wheel and (.yanked | not))' >/dev/null; then
+                  ready=true
+                  break
+                fi
+              done
+              if [[ "$ready" != true ]]; then echo "::error::PyPI Simple API does not list $wheel"; exit 1; fi
+            done
             uv venv "$RUNNER_TEMP/provider-venv"
             py=$RUNNER_TEMP/provider-venv/bin/python
-            uv pip install --python "$py" 'lfx==1.13.5' "lfx-acedatacloud==$release_version"
+            uv pip install --refresh-package lfx-acedatacloud --python "$py" 'lfx==1.13.5' "lfx-acedatacloud==$release_version"
             "$py" scripts/check_service_install.py --aggregate --output pypi-evidence/provider-only.json
-            uv pip install --python "$py" "lfx-acedatacloud[legacy]==$release_version" "lfx-acedatacloud-legacy==$release_version"
+            uv pip install --refresh-package lfx-acedatacloud-legacy --python "$py" "lfx-acedatacloud[legacy]==$release_version" "lfx-acedatacloud-legacy==$release_version"
             "$py" scripts/check_provider_upgrade.py legacy
             uv pip uninstall --python "$py" lfx-acedatacloud-legacy
             "$py" scripts/check_provider_upgrade.py provider
