@@ -11,7 +11,6 @@ SERVICE_VERSIONS = {
     "gpt-image": "0.1.11",
     "happyhorse": "0.1.11",
     "nano-banana": "0.1.11",
-    "seedance": "0.1.11",
     "hailuo": "0.1.12",
     "veo": "0.1.13",
 }
@@ -81,7 +80,7 @@ def generated_files() -> dict[Path, str]:
     local = {
         slug: info
         for slug, info in SERVICES.items()
-        if slug not in {"suno", "google-search"}
+        if slug not in {"suno", "google-search", "acemusic", "seedance"}
     }
     for slug, (key, label, icon) in local.items():
         version = SERVICE_VERSIONS.get(slug, STANDALONE_VERSION)
