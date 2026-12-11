@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        langflow-version: ["1.12.5", "1.12.6"]
+        langflow-version: ["1.12.5", "1.12.6", "1.14.0"]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

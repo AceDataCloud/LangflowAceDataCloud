@@ -32,21 +32,23 @@ jobs:
         env:
           DO_NOT_TRACK: "1"
           LANGFLOW_MODELS_DEV_REFRESH: "false"
-          LANGFLOW_CONFIG_DIR: ${{ runner.temp }}/upgrade-config
         run: |
-          uv venv .upgrade-venv
-          py=.upgrade-venv/bin/python
-          uv pip install --python "$py" 'lfx==1.13.5' 'lfx-acedatacloud==0.1.11'
-          "$py" scripts/check_provider_upgrade.py old
-          uv pip install --python "$py" dist/*.whl
-          "$py" scripts/check_provider_upgrade.py provider
-          uv pip install --python "$py" --no-index --find-links dist --find-links compat-dist 'lfx-acedatacloud[legacy]>=1,<2'
-          "$py" scripts/check_provider_upgrade.py legacy
-          uv pip uninstall --python "$py" lfx-acedatacloud-legacy
-          "$py" scripts/check_provider_upgrade.py provider
-          "$py" -c 'from lfx_acedatacloud.migrate import SERVICES; print(*sorted(set(SERVICES.values())), sep="\n")' > "$RUNNER_TEMP/migration-services.txt"
-          uv pip install --python "$py" -r "$RUNNER_TEMP/migration-services.txt"
-          "$py" scripts/check_provider_upgrade.py migrated
+          for host in 1.13.5 1.14.0; do
+            export LANGFLOW_CONFIG_DIR="$RUNNER_TEMP/upgrade-config-$host"
+            uv venv ".upgrade-venv-$host"
+            py=".upgrade-venv-$host/bin/python"
+            uv pip install --python "$py" "lfx==$host" 'lfx-acedatacloud==0.1.11'
+            "$py" scripts/check_provider_upgrade.py old
+            uv pip install --python "$py" dist/*.whl
+            "$py" scripts/check_provider_upgrade.py provider
+            uv pip install --python "$py" --no-index --find-links dist --find-links compat-dist 'lfx-acedatacloud[legacy]>=1,<2'
+            "$py" scripts/check_provider_upgrade.py legacy
+            uv pip uninstall --python "$py" lfx-acedatacloud-legacy
+            "$py" scripts/check_provider_upgrade.py provider
+            "$py" -c 'from lfx_acedatacloud.migrate import SERVICES; print(*sorted(set(SERVICES.values())), sep="\n")' > "$RUNNER_TEMP/migration-services.txt"
+            uv pip install --python "$py" -r "$RUNNER_TEMP/migration-services.txt"
+            "$py" scripts/check_provider_upgrade.py migrated
+          done
       - name: Build service wheels from self-contained sdists
         run: |
           for project in packages/*/pyproject.toml; do
